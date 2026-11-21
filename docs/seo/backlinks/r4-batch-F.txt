@@ -1,0 +1,32 @@
+domain	submit_url	lang	note
+launchsignal.ai	https://launchsignal.ai/submit	EN	free listing review
+mytools.directory	https://mytools.directory/listings/create/	EN	free listing always
+try.tools	https://try.tools/requestAdd	EN	moderator review
+baipiaoji.com	https://baipiaoji.com/submit	ZH	白嫖计 免费收录不出售
+smartoolbox.com	https://smartoolbox.com/submit	EN	JS form team review
+aiverse.mindutil.com	https://aiverse.mindutil.com/submit-tool	EN	listings free badge optional
+webdesigntrends.io	https://www.webdesigntrends.io/submit-link/	EN	design newsletter submit link
+aiketra.com	https://www.aiketra.com/submit-tool.html	EN	weekly board free
+toolifai.com	https://toolifai.com/service/submit	EN	35K tools basic free forever
+maracujo.com	https://maracujo.com/submit	EN	URL+email only autofill
+everyaifinder.com	https://everyaifinder.com/submit	EN	Free Listing $0 14d
+phototoolfinder.com	https://phototoolfinder.com/submit	EN	photo tools vertical perfect
+thefreetoolsdirectory.com	https://thefreetoolsdirectory.com/submit	EN	8300 tools free review
+navsmap.com	https://navsmap.com/contribute	ZH	收录投稿表单
+slurp.cc	https://slurp.cc/	EN	paste URL Free Sip $0
+handlytech.com	https://tally.so/r/aQ77MZ	EN	Tally tool submit
+aiproductivitytools.io	https://www.aiproductivitytools.io/submit	EN	public form
+volvenix.com	https://volvenix.com/submit-tool	EN	full form no fee
+kun.net	https://www.kun.net/submit/	ZH	推荐新工具表单
+one9founders.com	https://one9founders.com/submit	EN	27K visits name/desc/url/email
+goze.tools	https://goze.tools/en/submit	EN	URL only 3d live
+aidirectorytools.com	https://aidirectorytools.com/submit-tool	EN	List it for free
+oranyx.ai	https://oranyx.ai/submit	EN	free permanent + badge 24-48h
+myaitt.com	https://myaitt.com/contact/	FR	Proposer un outil IA WPForms
+ai-branch.com	https://www.ai-branch.com/submit	ZH	名称/URL/分类
+xmdass.com	http://www.xmdass.com/url-add	ZH	网址提交页
+neighborhoodtreasure.com	https://neighborhoodtreasure.com/submit	EN	domain+email queue
+techrankr.online	https://techrankr.online/submit	EN	48h human review
+aigc2.cn	https://aigc2.cn/submit/	ZH	JS form
+toolpromote.com	https://toolpromote.com/submit	EN	Standard Free + dofollow
+itstillworks.app	https://itstillworks.app/submit	EN	URL preview continue

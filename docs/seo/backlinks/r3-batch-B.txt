@@ -1,0 +1,29 @@
+domain	submit_url	lang	note
+navxd.com	https://navxd.com/submit-tool	ZH	完全免费 人工审核3-5工作日
+anyfp.com	https://anyfp.com/submit	EN	FREE LISTING
+indietools.work	https://indietools.work/submit?tab=submit	EN	$0 standard
+aipulse.fyi	https://www.aipulse.fyi/submit	EN	Turnstile may self-pass
+early.tools	https://www.early.tools/submit	EN	free review channel
+ai262.com	https://ai262.com/submit/	ZH	基础收录免费
+innovaai.io	https://innovaai.io/submit-tool	EN	agency AI directory
+pulsegate.ai	https://www.pulsegate.ai/submit-project	EN	FREE NO SIGNUP
+aistarmap.com	http://www.aistarmap.com/contact	ZH	联系页申请收录
+visionaryhub.ai	https://visionaryhub.ai/en-US/submit-tool/	EN	20K tools multi-step
+hereismysaas.com	https://hereismysaas.com/	EN	homepage add-website box
+iforai.com	https://iforai.com/submit_website/	ZH	免费 slow review
+comparebestai.com	https://comparebestai.com/submit-tool	EN	editor review
+thereisanaiforyou.com	https://www.thereisanaiforyou.com/submit	EN	free basic listing
+sigpik.com	https://sigpik.com/submit	EN	URL direct no account
+webapps.directory	https://webapps.directory/submit	EN	STANDARD Free
+getprojectradar.com	https://getprojectradar.com/submit	EN	free to submit
+cnarena.com	https://cnarena.com/ai-tools/submit/	EN	free directory listing
+simj.cn	https://simj.cn/%e6%8f%90%e4%ba%a4%e7%bd%91%e7%ab%99	ZH	提交网站表单
+tools-hub.sweetai.work	https://tools-hub.sweetai.work/submit	EN	free $0 no account
+theseaitools.com	https://theseaitools.com/submit-tool	EN	free submissions
+nosignuptools.com	https://nosignuptools.com/submit	EN	no-signup tools perfect fit
+libraryofapps.com	https://libraryofapps.com/submit	EN	long form
+indexium.ai	https://www.indexium.ai/contact/	EN	CF7 choose Add Listing
+surfingbear.ai	https://surfingbear.ai/en/products/list-your-product/	EN	listing free
+seowebtoolkits.com	https://seowebtoolkits.com/directory/submit	EN	image/video AI dir
+kkzui.com	https://kkzui.com/%e6%8a%95%e7%a8%bf	ZH	收录申请
+launchradar.xyz	https://www.launchradar.xyz/submit	EN	launch for free

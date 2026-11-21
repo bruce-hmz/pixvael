@@ -1,0 +1,29 @@
+domain	submit_url	lang	note
+ainavhub.com	https://ainavhub.com/submit	EN	24h review all dofollow
+indiestore.co	https://indiestore.co/submit-tool	EN	URL only AI autofetch
+maomu.com	https://maomu.com/service/submit	ZH	猫目 41K visits
+uselumen.ai	https://www.uselumen.ai/submit/	EN	20K tools
+netvorker.com	https://netvorker.com/contact-us	EN	B2B get-listed contact form
+aimyflow.com	https://aimyflow.com/submit	EN	FREE forever
+seoaiu.com	https://seoaiu.com/submit.html	ZH	name/link/email
+bestofai.io	https://bestofai.io/submit/	EN	60K visits free hand-reviewed
+appydev.co	https://appydev.co/submit/tool/	EN	4-step form
+indieproducts.io	https://www.indieproducts.io/	EN	homepage embedded form
+ai.cyrilcreatives.com	https://ai.cyrilcreatives.com/add-tool	EN	add-tool form
+ai-gjj.com	https://ai-gjj.com/submit	ZH	免费收录优质站
+oryndex.co	https://oryndex.co/submit-a-tool	EN	public form
+toolhunter.cc	https://toolhunter.cc/submit	EN	48h review
+ai-compass.in	https://ai-compass.in/submit	EN	Free Listing tier
+aitools.sh	https://aitools.sh/submit-a-tool/	EN	admin review
+aitechhub.org	https://aitechhub.org/submit	EN	JS form
+ai-tower.io	https://ai-tower.io/contact/	EN	listing/claim via contact
+delv.tools	https://delv.tools/submit	EN	completely free
+aiforthat.org	https://aiforthat.org/submit/	EN	submit free
+aitoolslist.top	https://www.aitoolslist.top/submit	EN	free submit name+url
+inouts.com	https://www.inouts.com/add-service	EN	add service
+ainavdir.com	https://www.ainavdir.com/submit	EN	3-step review
+appadvisor.in	https://appadvisor.in/list-your-software	EN	5-step free no signup
+realtest.org	https://realtest.org/submit/	EN	scores not purchasable
+aigotranked.com	https://aigotranked.com/submit	EN	Free STANDARD 14d
+aimazing.site	https://aimazing.site/	ZH	首页提交工具入口
+demobook.co	https://www.demobook.co/submit	EN	requires video link (have PH demo? only if URL field accepts any link)

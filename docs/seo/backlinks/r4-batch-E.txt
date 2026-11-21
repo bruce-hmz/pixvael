@@ -1,0 +1,33 @@
+domain	submit_url	lang	note
+qdh.net	https://qdh.net/submit	EN	$0 free tier 48h review
+aitoolsandtrends.com	https://aitoolsandtrends.com/add-listing/	EN	continue as guest
+aigenerator.tools	https://aigenerator.tools/submit	EN	full form free
+findaidir.com	https://findaidir.com/submit-tool	EN	no login wall
+hunt.now	https://www.hunt.now/submit	ZH	推荐一个好网站
+ctrlaltship.com	https://ctrlaltship.com/submit	EN	Free no catch no upsell
+phyco.org	https://phyco.org/submit	EN	FREE LISTING step form
+aipo.st	https://aipo.st/submit	EN	paste URL autofill instant
+aidb.live	https://aidb.live/inclusion-request	ZH	申请收录 10工作日
+haobgl.com	https://www.haobgl.com/article-toadd.html	ZH	只收免费可试用的工具 fits
+withaitools.com	https://www.withaitools.com/submit	EN	paste URL instant live
+autoventure.live	https://autoventure.live/submit.html	EN	free submit form
+aimarketly.com	https://www.aimarketly.com/submit	EN	free permanent dofollow
+wenjingxiezuo.com	https://www.wenjingxiezuo.com/contact	ZH	提交产品 via contact
+ranktopai.com	https://www.ranktopai.com/	EN	free visibility scan no signup
+discoverthetools.com	https://discoverthetools.com/submit-tool	EN	vendor free review
+catchaiinfo.com	https://catchaiinfo.com/submit-a-tool/	EN	100% free 1-3d
+algoboost.algeris.com	https://algoboost.algeris.com/submit	EN	$0 free tier
+knois.com	https://knois.com/get-listed	EN	get listed form
+aifreetool.site	https://aifreetool.site/submit	ZH	同 aigcsoft 模板
+aidirectory.live	https://www.aidirectory.live/submit	EN	7000 tools form
+aihuntshub.com	https://aihuntshub.com/product/submit.html	EN	website+email only
+catalogo-ia.com	https://catalogo-ia.com/submit-tool	ES	ES form same template
+whatismyalternative.com	https://www.whatismyalternative.com/contact?topic=suggest	EN	suggest a product topic
+most-ai-mentions.com	https://most-ai-mentions.com/submit	EN	hype score scanner free
+51f.cc	https://51f.cc/submit/	ZH	网站提交表单
+rddh.cn	https://www.rddh.cn/submit	ZH	1-3工作日审核
+ityk.net	https://ityk.net/shoulu.html	ZH	DedeCMS 提交表单
+ai-nav-build.com	https://www.ai-nav-build.com/contact.html	ZH	工具提交入口
+getaiverse.online	https://getaiverse.online/en/submit	EN	Basic Free 48h
+aigembox.com	https://aigembox.com/submit.html	ZH	人工审核
+aifinderz.com	https://aifinderz.com/submit-ai-tool/	EN	manual review

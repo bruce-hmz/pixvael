@@ -1,0 +1,29 @@
+domain	submit_url	lang	note
+visalytica.com	https://www.visalytica.com/submit	EN	free review 1-2wk dofollow
+aiatlasdictionary.com	https://aiatlasdictionary.com/submit-tool	EN	editorial review
+indiemakershub.com	https://indiemakershub.com/submit/form/	EN	Free Directory
+rankdude.ai	https://rankdude.ai/submit	EN	free hands-on review
+draqee.com	https://draqee.com/submit-tool	EN	free & paid listings
+startup88.com	https://startup88.typeform.com/to/CRjWqM	EN	Typeform pitch
+joinly.xyz	https://joinly.xyz/submit-startup	EN	startup form
+bimiseek.com	https://bimiseek.com/zh	ZH	顶部提交网址入口
+aitoolboard.com	https://aitoolboard.com/submit	EN	Free Listing option
+toolfountain.com	https://toolfountain.com/submit	EN	48K visits free profile
+ordinalin.com	https://ordalin.com/submit	EN	FREE no paid placement
+omnitools.ai	https://omnitools.ai/submit	ZH	中文表单
+artelligence.ma	https://artelligence.ma/submit.html	EN	submitting is free
+ai-toolbase.com	https://ai-toolbase.com/en/submit/	EN	manual review free
+youaremyai.com	https://youaremyai.com/for-publishers/	EN	free forever
+worktoolmap.com	https://worktoolmap.com/submit	EN	no account no fee no recip
+aipulse.is	https://aipulse.is/apply	EN	Free Application
+vettedtool.com	https://vettedtool.com/submit-tool.html	EN	standard free
+toolmango.com	https://toolmango.com/submit-tool	EN	free review (may demand pricing page - record if blocked)
+toolbrain.net	https://toolbrain.net/submit-tool/	EN	free form
+aigrowthrank.com	https://aigrowthrank.com/en/submit/	EN	FR site EN form
+digitaldany.com	https://digitaldany.com/saas/submit/	EN	auto-approve instant
+ooxl.com	https://ooxl.com/en/submit	EN	same-domain email may block qq (use gmail if so)
+automateandtweak.com	https://automateandtweak.com/contact/?type=listing	EN	listing preselected
+mycocoon.life	https://mycocoon.life/tools	EN	embedded submit form
+sealbook.bobwork.ai	https://sealbook.bobwork.ai/submit/	EN	url + work email
+laicaila.com	https://www.laicaila.com/submit	ZH	免费收录1-2工作日
+cloudsai.cn	https://cloudsai.cn/	ZH	JS弹窗工具提交

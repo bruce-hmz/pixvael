@@ -1,0 +1,29 @@
+domain	submit_url	lang	note
+creatorstoolbox.com	https://creatorstoolbox.com/submit	EN	305K visits paste-URL wizard
+aiindigo.com	https://aiindigo.com/submit	EN	10K+ tools
+worthtotry.com	https://worthtotry.com/submit	EN	no badge/backlink conditions
+kf369.cn	https://kf369.cn/	ZH	首页推荐表单
+tally-creatoreconomytools	https://tally.so/r/Gx7x8z	EN	Tally form tool submit
+falcoscan.com	https://falcoscan.com/submit	EN	auto-creates free account (note it)
+linkrena.com	https://linkrena.com/submit	EN	free permanent dofollow no account
+aicompare.ninja	https://www.aicompare.ninja/en/submit-tool	EN	multilingual compare
+conversiongems.com	https://conversiongems.com/submit-your-tool	EN	marketing/SEO/AI tools
+aimaper.com	https://aimaper.com/submit	EN	simple form
+indiemakerlist.com	https://indiemakerlist.com/submit/	EN	Get Listed Free
+thedailyworkflow.com	https://thedailyworkflow.com/submit	EN	15K tools
+saasolution.io	https://saasolution.io/submit/	EN	no account no fees
+findaitools.co	https://findaitools.co/contact	EN	contact = submit entry
+epictools.dev	https://epictools.dev/submit	EN	URL+category autofetch
+prouct.com	https://www.prouct.com/en/submit	EN	multilingual products
+findyourtool.com	https://www.findyourtool.com/submit	EN	free indexed page
+theaipedia.io	https://theaipedia.io/contact-us/	EN	contact = listing
+kuailing.com	https://kuailing.com/index/tougao/index/type/tool.html	ZH	投稿表单
+wishmeteor.net	https://wishmeteor.net/submit	EN	AI builders directory
+linkgo.dev	https://linkgo.dev/submit-tool	EN	AI autofill + review
+toosio.com	https://toosio.com/submit	EN	full form
+toolsground.io	https://toolsground.io/submit/free	EN	free forever entry
+directory.websdocs.com	https://directory.websdocs.com/submit	EN	business directory
+pwa.directory	https://pwa.directory/submit	EN	we have manifest; Standard Free ~21d
+stackviso.com	https://stackviso.com/vendors	EN	listing free no sponsored
+ai-nav.space	https://ai-nav.space/submit/	ZH	审核后发布
+10words.io	https://app.10words.io/submit	EN	10-word pitch nofollow ok
