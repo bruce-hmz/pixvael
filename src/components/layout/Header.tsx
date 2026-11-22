@@ -17,9 +17,14 @@ function trackMinecraftNav(isMinecraftPage: boolean) {
 
 function StudioHeader({ pathname }: { pathname: string }) {
   const isMinecraftPage = pathname.includes('minecraft');
+  const isCraftPage =
+    pathname.startsWith('/crochet-tapestry-pattern-maker') ||
+    pathname.startsWith('/perler-bead-pattern-maker');
   const links = [
     // active = 当前栏目(高亮);aria-current 只给正好是这一页的链接
-    { href: '/image-to-pixel-art', label: 'Image to Pixel Art', short: 'Pixel art', active: isStudioPath(pathname) },
+    { href: '/image-to-pixel-art', label: 'Image to Pixel Art', short: 'Pixel art', active: isStudioPath(pathname) && !isCraftPage },
+    { href: '/perler-bead-pattern-maker', label: 'Perler Beads', short: 'Perler', active: pathname.startsWith('/perler-bead-pattern-maker') },
+    { href: '/crochet-tapestry-pattern-maker', label: 'Crochet', short: 'Crochet', active: pathname.startsWith('/crochet-tapestry-pattern-maker') },
     { href: '/minecraft-pixel-art', label: 'Minecraft', short: 'Minecraft', active: isMinecraftPage },
     { href: '/tutorials', label: 'Tutorials', short: null, active: pathname.startsWith('/tutorials') },
   ];

@@ -462,6 +462,30 @@ html:has([data-theme="studio"]) :is(button, input, select, a, summary, label) {
 
 @media (min-width: 640px) {
   body {
-    padding-bottom: 30px;
+    padding-bottom: 62px;
+  }
+}
+
+/* 页脚徽章/友链走马灯(互惠收录交换):无缝横向滚动,悬停暂停,减少动效时静止 */
+@keyframes badge-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.badge-marquee-track {
+  animation: badge-marquee-scroll 36s linear infinite;
+}
+
+.badge-marquee:hover .badge-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-marquee-track {
+    animation: none;
   }
 }
