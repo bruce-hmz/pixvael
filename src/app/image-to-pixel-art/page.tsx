@@ -39,7 +39,7 @@ const faqs = [
 export const metadata: Metadata = {
   title: 'Image to Pixel Art Converter — Free Online Tool',
   description:
-    'Convert any image to pixel art online. Tune grid size, palette, and dithering, then export a crisp PNG — free, no signup, and the image never leaves your device.',
+    'Convert any image to pixel art online. Adjust grid size, palette, and dithering, then export a crisp PNG — free, private, no signup, runs in your browser.',
   alternates: { canonical: pageUrl },
   openGraph: {
     title: 'Image to Pixel Art Converter — Free Online Tool',

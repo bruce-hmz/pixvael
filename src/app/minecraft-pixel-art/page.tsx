@@ -12,7 +12,7 @@ const pageUrl = 'https://pixvael.com/minecraft-pixel-art';
 export const metadata: Metadata = {
   title: 'Minecraft Pixel Art — Block Plan Builder',
   description:
-    'Plan a Minecraft pixel art build block by block. Choose your grid, map materials to blocks, track progress across sections, and export blueprints — free, no signup or upload.',
+    'Plan Minecraft pixel art block by block. Set grid size, map blocks, track build progress by section, and export blueprints — free, no signup or upload.',
   alternates: { canonical: 'https://pixvael.com/minecraft-pixel-art' },
   openGraph: {
     title: 'Minecraft Pixel Art — Block Plan Builder',

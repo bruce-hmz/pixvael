@@ -37,12 +37,12 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Image to Minecraft Pixel Art — Free Online Converter',
+  title: 'Image to Minecraft Pixel Art — Free Converter',
   description:
     'Turn a photo into Minecraft blocks in seconds. Pick a grid width and get an instant block map plus material CSV — free, no signup, nothing uploaded.',
   alternates: { canonical: 'https://pixvael.com/image-to-minecraft-pixel-art' },
   openGraph: {
-    title: 'Image to Minecraft Pixel Art — Free Online Converter',
+    title: 'Image to Minecraft Pixel Art — Free Converter',
     description:
       'Convert any image to Minecraft pixel art online. Free, private, no signup — runs in your browser.',
     url: 'https://pixvael.com/image-to-minecraft-pixel-art',

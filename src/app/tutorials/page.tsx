@@ -30,12 +30,12 @@ const tutorials = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Minecraft Pixel Art Tutorials — Step-by-Step Guides',
+  title: 'Minecraft Pixel Art Tutorials & Guides',
   description:
     'Free tutorials for Minecraft pixel art: a beginner build guide and a complete image-to-blocks conversion guide — sizes, palettes, editing, and schematic export.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'Minecraft Pixel Art Tutorials — Step-by-Step Guides',
+    title: 'Minecraft Pixel Art Tutorials & Guides',
     description:
       'Learn Minecraft pixel art end to end: manual building, image conversion, palettes, and export.',
     url: pageUrl,

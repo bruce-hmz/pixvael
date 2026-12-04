@@ -6,8 +6,9 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ServiceWorkerRegistration } from '@/components/ServiceWorkerRegistration';
 
-// Google Analytics 4 Measurement ID（前端嵌入，公开非敏感）
+// Google Analytics 4 Measurement ID & PVUV Site ID（前端嵌入，公开非敏感）
 const GA_MEASUREMENT_ID = 'G-9J8DN1GE8J';
+const PVUV_SITE_ID = 'r8EyQCuc';
 
 export const metadata: Metadata = {
   // 首页(品牌+品类)与内页(关键词+站名)的分工:首页潜在用户搜的是品牌/品类,
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     template: '%s | Pixvael',
   },
   description:
-    'Free pixel art tools by Pixvael: convert any image, photo, JPG or PNG into pixel art, and rebuild photos as Minecraft pixel art. Runs in your browser — no signup, no upload.',
+    'Free online pixel art tools by Pixvael: convert any image, photo, JPG or PNG into pixel art or Minecraft blocks in your browser — no signup, no upload.',
   metadataBase: new URL('https://pixvael.com'),
   openGraph: {
     title: 'Pixvael — Free Online Pixel Art Tools',
@@ -76,6 +77,12 @@ export default function RootLayout({
                 gtag('config', '${GA_MEASUREMENT_ID}');
               `}
             </Script>
+            <Script
+              src="https://www.pvuv.ai/f.js"
+              data-site={PVUV_SITE_ID}
+              data-api="https://in.pvuv.ai"
+              strategy="afterInteractive"
+            />
           </>
         )}
         <Header />

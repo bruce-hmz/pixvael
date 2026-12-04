@@ -30,7 +30,7 @@ const faqs = [
 export const metadata: Metadata = {
   title: 'Photo to Pixel Art — Free Online Converter',
   description:
-    'Turn any photo into pixel art online. Get the right block size for portraits, pets, and scenery, pick a palette, and download a crisp PNG — free, private, no upload.',
+    'Turn any photo into pixel art online. Pick block size and palette for portraits, pets, or scenery and export a crisp PNG — free, private, no upload.',
   alternates: { canonical: pageUrl },
   openGraph: {
     title: 'Photo to Pixel Art — Free Online Converter',

@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     absolute: 'Crochet Tapestry Pattern Maker — Free Grid & Row Counter',
   },
   description:
-    'Turn any photo or drawing into a crochet tapestry chart online. Pick stitch width, limit yarn colors, edit cells, and export printable grids plus row-by-row instructions.',
+    'Turn any photo or drawing into a crochet tapestry chart online. Pick stitch width, limit yarn colors, edit cells, and export printable row-by-row grids.',
   alternates: { canonical: pageUrl },
   openGraph: {
     title: 'Crochet Tapestry Pattern Maker — Free Grid & Row Counter',

@@ -7,7 +7,7 @@ const LAST_UPDATED = 'September 17, 2026';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'Pixvael privacy policy: images are converted entirely in your browser and never uploaded to a server. No accounts, no signup. Anonymous, aggregate analytics via Google Analytics 4.',
+    'Pixvael privacy policy: images stay in your browser and are never uploaded. No accounts or signup; anonymous, aggregate web analytics only.',
   alternates: { canonical: pageUrl },
 };
 

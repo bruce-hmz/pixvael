@@ -34,7 +34,7 @@ const faqs = [
 export const metadata: Metadata = {
   title: 'Minecraft Image to Pixel Art: Complete Guide',
   description:
-    'Convert an image into Minecraft pixel art step by step: pick and prepare the picture, choose build size and block palette, run the conversion, edit blocks by hand, then export blueprint, materials, and .schematic.',
+    'Convert any image to Minecraft pixel art step by step: prep your photo, pick size and block palette, edit blocks, and export blueprints or .schematic.',
   alternates: { canonical: pageUrl },
   openGraph: {
     title: 'Minecraft Image to Pixel Art: Complete Guide',

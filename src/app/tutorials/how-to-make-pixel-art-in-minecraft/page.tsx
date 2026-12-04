@@ -32,12 +32,12 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'How to Make Pixel Art in Minecraft — Beginner Tutorial',
+  title: 'How to Make Pixel Art in Minecraft — Guide',
   description:
-    'Learn pixel art in Minecraft from zero: pick a grid size, build from a reference by hand or convert an image with a generator, gather materials, and avoid the mistakes every beginner makes.',
+    'Learn Minecraft pixel art from scratch: pick grid size, build by hand or convert an image, gather materials, and avoid common beginner mistakes.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'How to Make Pixel Art in Minecraft — Beginner Tutorial',
+    title: 'How to Make Pixel Art in Minecraft — Guide',
     description:
       'Grid sizes, hand-building from a reference, image conversion, and material gathering — the complete beginner path.',
     url: pageUrl,

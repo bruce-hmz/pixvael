@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     absolute: 'Perler Bead Pattern Maker — Free 29×29 Grid & Color Counter',
   },
   description:
-    'Convert any image into a Perler bead pattern online. Choose 29×29 pegboard layouts, match a 32-color fuse bead palette, edit cells, and export printable PNGs plus bead count CSVs.',
+    'Convert any image into a Perler bead pattern online. Use 29×29 pegboards, a 32-color fuse bead palette, edit cells, and export PNG grids plus bead CSVs.',
   alternates: { canonical: pageUrl },
   openGraph: {
     title: 'Perler Bead Pattern Maker — Free 29×29 Grid & Color Counter',

@@ -30,7 +30,7 @@ const faqs = [
 export const metadata: Metadata = {
   title: 'PNG to Pixel Art — Free Online Converter',
   description:
-    'Turn any PNG into pixel art online, keeping transparency for logos and sprites. Pick a block size and palette, add dithering, and export a crisp PNG — free, no signup.',
+    'Convert PNG images to pixel art online while keeping transparency for logos and sprites. Tune grid, palette, and dithering — free, private, no signup.',
   alternates: { canonical: pageUrl },
   openGraph: {
     title: 'PNG to Pixel Art — Free Online Converter',
