@@ -154,3 +154,13 @@ export function countMinecraftMaterials(image: ImageData): MinecraftMaterial[] {
     })
     .sort((a, b) => b.count - a.count);
 }
+
+/** Format a Minecraft block count into survival stacks (64 blocks = 1 stack). */
+export function formatMinecraftStacks(count: number): string {
+  if (count <= 0) return '0 blocks';
+  if (count < 64) return `${count} block${count === 1 ? '' : 's'}`;
+  const stacks = Math.floor(count / 64);
+  const remainder = count % 64;
+  const stackLabel = `${stacks} stack${stacks === 1 ? '' : 's'}`;
+  return remainder === 0 ? stackLabel : `${stackLabel} + ${remainder}`;
+}

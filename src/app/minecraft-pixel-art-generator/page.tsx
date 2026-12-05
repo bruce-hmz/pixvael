@@ -37,21 +37,26 @@ const faqs = [
   {
     question: 'Does the source image leave my device?',
     answer:
-      'No. Decoding, block mapping, editing, and every export — including the .schematic — run inside your browser. Nothing uploads, which is also why re-generating at a new width is instant.',
+      'No. Decoding, block mapping, editing, and every export — including .litematic, .mcstructure, and .schematic — run inside your browser. Nothing uploads, which is also why re-generating at a new width is instant.',
+  },
+  {
+    question: 'Does the material list show how many stacks of blocks I need in Survival?',
+    answer:
+      'Yes. Every block type shows its exact block count plus Survival stack equivalents (64 blocks per stack), alongside total estimated stacks across the whole build and a downloadable CSV shopping list.',
   },
 ];
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Minecraft Pixel Art Generator — Free Online Block Art Tool',
+    absolute: 'Minecraft Pixel Art Generator — Free Block Art & Litematic Tool',
   },
   description:
-    'Convert any image to Minecraft blocks free. Edit your pixel art, export native .litematic, .mcstructure, and .schematic files, then build in-game. No sign-up.',
+    'Free Minecraft pixel art generator: convert any image to 52 real blocks, view survival stacks, edit block by block, and export native .litematic, .mcstructure, and .schematic files locally.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'Minecraft Pixel Art Generator — Free Online Block Art Tool',
+    title: 'Minecraft Pixel Art Generator — Free Block Art & Litematic Tool',
     description:
-      'Convert any image to Minecraft blocks free. Edit your pixel art, export native Java and Bedrock build files, then build in-game. No sign-up.',
+      'Convert any image to Minecraft blocks free. Edit your pixel art, count survival stacks, and export native Java .litematic, Bedrock .mcstructure, and WorldEdit .schematic files.',
     url: pageUrl,
     images: [{ url: '/hero-minecraft.jpg', width: 1024, height: 559 }],
   },
@@ -64,13 +69,13 @@ export default function MinecraftPixelArtGeneratorPage() {
       eyebrow="/ minecraft pixel art generator"
       breadcrumbs={[{ name: 'Minecraft Pixel Art', href: '/minecraft-pixel-art' }]}
       title="Minecraft pixel art generator"
-      description="Convert any image into Minecraft blocks, edit it cell by cell, then export a .schematic, blueprint, and material list — entirely in your browser."
+      description="Convert any image into 52 real Minecraft blocks, edit cell by cell, count survival stacks, and export native .litematic, .mcstructure, and .schematic files — 100% in your browser."
       defaultPixelSize={12}
       defaultPaletteId="full"
       mode="minecraft"
       minecraftTool="generator"
       minecraftStep="generate"
-      facts={['block editing', '.schematic export', 'no signup']}
+      facts={['52 blocks · 1.9–1.21+', '.litematic · .mcstructure', 'survival stack BOM']}
       howTo={{
         name: 'How to use the Minecraft pixel art generator',
         steps: [
@@ -167,6 +172,56 @@ export default function MinecraftPixelArtGeneratorPage() {
           saves your source image, edits, and build progress to continue on
           another day.
         </p>
+      </section>
+
+      <section className="pixel-panel mt-8 p-6 sm:p-8">
+        <p className="terminal-label">build modes &amp; survival planning</p>
+        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+          Wall mural vs flat floor vs 128 × 128 map art
+        </h2>
+        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+          Pick the orientation and edition format that match how you plan to
+          place the blocks in your Minecraft world:
+        </p>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <div className="pixel-panel-raised p-5">
+            <h3 className="text-base font-black text-[var(--paper)]">
+              Vertical Wall Mural (32–64 wide)
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
+              Best for survival bases, server spawns, and portraits. Uses wool,
+              concrete, and terracotta for crisp vertical color, totaling ~16 to
+              64 stacks of blocks. Export vertical <code>.litematic</code> or{' '}
+              <code>.mcstructure</code>.
+            </p>
+          </div>
+          <div className="pixel-panel-raised p-5">
+            <h3 className="text-base font-black text-[var(--paper)]">
+              Flat Ground Pixel Art (48–128 wide)
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
+              Ideal for large courtyard murals and overhead flyovers. Choose
+              flat orientation before exporting so WorldEdit or Litematica
+              pastes the layer directly along X/Z ground coordinates.
+            </p>
+          </div>
+          <div className="pixel-panel-raised p-5">
+            <h3 className="text-base font-black text-[var(--paper)]">
+              Java 128 × 128 Map Art
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
+              Want an in-game framed map? Switch to the{' '}
+              <a
+                href="/minecraft-map-art-generator"
+                className="text-[var(--pixel-lime)] underline"
+              >
+                Minecraft map art generator
+              </a>{' '}
+              for square 128 × 128 crop controls, Java map display colors, and
+              exact 256-stack material totals.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="pixel-panel mt-8 p-6 sm:p-8">

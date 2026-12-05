@@ -25,17 +25,22 @@ const faqs = [
     answer:
       'PNG is lossless and supports transparency, so edges stay clean and you can export a pixel PNG with a transparent background. JPG is better for smooth photo gradients. See the JPG converter for photo workflows.',
   },
+  {
+    question: 'Can I export 1 pixel per block for game sprite sheets?',
+    answer:
+      'Yes. Switch Export size to 1 px/block to save an exact-pixel sprite ready for Unity, Godot, Aseprite, or RPG Maker — with transparent pixels preserved cleanly.',
+  },
 ];
 
 export const metadata: Metadata = {
-  title: 'PNG to Pixel Art — Free Online Converter',
+  title: 'PNG to Pixel Art — Free Converter With Transparency',
   description:
-    'Convert PNG images to pixel art online while keeping transparency for logos and sprites. Tune grid, palette, and dithering — free, private, no signup.',
+    'Convert PNG logos, sprites, and icons to pixel art online with alpha transparency intact. No gray halos, 1px/2× PNG export — free, local, no upload.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'PNG to Pixel Art — Free Online Converter',
+    title: 'PNG to Pixel Art — Free Converter With Transparency',
     description:
-      'Convert PNG images to pixel art in your browser — transparency preserved. Free, private, no upload.',
+      'Convert PNG images to pixel art in your browser — alpha transparency preserved. Free, private, no upload.',
     url: pageUrl,
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
@@ -46,6 +51,7 @@ export default function PngToPixelArtPage() {
   return (
     <PixelLanding
       variant="studio"
+      currentPath="/png-to-pixel-art"
       eyebrow="/ png to pixel art"
       breadcrumbs={[{ name: 'Image to Pixel Art', href: '/image-to-pixel-art' }]}
       title="PNG to pixel art"

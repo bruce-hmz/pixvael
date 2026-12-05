@@ -53,7 +53,7 @@ export default function MinecraftPixelArtMakerPage() {
       mode="minecraft"
       minecraftTool="maker"
       minecraftStep="edit"
-      facts={['block painter', '20 materials', 'local export']}
+      facts={['block painter', '52 blocks', 'local export']}
       howTo={{
         name: 'How to edit Minecraft pixel art block by block',
         steps: [

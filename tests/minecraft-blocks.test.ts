@@ -4,6 +4,7 @@ import {
   blocksForVersion,
   compareMinecraftVersions,
   countMinecraftMaterials,
+  formatMinecraftStacks,
   MINECRAFT_BLOCKS,
   paletteForVersion,
 } from '../src/lib/minecraft-blocks.ts';
@@ -93,4 +94,14 @@ test('compareMinecraftVersions compares numerically per segment', () => {
   assert.ok(compareMinecraftVersions('1.12', '1.9') > 0);
   assert.ok(compareMinecraftVersions('1.17', '1.21') < 0);
   assert.equal(compareMinecraftVersions('1.9', '1.9'), 0);
+});
+
+test('formatMinecraftStacks converts block counts into 64-block survival stacks', () => {
+  assert.equal(formatMinecraftStacks(0), '0 blocks');
+  assert.equal(formatMinecraftStacks(1), '1 block');
+  assert.equal(formatMinecraftStacks(42), '42 blocks');
+  assert.equal(formatMinecraftStacks(64), '1 stack');
+  assert.equal(formatMinecraftStacks(65), '1 stack + 1');
+  assert.equal(formatMinecraftStacks(128), '2 stacks');
+  assert.equal(formatMinecraftStacks(257), '4 stacks + 1');
 });

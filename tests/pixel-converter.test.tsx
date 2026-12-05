@@ -23,12 +23,14 @@ afterEach(() => {
 });
 
 describe('PixelConverter 空状态(上传前)', () => {
-  it('pixel 模式渲染上传按钮、隐私芯片与工具标签', () => {
+  it('pixel 模式渲染上传按钮、隐私芯片、一键示例图与工具标签', () => {
     render(<PixelConverter />);
     expect(screen.getByText('/ open tool')).toBeInTheDocument();
     expect(screen.getByText('Upload image')).toBeInTheDocument();
     expect(screen.getByText('local canvas')).toBeInTheDocument();
     expect(screen.getByText('no upload')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Portrait' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Minecraft scene' })).toBeInTheDocument();
   });
 
   it('minecraft planner 模式渲染规划器形态与"Choose a build image"', () => {

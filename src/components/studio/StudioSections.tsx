@@ -168,3 +168,73 @@ export function StudioFaq({
     </section>
   );
 }
+
+const RELATED_TOOL_CARDS = [
+  {
+    href: '/',
+    title: 'Image to Pixel Art Converter',
+    desc: 'Main online pixelator & pixel generator with before/after comparison and retro palettes.',
+  },
+  {
+    href: '/pixel-art-converter',
+    title: 'Pixel Art Converter & Pixelator',
+    desc: 'Universal format-agnostic pixelator with grid overlay, dithering, and 1px/2× PNG export.',
+  },
+  {
+    href: '/photo-to-pixel-art',
+    title: 'Photo to Pixel Art',
+    desc: 'Subject-tuned grid recipes for portraits, pets, and scenic camera photos.',
+  },
+  {
+    href: '/picture-to-pixel-art',
+    title: 'Picture to Pixel Art',
+    desc: 'Convert illustrations, drawings, and screenshots into crisp pixel art.',
+  },
+  {
+    href: '/jpg-to-pixel-art',
+    title: 'JPG to Pixel Art',
+    desc: 'Clean JPG compression noise with 8-bit palettes and Floyd-Steinberg dithering.',
+  },
+  {
+    href: '/png-to-pixel-art',
+    title: 'PNG to Pixel Art',
+    desc: 'Preserve alpha transparency for game sprites, icons, logos, and stickers.',
+  },
+  {
+    href: '/webp-to-pixel-art',
+    title: 'WebP to Pixel Art',
+    desc: 'Convert browser-saved WebP images straight into crisp, compatible PNG pixel art.',
+  },
+  {
+    href: '/minecraft-pixel-art-generator',
+    title: 'Minecraft Pixel Art Generator',
+    desc: 'Map any photo to 52 real Minecraft blocks and export .litematic, .mcstructure, or .schematic.',
+  },
+];
+
+export function StudioRelatedTools({ currentPath }: { currentPath?: string }) {
+  const items = RELATED_TOOL_CARDS.filter((item) => item.href !== currentPath);
+  return (
+    <section className="mt-20">
+      <h2 className="text-[1.75rem] font-bold leading-tight tracking-[-0.02em]">
+        Related pixel art tools
+      </h2>
+      <p className="mt-2 max-w-[64ch] text-base leading-relaxed text-st-ink-2">
+        Every Pixvael tool runs locally in your browser with zero uploads and watermark-free export.
+      </p>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              className="flex h-full flex-col gap-1.5 rounded-2xl border border-st-line bg-st-surface p-5 transition-colors hover:border-st-accent"
+            >
+              <span className="text-base font-semibold text-st-ink">{item.title}</span>
+              <span className="text-sm leading-relaxed text-st-ink-2">{item.desc}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

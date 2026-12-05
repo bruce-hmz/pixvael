@@ -24,7 +24,7 @@ const tutorials = [
     href: '/minecraft-pixel-art-generator',
     label: 'tutorial 03 · coming soon',
     title: 'Litematica, Bedrock & Block Count Guide',
-    body: 'Deep dives on import formats (Litematica, Bedrock structure blocks), exact block-count planning, and map-art orientation — publishing as those exports ship.',
+    body: 'Deep dives on importing native .litematic (Java), .mcstructure (Bedrock), and .schematic (WorldEdit) exports plus survival stack planning — use the live generator now while the written walkthrough is being drafted.',
     live: false,
   },
 ];

@@ -4,19 +4,52 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { isStudioPath } from '@/lib/studio';
 
-const FOOTER_LINKS = [
-  { href: '/image-to-pixel-art', label: 'Image to Pixel Art' },
-  { href: '/crochet-tapestry-pattern-maker', label: 'Crochet Tapestry' },
-  { href: '/perler-bead-pattern-maker', label: 'Perler Beads' },
-  { href: '/minecraft-pixel-art-generator', label: 'Minecraft Generator' },
-  { href: '/minecraft-map-art-generator', label: 'Map Art' },
-  { href: '/minecraft-pixel-art#tool', label: 'Build Planner' },
-  { href: '/tutorials', label: 'Tutorials' },
-  { href: '/privacy', label: 'Privacy' },
+const FOOTER_GROUPS = [
+  {
+    heading: 'Pixel Art Converters',
+    links: [
+      { href: '/', label: 'Image to Pixel Art' },
+      { href: '/pixel-art-converter', label: 'Pixel Art Converter' },
+      { href: '/image-to-pixel-art', label: 'Pixel Art Studio' },
+      { href: '/photo-to-pixel-art', label: 'Photo to Pixel Art' },
+      { href: '/picture-to-pixel-art', label: 'Picture to Pixel Art' },
+      { href: '/jpg-to-pixel-art', label: 'JPG to Pixel Art' },
+      { href: '/png-to-pixel-art', label: 'PNG to Pixel Art' },
+      { href: '/webp-to-pixel-art', label: 'WebP to Pixel Art' },
+    ],
+  },
+  {
+    heading: 'Minecraft Pixel Art',
+    links: [
+      { href: '/minecraft-pixel-art-generator', label: 'Minecraft Pixel Art Generator' },
+      { href: '/minecraft-map-art-generator', label: 'Minecraft Map Art Generator' },
+      { href: '/image-to-minecraft-pixel-art', label: 'Image to Minecraft Pixel Art' },
+      { href: '/minecraft-pixel-art', label: 'Minecraft Build Planner' },
+      { href: '/minecraft-pixel-art-maker', label: 'Minecraft Pixel Art Maker' },
+      { href: '/minecraft-pixel-art-converter', label: 'Minecraft Size Converter' },
+    ],
+  },
+  {
+    heading: 'Craft Patterns & Guides',
+    links: [
+      { href: '/perler-bead-pattern-maker', label: 'Perler Bead Pattern Maker' },
+      { href: '/crochet-tapestry-pattern-maker', label: 'Crochet Tapestry Pattern Maker' },
+      { href: '/tutorials', label: 'Minecraft Pixel Art Tutorials' },
+      {
+        href: '/tutorials/how-to-make-pixel-art-in-minecraft',
+        label: 'How to Make Pixel Art in Minecraft',
+      },
+      {
+        href: '/tutorials/minecraft-image-to-pixel-art-guide',
+        label: 'Minecraft Image to Pixel Art Guide',
+      },
+      { href: '/privacy', label: 'Privacy Policy' },
+    ],
+  },
 ];
 
-// 目录站徽章/友链走马灯：这些目录的免费收录以"挂它们的徽章或反链"为条件（互惠交换）。
-// 只收录官方提供的徽章代码/链接文字，全部为 follow 链接（对方要求）。
+// 目录站验证徽章/互惠友链：每个目录仅渲染 1 次（去除了原走马灯双份 DOM 重复），
+// 保留全部官方要求的 href、target 与 rel="noopener"（dofollow）属性。
 const FOOTER_BADGES: {
   href: string;
   label: string;
@@ -49,48 +82,44 @@ const FOOTER_BADGES: {
   { href: 'https://kf369.cn/', label: '库房369' },
 ];
 
-function BadgeMarquee() {
-  const items = (dup: boolean) => (
-    <ul
-      className="flex w-max shrink-0 items-center gap-5 px-3"
-      aria-hidden={dup || undefined}
-    >
-      {FOOTER_BADGES.map((b) => (
-        <li key={b.href} className="flex items-center">
-          <a
-            href={b.href}
-            target="_blank"
-            rel="noopener"
-            title={`Listed on ${b.label}`}
-            className="flex h-7 items-center gap-1.5 rounded bg-white/90 px-1.5 text-[11px] font-semibold text-neutral-800 transition-colors hover:bg-white"
-          >
-            {b.img ? (
-              // eslint-disable-next-line @next/next/no-img-element -- 外站徽章图,静态导出下配 remotePatterns 不值得
-              <img
-                src={b.img}
-                alt={b.imgAlt}
-                width={b.imgW}
-                height={b.imgH}
-                loading="lazy"
-                className="h-5 w-auto"
-              />
-            ) : (
-              b.label
-            )}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
+function DirectoryBadges({ studio = false }: { studio?: boolean }) {
   return (
     <div
-      className="badge-marquee overflow-hidden border-t border-[var(--line)]/40 bg-black/25"
+      className={
+        studio
+          ? 'border-b border-st-line bg-st-sunken/70 px-4 py-3 sm:px-8'
+          : 'border-t border-[var(--line)]/50 bg-black/35 px-4 py-3'
+      }
       aria-label="Directories Pixvael is listed on"
     >
-      <div className="badge-marquee-track flex w-max py-1">
-        {items(false)}
-        {items(true)}
-      </div>
+      <ul className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-3">
+        {FOOTER_BADGES.map((b) => (
+          <li key={b.href} className="flex items-center">
+            <a
+              href={b.href}
+              target="_blank"
+              rel="noopener"
+              title={`Listed on ${b.label}`}
+              className="flex h-7 items-center gap-1.5 rounded bg-white/95 px-2 text-[11px] font-semibold text-neutral-800 transition-colors hover:bg-white"
+            >
+              {b.img ? (
+                // eslint-disable-next-line @next/next/no-img-element -- 外站徽章图,静态导出下配 remotePatterns 不值得
+                <img
+                  src={b.img}
+                  alt={b.imgAlt}
+                  width={b.imgW}
+                  height={b.imgH}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-5 w-auto"
+                />
+              ) : (
+                b.label
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -98,21 +127,43 @@ function BadgeMarquee() {
 function StudioFooter() {
   return (
     <footer className="border-t border-st-line bg-st-surface text-sm text-st-ink-2">
-      <BadgeMarquee />
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-7 gap-y-2 px-4 py-7 sm:px-8">
-        <span className="font-pixel text-lg font-semibold text-st-ink">Pixvael</span>
-        <nav aria-label="Pixvael tools" className="flex flex-wrap gap-x-5 gap-y-1">
-          {FOOTER_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-9 items-center hover:text-st-ink"
-            >
-              {link.label}
+      <DirectoryBadges studio />
+      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link href="/" className="font-pixel text-xl font-semibold text-st-ink">
+              Pixvael
             </Link>
+            <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-st-ink-3">
+              Free browser-based image to pixel art converter, image pixelator,
+              Perler bead pattern maker, and Minecraft block art generator. Your
+              images stay on your device — no signup, no upload, no watermark.
+            </p>
+          </div>
+          {FOOTER_GROUPS.map((group) => (
+            <nav key={group.heading} aria-label={group.heading}>
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink">
+                {group.heading}
+              </p>
+              <ul className="mt-3 space-y-2">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-[13px] text-st-ink-2 transition-colors hover:text-st-ink"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           ))}
-        </nav>
-        <span className="lg:ml-auto">Your images stay on your device.</span>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-st-line pt-5 text-xs text-st-ink-3">
+          <span>Pixvael · Deterministic Canvas Pixelator (No AI)</span>
+          <span>100% local processing · Zero uploads</span>
+        </div>
       </div>
     </footer>
   );
@@ -123,82 +174,55 @@ export function Footer() {
   if (isStudioPath(pathname)) return <StudioFooter />;
 
   return (
-    <footer className="relative z-[10000] border-t border-[var(--line)] bg-[rgba(5,8,6,0.92)] text-[11px] text-[var(--paper-muted)] backdrop-blur sm:fixed sm:inset-x-0 sm:bottom-0">
-      <BadgeMarquee />
-      <div className="mx-auto flex h-[30px] max-w-[1180px] items-center justify-between gap-3 px-3 font-mono">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="bg-[rgba(51,255,51,0.18)] px-2 py-1 text-[var(--pixel-lime)]">
-            pixvael
-          </span>
-          <span className="hidden sm:inline">~/canvas</span>
-          <span className="text-[var(--pixel-lime)]">● ready</span>
+    <footer className="relative z-10 border-t border-[var(--line)] bg-[rgba(5,8,6,0.94)] text-xs text-[var(--paper-muted)]">
+      <div className="mx-auto max-w-[1180px] px-4 py-10">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link
+              href="/"
+              className="font-pixel text-xl text-[var(--paper)] hover:text-[var(--pixel-lime)]"
+            >
+              Pixvael
+            </Link>
+            <p className="mt-3 leading-6 text-[var(--paper-muted)]">
+              Free online image to pixel art converter, pixelator, Perler bead
+              pattern maker, and Minecraft pixel art generator. Runs 100% locally
+              in your browser — no upload, no watermark, no signup.
+            </p>
+          </div>
+          {FOOTER_GROUPS.map((group) => (
+            <nav key={group.heading} aria-label={group.heading}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--pixel-lime)]">
+                {group.heading}
+              </p>
+              <ul className="mt-3 space-y-2">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="transition-colors hover:text-[var(--pixel-lime)]"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-        <nav
-          className="flex items-center gap-3 md:gap-4"
-          aria-label="Pixvael tools"
-        >
-          <Link
-            href="/image-to-pixel-art"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Image converter
-          </Link>
-          <Link
-            href="/perler-bead-pattern-maker"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Perler beads
-          </Link>
-          <Link
-            href="/crochet-tapestry-pattern-maker"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Crochet
-          </Link>
-          <Link
-            href="/minecraft-pixel-art#tool"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Build planner
-          </Link>
-          <Link
-            href="/minecraft-pixel-art-generator"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Generator
-          </Link>
-          <Link
-            href="/image-to-minecraft-pixel-art"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Image→MC
-          </Link>
-          <Link
-            href="/minecraft-pixel-art-maker"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Maker
-          </Link>
-          <Link
-            href="/minecraft-pixel-art-converter"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Converter
-          </Link>
-          <Link
-            href="/tutorials"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Tutorials
-          </Link>
-          <Link
-            href="/privacy"
-            className="hidden md:inline hover:text-[var(--pixel-lime)]"
-          >
-            Privacy
-          </Link>
-          <span className="hidden md:inline">100%</span>
-        </nav>
+      </div>
+      <DirectoryBadges />
+      <div className="border-t border-[var(--line)] bg-black/55">
+        <div className="mx-auto flex min-h-[34px] max-w-[1180px] flex-wrap items-center justify-between gap-3 px-4 py-1.5 font-mono text-[11px]">
+          <div className="flex items-center gap-3">
+            <span className="bg-[rgba(51,255,51,0.18)] px-2 py-0.5 text-[var(--pixel-lime)]">
+              pixvael
+            </span>
+            <span className="hidden sm:inline">~/canvas</span>
+            <span className="text-[var(--pixel-lime)]">● ready · local only</span>
+          </div>
+          <span>Free · No upload · No watermark</span>
+        </div>
       </div>
     </footer>
   );

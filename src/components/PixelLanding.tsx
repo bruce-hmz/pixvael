@@ -9,6 +9,7 @@ import {
   StudioHero,
   StudioHowTo,
   StudioPage,
+  StudioRelatedTools,
 } from '@/components/studio/StudioSections';
 import type { HowTo } from '@/lib/structured-data';
 
@@ -41,6 +42,7 @@ type PixelLandingProps = {
   howTo?: HowTo;
   // 'studio' = 2026-11 新版设计(只支持 pixel 模式);页面路径还要加进 lib/studio.ts 的 STUDIO_PATHS
   variant?: 'classic' | 'studio';
+  currentPath?: string;
 };
 
 export function PixelLanding({
@@ -68,6 +70,7 @@ export function PixelLanding({
   faqs,
   howTo,
   variant = 'classic',
+  currentPath,
 }: PixelLandingProps) {
   if (variant === 'studio' && mode === 'pixel') {
     return (
@@ -86,6 +89,7 @@ export function PixelLanding({
         {howTo && <StudioHowTo howTo={howTo} />}
         {children}
         {faqs && <StudioFaq faqs={faqs} />}
+        <StudioRelatedTools currentPath={currentPath} />
       </StudioPage>
     );
   }

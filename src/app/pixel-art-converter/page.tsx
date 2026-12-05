@@ -25,17 +25,22 @@ const faqs = [
     answer:
       'Yes. Alpha transparency carries through the conversion — transparent areas remain transparent in the exported pixel-art PNG.',
   },
+  {
+    question: 'Can I preview a pixel art grid and export 1px per block?',
+    answer:
+      'Yes. Toggle the built-in pixel grid overlay inside the image pixelator to inspect exact cell boundaries, then export at 1 px/block (for sprite sheets), full source resolution, or 2× upscaled PNG with zero watermark.',
+  },
 ];
 
 export const metadata: Metadata = {
-  title: 'Pixel Art Converter — Free Online Tool',
+  title: 'Pixel Art Converter & Image Pixelator — Free Online Tool',
   description:
-    'Convert images to pixel art online. Grid size, palettes, and dithering with crisp PNG export — free, no signup, and files never leave your device.',
+    'Free online pixel art converter, image pixelator, and pixel generator. Convert JPG, PNG, or WebP to pixel art with grid overlay, retro palettes, and dithering — no signup, no watermark.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'Pixel Art Converter — Free Online Tool',
+    title: 'Pixel Art Converter & Image Pixelator — Free Online Tool',
     description:
-      'Convert any image to pixel art in your browser. Free, private, no signup.',
+      'Convert any image to pixel art in your browser with our free online pixelator. Grid overlay, retro palettes, dithering, and crisp PNG export.',
     url: pageUrl,
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
@@ -46,13 +51,14 @@ export default function PixelArtConverterPage() {
   return (
     <PixelLanding
       variant="studio"
+      currentPath="/pixel-art-converter"
       eyebrow="/ pixel art converter"
       breadcrumbs={[{ name: 'Image to Pixel Art', href: '/image-to-pixel-art' }]}
-      title="Pixel art converter"
-      description="Convert any image to pixel art right here. Set the grid, pick a palette, toggle dithering, and export a crisp PNG — free, private, no signup."
+      title="Pixel art converter & image pixelator"
+      description="Convert any image to pixel art with our free online pixelator and pixel generator. Tune the pixel art grid, snap to retro palettes, toggle dithering, and export crisp PNGs — zero uploads, zero watermarks."
       defaultPixelSize={12}
       defaultPaletteId="full"
-      facts={['JPG · PNG · WebP', 'local conversion', 'PNG export']}
+      facts={['JPG · PNG · WebP', 'pixel grid & dithering', '1px / 2× PNG export']}
       howTo={{
         name: 'How to use the pixel art converter',
         steps: [
@@ -135,6 +141,20 @@ export default function PixelArtConverterPage() {
             Minecraft pixel art generator
           </a>{' '}
           maps converted art onto real block colors with a material list.
+        </p>
+      </StudioProse>
+
+      <StudioProse title="Online image pixelator & pixel generator without AI">
+        <p>
+          Whether you search for a pixel art converter, an online pixelator, or
+          a deterministic pixel generator, the goal is identical: turn an image
+          into pixel art without muddy AI artifacts. Every pixel cell is computed
+          locally on HTML5 Canvas using exact block downsampling, optional
+          PICO-8 or Game Boy palette quantization, and Floyd-Steinberg
+          dithering. Toggle the pixel art grid to verify sprite proportions,
+          drag the split-screen Compare handle to judge sharpness, and download
+          at 1 px/block for game engines or 2× nearest-neighbor PNG for crisp
+          sharing.
         </p>
       </StudioProse>
 

@@ -22,10 +22,10 @@ function StudioHeader({ pathname }: { pathname: string }) {
     pathname.startsWith('/perler-bead-pattern-maker');
   const links = [
     // active = 当前栏目(高亮);aria-current 只给正好是这一页的链接
-    { href: '/image-to-pixel-art', label: 'Image to Pixel Art', short: 'Pixel art', active: isStudioPath(pathname) && !isCraftPage },
+    { href: '/pixel-art-converter', label: 'Pixel Art Converter', short: 'Converter', active: isStudioPath(pathname) && !isCraftPage },
     { href: '/perler-bead-pattern-maker', label: 'Perler Beads', short: 'Perler', active: pathname.startsWith('/perler-bead-pattern-maker') },
     { href: '/crochet-tapestry-pattern-maker', label: 'Crochet', short: 'Crochet', active: pathname.startsWith('/crochet-tapestry-pattern-maker') },
-    { href: '/minecraft-pixel-art', label: 'Minecraft', short: 'Minecraft', active: isMinecraftPage },
+    { href: '/minecraft-pixel-art-generator', label: 'Minecraft Generator', short: 'Minecraft', active: isMinecraftPage },
     { href: '/tutorials', label: 'Tutorials', short: null, active: pathname.startsWith('/tutorials') },
   ];
 
@@ -61,7 +61,7 @@ function StudioHeader({ pathname }: { pathname: string }) {
               aria-current={pathname === link.href ? 'page' : undefined}
               data-active={link.active ? 'true' : undefined}
               onClick={
-                link.href === '/minecraft-pixel-art'
+                link.href === '/minecraft-pixel-art-generator'
                   ? () => trackMinecraftNav(isMinecraftPage)
                   : undefined
               }
@@ -125,21 +125,35 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm text-[var(--pixel-lime)] md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 text-sm text-[var(--pixel-lime)] md:flex">
           <Link
-            href="/image-to-pixel-art"
-            aria-current={pathname === '/image-to-pixel-art' ? 'page' : undefined}
+            href="/pixel-art-converter"
+            aria-current={pathname === '/pixel-art-converter' ? 'page' : undefined}
             className="hover:text-[var(--pixel-cyan)] aria-[current=page]:text-[var(--paper)]"
           >
-            Image to Pixel Art
+            Pixel Art Converter
           </Link>
           <Link
-            href="/minecraft-pixel-art"
-            aria-current={isMinecraftPage ? 'page' : undefined}
+            href="/minecraft-pixel-art-generator"
+            aria-current={pathname === '/minecraft-pixel-art-generator' ? 'page' : undefined}
             onClick={() => trackMinecraftNav(isMinecraftPage)}
             className="hover:text-[var(--pixel-cyan)] aria-[current=page]:text-[var(--paper)]"
           >
-            Minecraft Pixel Art
+            Minecraft Generator
+          </Link>
+          <Link
+            href="/perler-bead-pattern-maker"
+            aria-current={pathname === '/perler-bead-pattern-maker' ? 'page' : undefined}
+            className="hover:text-[var(--pixel-cyan)] aria-[current=page]:text-[var(--paper)]"
+          >
+            Perler Beads
+          </Link>
+          <Link
+            href="/tutorials"
+            aria-current={pathname.startsWith('/tutorials') ? 'page' : undefined}
+            className="hover:text-[var(--pixel-cyan)] aria-[current=page]:text-[var(--paper)]"
+          >
+            Tutorials
           </Link>
         </nav>
 
@@ -149,7 +163,7 @@ export function Header() {
         >
           <span className="sm:hidden">Upload</span>
           <span className="hidden sm:inline">
-            {isMinecraftPage ? 'Open planner' : 'Open tool'}
+            {isMinecraftPage ? 'Open generator' : 'Open tool'}
           </span>
         </Link>
       </div>

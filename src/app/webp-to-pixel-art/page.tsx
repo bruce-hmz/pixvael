@@ -25,17 +25,22 @@ const faqs = [
     answer:
       'No. WebP decoding and pixelation happen entirely in your browser with Canvas — the file never leaves your device.',
   },
+  {
+    question: 'Does converting WebP to pixel art preserve transparency and export PNG?',
+    answer:
+      'Yes. Transparent WebP stickers and web assets keep their alpha channel, and the finished pixel art downloads as a universally compatible PNG that opens cleanly in Discord, Steam, and game engines.',
+  },
 ];
 
 export const metadata: Metadata = {
-  title: 'WebP to Pixel Art — Free Online Converter',
+  title: 'WebP to Pixel Art — Free Online WebP to PNG Pixelator',
   description:
-    'Turn any WebP image into pixel art online. Choose block size, palette, and dithering, then download a sharp PNG — free, private, no upload.',
+    'Convert any WebP image or browser screenshot into crisp pixel art online and export a universal PNG. Adjust grid size, palette, and dithering — free, private, no upload.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'WebP to Pixel Art — Free Online Converter',
+    title: 'WebP to Pixel Art — Free Online WebP to PNG Pixelator',
     description:
-      'Convert WebP images to pixel art in your browser. Free, private, no signup — nothing uploaded.',
+      'Convert WebP images to pixel art PNGs in your browser. Free, private, no signup — nothing uploaded.',
     url: pageUrl,
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
@@ -46,6 +51,7 @@ export default function WebpToPixelArtPage() {
   return (
     <PixelLanding
       variant="studio"
+      currentPath="/webp-to-pixel-art"
       eyebrow="/ webp to pixel art"
       breadcrumbs={[{ name: 'Image to Pixel Art', href: '/image-to-pixel-art' }]}
       title="WebP to pixel art"

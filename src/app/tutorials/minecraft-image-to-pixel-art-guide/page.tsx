@@ -20,9 +20,9 @@ const faqs = [
       'Anything your browser can open: JPG, PNG, WebP, and GIF frames all work. PNG is best for logos and sprites because transparent areas can be excluded from the build; photos convert well from JPG at any quality.',
   },
   {
-    question: 'Can I use the exported schematic on Bedrock?',
+    question: 'Can I use the exported build file on Bedrock or Litematica?',
     answer:
-      'The .schematic file targets Java Edition tooling such as WorldEdit and Litematica. Bedrock players should build from the blueprint PNG and material list — the grid, coordinates, and block counts are identical — or wait for native Bedrock export support.',
+      'Yes. The Minecraft pixel art generator now exports native .litematic files for Java Litematica, native .mcstructure files for Bedrock Edition structure blocks, and classic .schematic files for WorldEdit — alongside the blueprint PNG and survival material CSV.',
   },
   {
     question: 'How do I continue a piece tomorrow?',

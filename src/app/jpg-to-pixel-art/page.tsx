@@ -25,17 +25,22 @@ const faqs = [
     answer:
       'Yes. The conversion runs entirely in your browser — the image is decoded locally with Canvas and never leaves your device.',
   },
+  {
+    question: 'What format does the JPG pixelator export?',
+    answer:
+      'Always lossless PNG. Saving pixel art back as a JPG re-introduces blurry compression blocks around sharp pixel edges, so Pixvael exports hard-edged PNGs at 1 px/block, source size, or 2× scale.',
+  },
 ];
 
 export const metadata: Metadata = {
-  title: 'JPG to Pixel Art — Free Online Converter',
+  title: 'JPG to Pixel Art — Free Online JPG Pixelator',
   description:
-    'Turn any JPG photo into crisp pixel art online. Pick a block size and palette, add dithering, and download a sharp PNG — free, no signup, nothing uploaded.',
+    'Convert any JPG or JPEG photo into crisp pixel art online without compression blur. Pick a block size and palette, add dithering, and export a lossless PNG — free, private, no upload.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'JPG to Pixel Art — Free Online Converter',
+    title: 'JPG to Pixel Art — Free Online JPG Pixelator',
     description:
-      'Convert JPG photos to pixel art in your browser. Free, private, no signup — no upload, no watermark.',
+      'Convert JPG photos to crisp, lossless PNG pixel art in your browser. Free, private, no signup — no upload, no watermark.',
     url: pageUrl,
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
@@ -46,6 +51,7 @@ export default function JpgToPixelArtPage() {
   return (
     <PixelLanding
       variant="studio"
+      currentPath="/jpg-to-pixel-art"
       eyebrow="/ jpg to pixel art"
       breadcrumbs={[{ name: 'Image to Pixel Art', href: '/image-to-pixel-art' }]}
       title="JPG to pixel art"

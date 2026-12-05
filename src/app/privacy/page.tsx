@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
+import { buildBreadcrumbSchema } from '@/lib/structured-data';
 
 const pageUrl = 'https://pixvael.com/privacy';
 const LAST_UPDATED = 'September 17, 2026';
@@ -152,6 +154,12 @@ export default function PrivacyPage() {
           ))}
         </section>
       </div>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'Home', url: 'https://pixvael.com' },
+          { name: 'Privacy Policy', url: pageUrl },
+        ])}
+      />
     </div>
   );
 }

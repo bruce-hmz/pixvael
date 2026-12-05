@@ -25,17 +25,22 @@ const faqs = [
     answer:
       'Yes. Conversions run locally and exports are yours to use — for avatars, sprites, perler patterns, posters, or anything else. No account, no watermark, no usage restrictions.',
   },
+  {
+    question: 'Can I turn drawings, illustrations, and screenshots into pixel art?',
+    answer:
+      'Yes. Clean illustrations, cartoons, game screenshots, and bold drawings often pixelate even more cleanly than camera photos because their outlines and flat color fills snap neatly onto a coarse grid.',
+  },
 ];
 
 export const metadata: Metadata = {
-  title: 'Picture to Pixel Art — Free Online Converter',
+  title: 'Picture to Pixel Art — Turn Pictures Into Pixel Art',
   description:
-    'Turn any picture into pixel art online. See how downsampling, palettes, and dithering shape the result, then download a crisp PNG — free, private, no upload.',
+    'Turn any picture, drawing, illustration, or screenshot into pixel art online. Control grid size, retro palettes, and dithering, then export crisp PNGs — free, local, no upload.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'Picture to Pixel Art — Free Online Converter',
+    title: 'Picture to Pixel Art — Turn Pictures Into Pixel Art',
     description:
-      'Convert pictures to pixel art in your browser. Free, private, no signup — no upload, no watermark.',
+      'Convert pictures, drawings, and screenshots to pixel art in your browser. Free, private, no signup, no watermark.',
     url: pageUrl,
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
@@ -46,6 +51,7 @@ export default function PictureToPixelArtPage() {
   return (
     <PixelLanding
       variant="studio"
+      currentPath="/picture-to-pixel-art"
       eyebrow="/ picture to pixel art"
       breadcrumbs={[{ name: 'Image to Pixel Art', href: '/image-to-pixel-art' }]}
       title="Picture to pixel art"

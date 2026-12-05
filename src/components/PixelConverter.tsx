@@ -14,6 +14,7 @@ import {
   MINECRAFT_PALETTE,
   MINECRAFT_VERSIONS,
   blocksForVersion,
+  formatMinecraftStacks,
   isMinecraftVersionId,
   type MinecraftBlock,
   type MinecraftMaterial,
@@ -78,6 +79,12 @@ const MINECRAFT_GRID_MIN = 16;
 const MINECRAFT_GRID_MAX = 128;
 const MINECRAFT_GRID_STEP = 8;
 const CONVERTER_WIDTHS = [24, 32, 48, 64] as const;
+const CONVERTER_SAMPLES = [
+  { id: 'portrait', label: 'Portrait', src: '/hero-portrait-v2.jpg' },
+  { id: 'cat', label: 'Cat', src: '/hero-cat.jpg' },
+  { id: 'hero', label: 'Game hero', src: '/hero-character.jpg' },
+  { id: 'minecraft', label: 'Minecraft scene', src: '/hero-minecraft.jpg' },
+] as const;
 
 type Props = {
   defaultPixelSize?: number;
@@ -871,6 +878,49 @@ export function PixelConverter({
     };
     img.src = url;
   }, [edition, isMinecraftMapArt, isMinecraftMode, trackPixelEvent]);
+
+  const handleSample = useCallback((sample: (typeof CONVERTER_SAMPLES)[number]) => {
+    setRestoredMinecraftMode(null);
+    setError(null);
+    setIsRestoredImage(false);
+    setConverterPreviews([]);
+    if (isMinecraftMapArt) setCrop(DEFAULT_CROP);
+    pendingProjectRef.current = null;
+    renderedSourceRef.current = '';
+    progressStartedRef.current = '';
+    resumedBuildRef.current = '';
+    makerEditedRef.current = '';
+    const token = ++tokenRef.current;
+    const nextSourceId = `sample:${sample.id}`;
+    const img = new Image();
+    img.onload = () => {
+      if (token !== tokenRef.current) return;
+      const normalizedSource = rememberImageForMinecraftMode(img, nextSourceId);
+      setSourceId(nextSourceId);
+      setCompletedCells(new Set());
+      setHoveredCell(null);
+      setHoveredBlock(null);
+      if (!isMinecraftMode || !normalizedSource) {
+        setImage(img);
+        return;
+      }
+      const normalizedImage = new Image();
+      normalizedImage.onload = () => {
+        if (token !== tokenRef.current) return;
+        setImage(normalizedImage);
+      };
+      normalizedImage.onerror = () => {
+        if (token !== tokenRef.current) return;
+        setImage(img);
+      };
+      normalizedImage.src = normalizedSource;
+    };
+    img.onerror = () => {
+      if (token !== tokenRef.current) return;
+      setError(`Could not load the ${sample.label.toLowerCase()} sample image.`);
+    };
+    img.src = sample.src;
+  }, [isMinecraftMapArt, isMinecraftMode]);
 
   // Chrome 插件导入:插件抓取右键图片后向页面 postMessage,这里转成 File 复用 handleFile。
   // 契约(与 extension/background.js 对应):插件轮询 documentElement 上的
@@ -1707,50 +1757,65 @@ export function PixelConverter({
       )}
 
       {!image ? (
-        <button
-          type="button"
-          onDragOver={(e) => {
-            e.preventDefault();
-            setIsDragging(true);
-          }}
-          onDragLeave={() => setIsDragging(false)}
-          onDrop={handleDrop}
-          onClick={() => fileInputRef.current?.click()}
-          className={`checker-field m-4 flex min-h-[360px] w-[calc(100%-2rem)] cursor-pointer flex-col items-center justify-center border-2 border-dashed p-6 text-center transition-colors sm:p-10 ${
-            isDragging
-              ? 'border-[var(--pixel-lime)] bg-[rgba(184,255,61,0.1)]'
-              : 'border-[var(--line-bright)] hover:border-[var(--pixel-lime)]'
-          }`}
-        >
-          <span
-            className="mb-7 grid size-24 grid-cols-4 gap-1"
-            aria-hidden="true"
+        <div className="m-4">
+          <button
+            type="button"
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragging(true);
+            }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={handleDrop}
+            onClick={() => fileInputRef.current?.click()}
+            className={`checker-field flex min-h-[340px] w-full cursor-pointer flex-col items-center justify-center border-2 border-dashed p-6 text-center transition-colors sm:p-10 ${
+              isDragging
+                ? 'border-[var(--pixel-lime)] bg-[rgba(184,255,61,0.1)]'
+                : 'border-[var(--line-bright)] hover:border-[var(--pixel-lime)]'
+            }`}
           >
-            {Array.from({ length: 16 }).map((_, i) => (
-              <span
-                key={i}
-                className={
-                  i === 5 || i === 6 || i === 9 || i === 10
-                    ? 'bg-[var(--pixel-lime)]'
-                    : i % 3 === 0
-                      ? 'bg-[var(--pixel-gold)]'
-                      : 'bg-[rgba(246,241,223,0.2)]'
-                }
-              />
+            <span
+              className="mb-7 grid size-24 grid-cols-4 gap-1"
+              aria-hidden="true"
+            >
+              {Array.from({ length: 16 }).map((_, i) => (
+                <span
+                  key={i}
+                  className={
+                    i === 5 || i === 6 || i === 9 || i === 10
+                      ? 'bg-[var(--pixel-lime)]'
+                      : i % 3 === 0
+                        ? 'bg-[var(--pixel-gold)]'
+                        : 'bg-[rgba(246,241,223,0.2)]'
+                  }
+                />
+              ))}
+            </span>
+            <span className="font-pixel text-lg leading-relaxed text-[var(--paper)] sm:text-2xl">
+              {isMinecraftMapArt ? 'Choose an image for map art' : isMinecraftMode ? 'Choose a build image' : 'Upload image'}
+            </span>
+            <span className="mt-4 max-w-md text-sm leading-6 text-[var(--paper-muted)] sm:text-base">
+              {isMinecraftMode
+                ? isMinecraftMapArt
+                  ? 'Drop a clear JPG, PNG, or WebP. Pixvael crops it to a square 128 × 128 Java map canvas locally.'
+                  : 'Drop a clear JPG, PNG, or WebP. Pixvael will map it to Minecraft blocks and build a material list locally.'
+                : 'Drop a JPG, PNG, or WebP here. The conversion runs in your browser, so the source image stays on your machine.'}
+            </span>
+            <span className="pixel-button mt-7 text-sm">Choose file</span>
+          </button>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 border border-[var(--line)] bg-black/30 px-4 py-3 font-mono text-xs">
+            <span className="text-[var(--paper-muted)]">Or try an example:</span>
+            {CONVERTER_SAMPLES.map((sample) => (
+              <button
+                key={sample.id}
+                type="button"
+                onClick={() => handleSample(sample)}
+                className="min-h-9 cursor-pointer border border-[var(--line-bright)] bg-black/40 px-3 py-1.5 text-[var(--paper)] transition-colors hover:border-[var(--pixel-lime)] hover:text-[var(--pixel-lime)]"
+              >
+                {sample.label}
+              </button>
             ))}
-          </span>
-          <span className="font-pixel text-lg leading-relaxed text-[var(--paper)] sm:text-2xl">
-            {isMinecraftMapArt ? 'Choose an image for map art' : isMinecraftMode ? 'Choose a build image' : 'Upload image'}
-          </span>
-          <span className="mt-4 max-w-md text-sm leading-6 text-[var(--paper-muted)] sm:text-base">
-            {isMinecraftMode
-              ? isMinecraftMapArt
-                ? 'Drop a clear JPG, PNG, or WebP. Pixvael crops it to a square 128 × 128 Java map canvas locally.'
-                : 'Drop a clear JPG, PNG, or WebP. Pixvael will map it to Minecraft blocks and build a material list locally.'
-              : 'Drop a JPG, PNG, or WebP here. The conversion runs in your browser, so the source image stays on your machine.'}
-          </span>
-          <span className="pixel-button mt-7 text-sm">Choose file</span>
-        </button>
+          </div>
+        </div>
       ) : (
         <div
           className={`grid gap-4 p-4 ${
@@ -2612,11 +2677,12 @@ export function PixelConverter({
             </div>
           )}
           {!mapStats && (
-            <div className="mt-3 grid gap-2 border border-[var(--line)] bg-black/25 p-3 font-mono text-xs text-[var(--paper-muted)] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-3 grid gap-2 border border-[var(--line)] bg-black/25 p-3 font-mono text-xs text-[var(--paper-muted)] sm:grid-cols-2 lg:grid-cols-5">
               <span>Artwork Pixels {minecraftGrid.columns} × {minecraftGrid.rows}</span>
               <span>Build Footprint {minecraftGrid.columns} × {minecraftGrid.rows}</span>
               <span>Non-Air Blocks {minecraftBlockTotal.toLocaleString()}</span>
-              <span>Total Positions {(minecraftGrid.columns * minecraftGrid.rows).toLocaleString()}</span>
+              <span>Unique Materials {minecraftMaterials.length}</span>
+              <span>Estimated Stacks {minecraftEstimatedStacks.toLocaleString()}</span>
             </div>
           )}
           <div className="mt-4 grid border-l border-t border-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
@@ -2636,6 +2702,11 @@ export function PixelConverter({
                   </span>
                   <span className="mt-1 block font-mono text-sm text-[var(--paper)]">
                     {material.count.toLocaleString()}
+                    {material.count >= 64 && (
+                      <span className="ml-1.5 text-[11px] text-[var(--paper-muted)]">
+                        ({formatMinecraftStacks(material.count)})
+                      </span>
+                    )}
                   </span>
                 </span>
               </div>

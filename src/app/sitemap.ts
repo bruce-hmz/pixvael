@@ -28,7 +28,14 @@ const ROUTES = [
 // 站点级最后更新日期。每次内容更新后手动 bump。
 // 之前用 new Date() 让 lastmod 每次 build 都变 → Google 学会忽略该字段;
 // 改成固定日期让 Google 能正确判断页面新鲜度。
-const LAST_UPDATED = '2026-11-22';
+const LAST_UPDATED = '2026-12-06';
+
+const HIGH_PRIORITY_ROUTES = new Set([
+  '/minecraft-pixel-art-generator',
+  '/pixel-art-converter',
+  '/image-to-pixel-art',
+  '/perler-bead-pattern-maker',
+]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://pixvael.com';
@@ -37,6 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${base}${r}`,
     lastModified,
     changeFrequency: 'weekly' as const,
-    priority: r === '' ? 1 : r === '/privacy' ? 0.3 : 0.8,
+    priority:
+      r === ''
+        ? 1
+        : r === '/privacy'
+          ? 0.3
+          : HIGH_PRIORITY_ROUTES.has(r)
+            ? 0.9
+            : 0.8,
   }));
 }

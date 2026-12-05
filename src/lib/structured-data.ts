@@ -85,6 +85,28 @@ export function buildOrganizationSchema(options?: {
   };
 }
 
+export function buildWebSiteSchema(options?: {
+  url?: string;
+  description?: string;
+}) {
+  const url = options?.url ?? 'https://pixvael.com';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Pixvael',
+    alternateName: 'Pixvael Image to Pixel Art Converter',
+    url,
+    description:
+      options?.description ??
+      'Free online image to pixel art converter, image pixelator, and Minecraft pixel art generator that runs locally in your browser.',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Pixvael',
+      url,
+    },
+  };
+}
+
 export function buildArticleSchema(options: {
   headline: string;
   description: string;

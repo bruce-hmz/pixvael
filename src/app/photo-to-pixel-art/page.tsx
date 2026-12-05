@@ -25,17 +25,22 @@ const faqs = [
     answer:
       'Not necessarily. With dithering enabled, a limited palette like 8-bit (PICO-8) recreates gradients with color mixing instead of harsh bands — the classic retro pixel-art look rather than a mosaic.',
   },
+  {
+    question: 'How do I turn a portrait photo into a clean pixel avatar?',
+    answer:
+      'Crop closely around the face and shoulders first, set block size to 8–12 px, enable Floyd-Steinberg dithering to soften skin shading, and compare Full color against PICO-8 using the split-screen slider before exporting.',
+  },
 ];
 
 export const metadata: Metadata = {
-  title: 'Photo to Pixel Art — Free Online Converter',
+  title: 'Photo to Pixel Art — Turn Any Photo Into Pixel Art',
   description:
-    'Turn any photo into pixel art online. Pick block size and palette for portraits, pets, or scenery and export a crisp PNG — free, private, no upload.',
+    'Turn any photo into pixel art online without AI. Presets for portraits, pets, and scenery with palettes, dithering, and crisp PNG export — free, no upload.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'Photo to Pixel Art — Free Online Converter',
+    title: 'Photo to Pixel Art — Turn Any Photo Into Pixel Art',
     description:
-      'Turn photos into pixel art in your browser. Free, private, no signup — your photo never leaves your device.',
+      'Turn photos into pixel art in your browser with portraits, pets, and scenery presets. Free, private, no signup.',
     url: pageUrl,
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
@@ -46,6 +51,7 @@ export default function PhotoToPixelArtPage() {
   return (
     <PixelLanding
       variant="studio"
+      currentPath="/photo-to-pixel-art"
       eyebrow="/ photo to pixel art"
       breadcrumbs={[{ name: 'Image to Pixel Art', href: '/image-to-pixel-art' }]}
       title="Photo to pixel art"

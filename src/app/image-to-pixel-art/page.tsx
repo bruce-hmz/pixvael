@@ -8,6 +8,7 @@ import {
   StudioInfoGrid,
   StudioPage,
   StudioProse,
+  StudioRelatedTools,
 } from '@/components/studio/StudioSections';
 import type { HowTo } from '@/lib/structured-data';
 import { JsonLd } from '@/components/JsonLd';
@@ -37,14 +38,14 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Image to Pixel Art Converter — Free Online Tool',
+  title: 'Image to Pixel Art Studio — Side-by-Side Online Pixelator',
   description:
-    'Convert any image to pixel art online. Adjust grid size, palette, and dithering, then export a crisp PNG — free, private, no signup, runs in your browser.',
+    'Interactive image to pixel art studio with split-screen compare, pixel grid overlay, live palette previews, dithering, and crisp PNG export — free, no signup.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'Image to Pixel Art Converter — Free Online Tool',
+    title: 'Image to Pixel Art Studio — Side-by-Side Online Pixelator',
     description:
-      'Convert any image to pixel art in your browser. Free, private, no signup — your image never leaves your device.',
+      'Compare original and pixel art side by side in your browser. Live palette previews, pixel grid, dithering, and watermark-free PNG export.',
     url: pageUrl,
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
@@ -65,10 +66,10 @@ export default function ImageToPixelArtPage() {
   return (
     <StudioPage>
       <StudioHero
-        title="Image to pixel art"
-        description="Convert any image to pixel art in your browser. Set the grid size, pick a palette, toggle dithering, and download a sharp PNG — no signup, no upload."
-        facts={['any image format', 'local conversion', 'PNG export']}
-        breadcrumbs={[{ name: 'Image to Pixel Art', href: '/image-to-pixel-art' }]}
+        title="Image to pixel art studio"
+        description="Side-by-side image to pixel art workbench with instant split-screen compare, pixel grid overlay, live palette thumbnails, and 1px or 2× crisp PNG export — 100% local."
+        facts={['side-by-side compare', 'pixel grid overlay', '1px / 2× PNG export']}
+        breadcrumbs={[{ name: 'Image to Pixel Art Studio', href: '/image-to-pixel-art' }]}
         note="Images stay on this device; analytics record tool actions, never image contents or file names."
       />
 
@@ -223,6 +224,7 @@ export default function ImageToPixelArtPage() {
         ])}
       />
       <StudioFaq faqs={faqs} />
+      <StudioRelatedTools currentPath="/image-to-pixel-art" />
     </StudioPage>
   );
 }

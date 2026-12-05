@@ -7,6 +7,7 @@ import { FaqSection, InfoGrid } from '@/components/PixelLanding';
 import { TrackedModeLink } from '@/components/TrackedModeLink';
 import {
   buildWebAppSchema,
+  buildWebSiteSchema,
   buildFaqSchema,
   buildOrganizationSchema,
   buildHowToSchema,
@@ -89,6 +90,16 @@ const faqs = [
     answer:
       'Yes. The output PNG is a hard-edged image with no smoothing, so it scales crisply into game engines, websites, or print. You own everything you generate.',
   },
+  {
+    question: 'Does this online image pixelator use AI?',
+    answer:
+      'No. Pixvael is a deterministic Canvas pixel generator and image pixelator — every cell is an exact downsampled square with zero AI hallucinations, blurry edges, or warped faces.',
+  },
+  {
+    question: 'Can I convert an image into Minecraft blocks and export .litematic files?',
+    answer:
+      'Yes. Open the Minecraft pixel art generator to map any photo onto 52 real Minecraft blocks, edit individual cells, view survival stack counts, and export native .litematic (Java), .mcstructure (Bedrock), and .schematic (WorldEdit) files.',
+  },
 ];
 
 const showcaseCases = [
@@ -145,16 +156,18 @@ export default function Home() {
     <div className="page-shell">
       <section className="rail-frame grid gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
         <div className="py-2 sm:py-6 lg:py-0">
-          <p className="terminal-label">/ pixel art tools</p>
-          <h1 className="crt-title mt-5 max-w-[320px] break-words text-[3rem] leading-[1.03] sm:max-w-5xl sm:text-[clamp(3.2rem,6vw,5.6rem)]">
-            <span className="block text-[var(--paper)] [text-shadow:none]">Free Online </span>
-            <span className="block text-[var(--pixel-lime)] sm:inline">Pixel Art Tools</span>
+          <p className="terminal-label">/ image to pixel art · online pixelator</p>
+          <h1 className="crt-title mt-5 max-w-[320px] break-words text-[3rem] leading-[1.03] sm:max-w-5xl sm:text-[clamp(3.2rem,6vw,5.4rem)]">
+            <span className="block text-[var(--paper)] [text-shadow:none]">Image to </span>
+            <span className="block text-[var(--pixel-lime)] sm:inline">Pixel Art Converter</span>
           </h1>
           <p className="mt-8 max-w-[320px] text-base leading-7 text-[var(--paper)] sm:max-w-2xl sm:text-lg">
-            Turn any image into crisp pixel art — or rebuild a photo as a
-            Minecraft build. Customize block size, palette, and dithering, then
-            export a sharp PNG. Image processing runs in your browser with no
-            signup and no upload.
+            Turn any image, photo, or picture into crisp pixel art in seconds —
+            without AI distortion. Use our free online image pixelator and pixel
+            generator with custom grid size, retro palettes, and Floyd-Steinberg
+            dithering, or switch to the Minecraft pixel art generator for
+            build-ready block plans. Runs 100% locally in your browser with no
+            signup, no upload, and no watermark.
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:max-w-md sm:flex-row">
@@ -165,13 +178,13 @@ export default function Home() {
               Choose an image
             </label>
             <TrackedModeLink
-              href="/minecraft-pixel-art"
+              href="/minecraft-pixel-art-generator"
               fromStep="pixel"
               toStep="build"
               switchLocation="home_hero"
               className="pixel-button pixel-button-secondary text-sm"
             >
-              Minecraft mode
+              Minecraft generator
             </TrackedModeLink>
           </div>
 
@@ -350,13 +363,45 @@ export default function Home() {
               <p className="font-mono text-xs text-[var(--pixel-lime)]">
                 step {String(i + 1).padStart(2, '0')}
               </p>
-              <p className="mt-2 font-black text-[var(--paper)]">{step.name}</p>
+              <h3 className="mt-2 font-black text-[var(--paper)]">{step.name}</h3>
               <p className="mt-2 leading-7 text-[var(--paper-muted)]">
                 {step.text}
               </p>
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="pixel-panel mt-16 p-6 sm:p-8">
+        <p className="terminal-label">why deterministic pixelation</p>
+        <h2 className="mt-4 text-3xl font-black text-[var(--paper)]">
+          Free Online Image Pixelator &amp; Pixel Generator — Without AI
+        </h2>
+        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+          AI image filters often invent muddy half-pixels and alter faces when
+          you try to turn an image into pixel art. Pixvael works as a
+          deterministic online pixelator and pixel art generator: every square
+          on the grid maps to one exact color with crisp nearest-neighbor
+          edges, optional Floyd-Steinberg dithering, and preserved PNG
+          transparency. Whether you need to convert to pixel art for indie game
+          sprites, retro Discord avatars, perler bead references, or{' '}
+          <a
+            href="/minecraft-pixel-art-generator"
+            className="text-[var(--pixel-lime)] underline"
+          >
+            Minecraft pixel art builds
+          </a>
+          , you get exact pixel dimensions with zero upload latency and zero
+          watermarks. Looking for a side-by-side slider with live pixel grid
+          toggles? Try the{' '}
+          <a
+            href="/pixel-art-converter"
+            className="text-[var(--pixel-lime)] underline"
+          >
+            pixel art converter &amp; image pixelator
+          </a>
+          .
+        </p>
       </section>
 
       <section className="mt-16 grid gap-6 md:grid-cols-2">
@@ -585,17 +630,20 @@ export default function Home() {
       <FaqSection faqs={faqs} faqTitle="Image to Pixel Art FAQ" />
 
       <JsonLd data={buildOrganizationSchema()} />
+      <JsonLd data={buildWebSiteSchema()} />
       <JsonLd
         data={buildWebAppSchema({
+          name: 'Pixvael Image to Pixel Art Converter',
           image: 'https://pixvael.com/hero-portrait-v2.jpg',
           description:
-            'Free online pixel art tools: convert any image or photo to pixel art, and rebuild photos as Minecraft pixel art. Runs in your browser.',
+            'Free online image to pixel art converter, image pixelator, pixel art generator, and Minecraft block art generator. Runs locally in your browser with no upload and no watermark.',
           featureList: [
-            'Image to pixel art converter',
-            'Minecraft pixel art generator',
-            'PNG / JPG / WebP presets',
-            'Retro and Game Boy palettes',
-            'Local processing, no upload',
+            'Image to pixel art converter & online pixelator',
+            'Minecraft pixel art generator with .litematic, .mcstructure, and .schematic export',
+            'PNG / JPG / WebP presets with alpha transparency preservation',
+            'Full color, PICO-8 8-bit, and Game Boy palettes',
+            'Floyd-Steinberg dithering',
+            '100% browser-side local processing, no signup, no watermark',
           ],
         })}
       />

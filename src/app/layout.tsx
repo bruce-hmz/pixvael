@@ -11,19 +11,19 @@ const GA_MEASUREMENT_ID = 'G-9J8DN1GE8J';
 const PVUV_SITE_ID = 'r8EyQCuc';
 
 export const metadata: Metadata = {
-  // 首页(品牌+品类)与内页(关键词+站名)的分工:首页潜在用户搜的是品牌/品类,
-  // title 站名在前;内页继续用 template '%s | Pixvael' 打具体关键词
+  // 首页直攻 image to pixel art + pixel art converter 核心头词并带品牌名;
+  // 内页用 template '%s | Pixvael' 承接垂直词与长尾词。
   title: {
-    default: 'Pixvael — Free Online Pixel Art Tools',
+    default: 'Image to Pixel Art — Free Pixel Art Converter | Pixvael',
     template: '%s | Pixvael',
   },
   description:
-    'Free online pixel art tools by Pixvael: convert any image, photo, JPG or PNG into pixel art or Minecraft blocks in your browser — no signup, no upload.',
+    'Convert any image, photo, JPG, PNG, or WebP to pixel art without AI. Free image pixelator, pixel generator & Minecraft block tool — no signup, no watermark.',
   metadataBase: new URL('https://pixvael.com'),
   openGraph: {
-    title: 'Pixvael — Free Online Pixel Art Tools',
+    title: 'Image to Pixel Art — Free Pixel Art Converter | Pixvael',
     description:
-      'Convert any image, photo, JPG or PNG into pixel art, and rebuild photos as Minecraft pixel art. Free, in-browser, no signup.',
+      'Turn any image or photo into crisp pixel art or Minecraft blocks in your browser. Free online pixelator with palettes, dithering, and watermark-free PNG export.',
     url: 'https://pixvael.com',
     siteName: 'Pixvael',
     type: 'website',
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pixvael — Free Online Pixel Art Tools',
+    title: 'Image to Pixel Art — Free Pixel Art Converter | Pixvael',
     description:
-      'Convert any image, photo, JPG or PNG into pixel art, and rebuild photos as Minecraft pixel art. Free, in-browser, no signup.',
+      'Turn any image or photo into crisp pixel art or Minecraft blocks in your browser. Free, local, no signup, no watermark.',
     images: ['/hero-portrait-v2.jpg'],
   },
 };
