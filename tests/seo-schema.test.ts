@@ -10,13 +10,16 @@ import {
   buildWebSiteSchema,
 } from '../src/lib/structured-data';
 
-test('sitemap includes all canonical routes without trailing slashes or duplicates', () => {
+test('sitemap includes all 20 canonical routes without trailing slashes or duplicates', () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
+  assert.equal(urls.length, 20);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://pixvael.com'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art-generator'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-converter'));
+  assert.ok(urls.includes('https://pixvael.com/perler-bead-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/crochet-tapestry-pattern-maker'));
   for (const route of [
     '/jpg-to-pixel-art',
     '/png-to-pixel-art',

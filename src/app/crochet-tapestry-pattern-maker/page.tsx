@@ -8,6 +8,7 @@ import {
   StudioInfoGrid,
   StudioPage,
   StudioProse,
+  StudioRelatedTools,
 } from '@/components/studio/StudioSections';
 import { JsonLd } from '@/components/JsonLd';
 import {
@@ -115,7 +116,8 @@ export default function CrochetTapestryPatternMakerPage() {
             Perler bead pattern maker
           </Link>{' '}
           with 29×29 pegboard guides, our{' '}
-          <Link href="/image-to-pixel-art">image to pixel art converter</Link>,
+          <Link href="/pixel-art-converter">pixel art converter</Link>, our{' '}
+          <Link href="/image-to-pixel-art">image to pixel art studio</Link>,
           or the{' '}
           <Link href="/minecraft-pixel-art-generator">
             Minecraft pixel art generator
@@ -167,6 +169,7 @@ export default function CrochetTapestryPatternMakerPage() {
         ])}
       />
       <StudioFaq faqs={faqs} title="Crochet tapestry pattern FAQ" />
+      <StudioRelatedTools currentPath="/crochet-tapestry-pattern-maker" />
     </StudioPage>
   );
 }

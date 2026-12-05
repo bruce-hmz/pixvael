@@ -8,6 +8,7 @@ import {
   StudioInfoGrid,
   StudioPage,
   StudioProse,
+  StudioRelatedTools,
 } from '@/components/studio/StudioSections';
 import { JsonLd } from '@/components/JsonLd';
 import {
@@ -38,21 +39,21 @@ const faqs = [
   {
     question: 'Is there any file upload or watermark on exports?',
     answer:
-      'No. All conversion, peg editing, and printable PNG/CSV exports run directly in your browser with no account and no watermark.',
+      'Never. Unlike ad-heavy bead tools that stamp watermarks onto free downloads, Pixvael runs every conversion, peg edit, printable PNG grid, and CSV bead tally locally in your browser — 100% free, no signup, and zero watermarks.',
   },
 ];
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Perler Bead Pattern Maker — Free 29×29 Grid & Color Counter',
+    absolute: 'Perler Bead Pattern Maker — Free No-Watermark 29×29 Grid',
   },
   description:
-    'Convert any image into a Perler bead pattern online. Use 29×29 pegboards, a 32-color fuse bead palette, edit cells, and export PNG grids plus bead CSVs.',
+    'Free Perler bead pattern generator: convert any photo into a pixel art bead pattern on 29×29 pegboards with exact bead counts and watermark-free PNG/CSV export.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'Perler Bead Pattern Maker — Free 29×29 Grid & Color Counter',
+    title: 'Perler Bead Pattern Maker — Free No-Watermark 29×29 Grid',
     description:
-      'Free browser Perler bead pattern generator with 29×29 pegboard dividers, exact bead counts, and printable grid export.',
+      'Turn any image into a watermark-free Perler bead pattern with 29×29 pegboard dividers, 32 fuse bead colors, and exact bead counts.',
     url: pageUrl,
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
@@ -86,12 +87,12 @@ export default function PerlerBeadPatternMakerPage() {
     <StudioPage>
       <StudioHero
         title="Perler bead pattern maker"
-        description="Turn any image or sprite into a ready-to-iron Perler bead pattern. Match a 32-color fuse bead palette, split across 29×29 pegboards, edit individual pegs, and export exact bead counts."
-        facts={['29×29 pegboard presets', '32 fuse bead colors', 'printable PNG & CSV']}
+        description="Turn any image or sprite into a watermark-free Perler bead pattern. Match a 32-color fuse bead palette, split across 29×29 pegboards, edit pegs, and export exact bead counts."
+        facts={['29×29 pegboard presets', '32 fuse bead colors', 'watermark-free PNG & CSV']}
         breadcrumbs={[
           { name: 'Perler Bead Pattern Maker', href: '/perler-bead-pattern-maker' },
         ]}
-        note="Free, browser-local, no signup. Transparent PNGs stay empty pegs."
+        note="100% free, zero watermarks, browser-local. Transparent PNGs stay empty pegs."
       />
 
       <CraftPatternStudio mode="perler" />
@@ -111,13 +112,25 @@ export default function PerlerBeadPatternMakerPage() {
           <Link href="/crochet-tapestry-pattern-maker">
             crochet tapestry pattern maker
           </Link>
-          , our general{' '}
-          <Link href="/image-to-pixel-art">image to pixel art converter</Link>,
+          , our{' '}
+          <Link href="/pixel-art-converter">pixel art converter</Link>,
+          our{' '}
+          <Link href="/image-to-pixel-art">image to pixel art studio</Link>,
           or the{' '}
-          <Link href="/minecraft-map-art-generator">
-            Minecraft map art generator
+          <Link href="/minecraft-pixel-art-generator">
+            Minecraft pixel art generator
           </Link>
           .
+        </p>
+      </StudioProse>
+
+      <StudioProse title="Free Perler bead pattern generator — zero watermarks">
+        <p>
+          Many online fuse bead tools lock clean exports behind paywalls or stamp
+          watermarks across your printable grid. Pixvael&apos;s pixel art bead
+          pattern generator runs 100% locally in your browser so every printable
+          PNG grid, 29×29 pegboard seam guide, and color bead count CSV downloads
+          completely free and watermark-free.
         </p>
       </StudioProse>
 
@@ -164,6 +177,7 @@ export default function PerlerBeadPatternMakerPage() {
         ])}
       />
       <StudioFaq faqs={faqs} title="Perler bead pattern FAQ" />
+      <StudioRelatedTools currentPath="/perler-bead-pattern-maker" />
     </StudioPage>
   );
 }

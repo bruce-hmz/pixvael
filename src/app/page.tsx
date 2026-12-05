@@ -415,8 +415,21 @@ export default function Home() {
             at a glance, and easy to reuse. Game developers drop converted
             sprites straight into engines; streamers and forum users set them as
             avatars; teachers use them in retro-computing and game-design
-            lessons; and hobbyists rebuild them as Minecraft blueprints or
-            cross-stitch patterns. Because the output is a hard-edged PNG, it
+            lessons; and hobbyists rebuild them as Minecraft blueprints,{' '}
+            <a
+              href="/perler-bead-pattern-maker"
+              className="text-[var(--pixel-lime)] underline"
+            >
+              Perler bead patterns
+            </a>
+            , or{' '}
+            <a
+              href="/crochet-tapestry-pattern-maker"
+              className="text-[var(--pixel-lime)] underline"
+            >
+              crochet tapestry charts
+            </a>
+            . Because the output is a hard-edged PNG, it
             scales without blur and stays crisp on any screen.
           </p>
         </div>
@@ -542,6 +555,37 @@ export default function Home() {
                   href: '/minecraft-map-art-generator',
                   name: 'Minecraft Map Art Generator',
                   desc: 'Java map art on a flat 128 × 128 canvas.',
+                },
+              ].map((tool) => (
+                <li key={tool.href}>
+                  <a
+                    href={tool.href}
+                    className="block border border-[var(--line-bright)] bg-black/30 p-3 transition-colors hover:border-[var(--pixel-lime)]"
+                  >
+                    <span className="text-sm font-black text-[var(--paper)]">
+                      {tool.name}
+                    </span>
+                    <span className="mt-1 block text-xs leading-5 text-[var(--paper-muted)]">
+                      {tool.desc}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-8 text-lg font-black text-[var(--paper)]">
+              Craft patterns (no watermark)
+            </h3>
+            <ul className="mt-4 grid gap-3">
+              {[
+                {
+                  href: '/perler-bead-pattern-maker',
+                  name: 'Perler Bead Pattern Maker',
+                  desc: '29 × 29 interlocking pegboard patterns, 32 fuse bead colors, and watermark-free PNG + CSV counts.',
+                },
+                {
+                  href: '/crochet-tapestry-pattern-maker',
+                  name: 'Crochet Tapestry Pattern Maker',
+                  desc: 'Numbered bottom-up RS/WS tapestry crochet charts with yarn color reduction and stitch counts.',
                 },
               ].map((tool) => (
                 <li key={tool.href}>

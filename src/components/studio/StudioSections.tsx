@@ -210,6 +210,16 @@ const RELATED_TOOL_CARDS = [
     title: 'Minecraft Pixel Art Generator',
     desc: 'Map any photo to 52 real Minecraft blocks and export .litematic, .mcstructure, or .schematic.',
   },
+  {
+    href: '/perler-bead-pattern-maker',
+    title: 'Perler Bead Pattern Maker',
+    desc: '29×29 pegboard fuse bead patterns with 32 bead colors, exact counts, and watermark-free export.',
+  },
+  {
+    href: '/crochet-tapestry-pattern-maker',
+    title: 'Crochet Tapestry Pattern Maker',
+    desc: 'Numbered bottom-up RS/WS crochet charts with automatic yarn reduction and stitch counts.',
+  },
 ];
 
 export function StudioRelatedTools({ currentPath }: { currentPath?: string }) {

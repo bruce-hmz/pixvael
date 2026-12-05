@@ -21,8 +21,8 @@
    - **战线 B（Minecraft 非对称主楔子）**：`minecraft pixel art generator` 在美国月搜 **6,600（超过 `image to pixel art` 的 5,400！）**、全球 17.2k、CPC $2.13–$5.14。`pixelartvillage.com` 完全没有此功能，`makebead.com` 仅靠泛模板站住脚。Pixvael 已有原生 `.litematic` + `.mcstructure` + `.schematic` + 128×128 Map Art，是绝对护城河，必须提升为全站一级导航入口并补充一键试玩与堆叠材料计算（Stacks / Shulker Boxes）。
    - **战线 C（外链 12 周追赶 DR 11→15 + 远期日语/拼豆增量）**：通过 `bruce-mac` 上的 `bot:外链助手`（50 个免费匿名目录分 4 周投放）+ `bot:外链助手agy`（反查 `pixelartvillage.com`/`.org`/`makebead.com` 外链并投放高 DR 导航站、AlternativeTo、GitHub Awesome、Minecraft 社区 + Chrome 商店过审链接），8–12 周把 DR 从 1.1 推至 11–15；P1 启动 `/ja` 日语核心 4 页（吃 `ドット絵 変換`/`ドット絵メーカー` ~5,500+ 点击/28天红利）并强化已上线的拼豆页 `/perler-bead-pattern-maker`。
 
-> **重要版本对齐说明（代码审计发现）**：  
-> 2026-12-06 实测线上 `https://pixvael.com` 对应远端 `origin/main`（`dd1da281`），领先本地 `redesign-converter`（`15ba662`）：线上已于 `2026-11-22` 上线 `/perler-bead-pattern-maker`、`/crochet-tapestry-pattern-maker` 及页脚目录徽章（且线上页脚徽章存在重复渲染两遍的 Bug）。本分支基于 `15ba662` 开发 P0 改动，**合并进 `main` 前请先 `git fetch origin` 并与 `dd1da281` 合并**，确保保留两个手作页并修复页脚徽章重复问题。
+> **分支与版本对齐状态**：  
+> 本分支 `bruce-hmz/beat-pixelartvillage-p0` 已基于远端最新 `origin/main`（`dd1da281`）完成线性 Rebase（`origin/main` 是 `HEAD` 的直接祖先，100% 无冲突、可直接 Fast-Forward）。已完整保留 `dd1da281` 上的 Cloudflare Pages 静态导出配置（`output: "export"`）、PVUV 统计脚本、Service Worker v2、`docs/seo/backlinks/` 外链台账、2 个手作工具页（`/perler-bead-pattern-maker`、`/crochet-tapestry-pattern-maker`）以及 8 个目录站验证徽章（并去除原走马灯双份 DOM 重复，保留全部 `href`/`rel="noopener"` 且图片补齐 `loading="lazy" decoding="async"`）。全站 20 条规范路由已统一完成 P0 SEO 优化与 1-click 全站互链。
 
 ---
 
@@ -74,8 +74,8 @@
 | `/minecraft-pixel-art-converter` | MC 尺寸对比器（原 A 组 #7） | `minecraft pixel art converter`（中长尾） | `compare minecraft pixel art sizes`, `minecraft pixel art size guide` | 并排对比 24/32/48/64 四种宽度与方块总数 | **Title**: `Minecraft Pixel Art Converter — Compare 4 Build Sizes \| Pixvael`<br>**H1**: `Minecraft pixel art converter` | **P0 补全内链** | 定位四尺寸并排对比器，解决"不知道选多宽"的痛点 |
 | `/minecraft-map-art-generator` | MC 地图画专项页 | `minecraft map art generator`（高意向细分词） | `128x128 minecraft map art`, `java map art litematic`, `flat map art converter` | 固定 128×128 Java 平铺地图画裁切与导出 | **Title**: `Minecraft Map Art Generator — Free 128×128 Java Tool`<br>**H1**: `Minecraft map art generator` | **P0 补全内链** | 严格限定 1×1（128×128）Java Map Art 平铺色板，不与自由尺寸壁画 generator 冲突 |
 | `/tutorials` & 2 篇 MC 教程 | 内容与长尾问句层 | `how to make pixel art in minecraft` / `minecraft image to pixel art guide` | `minecraft pixel art tutorial`, `how to import litematic`, `minecraft pixel art survival guide` | 教程/问句搜索 + 精选摘要 + 内链推权 | 保持并更新 Bedrock `.mcstructure` / `.litematic` 已上线事实 | **P0 修复过时文案** | 吃信息意图与 Featured Snippets，向 `/minecraft-pixel-art-generator` 输送精确锚文本内链 |
-| `/perler-bead-pattern-maker` | 手作 Spoke（**线上 `dd1da281` 已发布**） | `perler bead pattern maker` / `perler bead pattern generator` | `fuse bead pattern maker`, `29x29 pegboard pattern`, `pixel art bead pattern` | 拼豆玩家转 29×29 图纸 + 无水印导出 + 豆数清单 | 沿用线上 Title，P1 强化 1:1 可打印 PDF 与 Hama/Artkal 色卡 | **线上已有 → P1 深化** | 合并 `dd1da281` 后保留，主攻 MakeBead 核心客群（无水印差异化） |
-| `/crochet-tapestry-pattern-maker` | 手作 Spoke（**线上 `dd1da281` 已发布**） | `crochet tapestry pattern maker` | `pixel crochet chart generator`, `tapestry crochet grid` | 钩针提花网格与行计数器 | 沿用线上 Title，保持站内互链 | **线上已有 → 保留** | 合并 `dd1da281` 后保留 |
+| `/perler-bead-pattern-maker` | 手作 Spoke（20 路由已统一） | `perler bead pattern maker` / `perler bead pattern generator` | `fuse bead pattern maker`, `29x29 pegboard pattern`, `pixel art bead pattern` | 拼豆玩家转 29×29 图纸 + 100% 无水印导出 + 豆数清单 | **Title**: `Perler Bead Pattern Maker — Free No-Watermark 29×29 Grid`<br>**H1**: `Perler bead pattern maker` | **P0 已升级+枢纽互链 / P1 深化 PDF** | 直攻 MakeBead 水印痛点（P0 已强化无水印卖点、FAQ 与全站 1-click 互链；P1 补 1:1 可打印分页 PDF 与 Hama/Artkal 色号表） |
+| `/crochet-tapestry-pattern-maker` | 手作 Spoke（20 路由已统一） | `crochet tapestry pattern maker` | `pixel crochet chart generator`, `tapestry crochet grid` | 钩针提花网格与行计数器 | **Title**: `Crochet Tapestry Pattern Maker — Free Grid & Row Counter`<br>**H1**: `Crochet tapestry pattern maker` | **P0 已接枢纽互链** | 保持独立钩针提花意图，已接入首页、Header、Footer 与 `StudioRelatedTools` |
 | `/privacy` | 信任与插件合规页 | 品牌隐私词 | Chrome Web Store 审核必需 | 合规与隐私信任 | `Privacy Policy \| Pixvael` | **P0 补 BreadcrumbList** | 非排名页，Sitemap priority 0.3 |
 | `/8-bit-image-converter` | **P1 新增风格 Spoke** | `8 bit image converter` / `8 bit pixel art generator` | `16 bit pixel art`, `retro pixel art converter`, `nes pixel art` | 复古 8-bit 滤镜转换（GSC 已有 4 展信号） | `8-Bit Image Converter — Free Retro Pixel Art Generator \| Pixvael` | **P1（Week 5–6）** | 独立复古游戏位深风格页，配 NES/Game Boy/PICO-8/SNES 预设 |
 | `/ja`、`/ja/pixel-art-converter`、`/ja/minecraft-pixel-art-generator`、`/ja/perler-bead-pattern-maker` | **P1 日语核心 4 页** | `ドット絵 変換` (5k), `ドット絵メーカー` (15.2k), `マイクラ ドット絵 変換` | `ドット絵 変換 無料`, `画像 ドット絵`, `アイロンビーズ 図案 作成` | 日本市场高转化工具搜索（MakeBead 单靠 3 词拿 5,500+ 点击/28天） | 全原生自然日语 TDH + 双向 `hreflang` | **P1（Week 6–8）** | 通过 `hreflang="ja"` + `x-default` 严格隔离语种，零跨语种蚕食 |
@@ -125,7 +125,7 @@
   - **视 T+30d GSC 数据评估将 `PixelStudio` 升至首页 `/`**（合并 `/` 与 `/image-to-pixel-art` 的视觉体系，消除全站深色复古 vs 浅色 Studio 两套视觉割裂感）。
 
 #### 3) 拼豆（Perler / Fuse Bead）无水印反击楔子（`perler bead pattern generator`）
-- **现状核实**：远端 `origin/main`（`dd1da281`）已上线 `/perler-bead-pattern-maker`（29×29 拼板、32 色豆板、逐格擦除、PNG + CSV 免费无水印导出）。
+- **现状与 P0 已完成**：`/perler-bead-pattern-maker`（29×29 拼板、32 色豆板、逐格擦除、PNG + CSV 免费无水印导出）与 `/crochet-tapestry-pattern-maker` 已随 `origin/main`（`dd1da281`）统一合入本分支，并在 P0 完成 TDH/H1 强化（突出 `Free No-Watermark 29×29 Grid` 与 `pixel art bead pattern`）、新增「零水印」对比段落与 FAQ，并接入首页、Header、Footer 及 `StudioRelatedTools`（全站 20 页 1 跳可达）。
 - **P1 差异化打法（切 MakeBead 商业软肋）**：MakeBead 免费导出加水印且界面广告密集。Pixvael 在 P1 为拼豆页补齐 **100% 无水印 1:1 真实尺寸可打印 PDF 图纸**（按 29×29 拼板自动分页 + 标号网格 + Perler / Hama / Artkal 色号与豆数清单），并在 Reddit `r/beadsprites`、Pinterest 形成自然分享回链。
 
 #### 4) 多语言扩张：日语 `/ja` 首站（Week 6–8）
@@ -160,7 +160,8 @@
 | 检查项 | 当前状态（审计实测） | 问题 / 风险 | P0 行动 |
 |---|---|---|---|
 | `robots.txt` | ✅ 200 OK，放行 `*` 及 13 个主流 AI 训练/搜索爬虫，指向 `sitemap.xml` | 健康，无阻断 | 保持并验证构建输出 |
-| `sitemap.xml` | ⚠️ 本地 `15ba662` 为 18 URL、`lastmod=2026-09-17`；线上 `dd1da281` 为 20 URL、`lastmod=2026-11-22` | 本地 `lastmod` 过旧；合并时需保留线上 Perler/Crochet 两页 | P0 更新 `LAST_UPDATED` 至 `2026-12-06`，并在合并清单中提示保留线上 2 页 |
+| `sitemap.xml` | ✅ 已统一 20 条规范路由、`export const dynamic = 'force-static'`、`lastmod=2026-12-06` | 无冲突，完整覆盖 20 页 | P0 已落地并全量核验 |
+| 目录站验证徽章（Footer） | ✅ 保留 `dd1da281` 全部 8 个互惠目录验证徽章（`doforai.tools`、`adsly.io`、`indietools.work`、`indietool.io`、`aitoolslist.top`、`tooltrove.net`、`cloudsai.cn`、`kf369.cn`） | 原走马灯用双 `<ul>` 制造无限滚动，导致 DOM 存在双份重复外链 | **P0 已去重优化**：每个目录仅渲染 1 次，保留全部 `href`/`target`/`rel="noopener"`（dofollow）并补 `loading="lazy" decoding="async"` |
 | Canonical & Trailing Slash | ✅ 全部 18 页无尾斜杠，自指 `https://pixvael.com/...` 与 sitemap 100% 一致 | 无冲突 | 构建后跑脚本全量核验 |
 | Header 导航权重分配 | ⚠️ 主导航指向 `/minecraft-pixel-art` 而非搜索量最大的 `/minecraft-pixel-art-generator`；Classic 头部移动端隐藏导航链接且缺 `/pixel-art-converter`、`/tutorials` | 最高商业价值的 generator 页失去全站顶级导航直达 | **P0 升级 Header**：一级导航清晰露出 `Pixel Art Converter`、**`Minecraft Generator`**（直指 `/minecraft-pixel-art-generator`）、`Tutorials` |
 | Footer 内链覆盖 | ❌ StudioFooter 仅 6 链，Classic Footer 仅 30px 固定条且缺全部 6 个像素格式/图片页与 Map Art；线上还有重复徽章 Bug | 6 个老内页无法从全站页脚获得 PageRank 传递 | **P0 重构可抓取 Footer + Studio 底部关联工具模块**：确保全部核心工具页（含原 6 个 0 曝光页与 Map Art）在全站任意页面 **1 跳可达** |
@@ -274,7 +275,7 @@ orca orchestration send \
 
 | 阶段 | 周次 | 核心交付内容 | 负责角色 | 验收门禁（Gate） |
 |---|---|---|---|---|
-| **P0：技术清障 + 首页夺词 + MC 强化** | **Week 1** | ① 合并本分支 P0 代码（首页 TDH/H1 夺回主词、`/pixel-art-converter` 覆盖 `pixelator` 低 KD 词群、全站 Footer/Header 1-click 内链枢纽、一键示例图进 `/` & MC、生存堆叠 BOM、修正 maker/教程过时文案、补全 Schema）；② 与远端 `dd1da281` 合并上线；③ GSC 手动提交新 sitemap + 8 条核心/0 曝光 URL 请求编入索引 | `bot:agy`（已完成代码） + **Bruce**（审合/上线/GSC 提交） | 线上 20 页全部 200 OK；零死链；全站 JSON-LD 验证 0 Error；GSC 提交完成 |
+| **P0：技术清障 + 首页夺词 + MC 强化** | **Week 1** | ① Fast-Forward 合并本分支 P0 代码（已对齐 `origin/main` `dd1da281` 全部 20 路由：首页夺回主词、`/pixel-art-converter` 覆盖 `pixelator` 低 KD 词群、`/perler-bead-pattern-maker` 强化无水印卖点、全站 Footer/Header 1-click 内链枢纽 + 8 目录徽章去重保留、一键示例图进 `/` & MC、生存堆叠 BOM、修正 maker/教程过时文案、补全 Schema）并触发 Cloudflare Pages 静态部署；② GSC 手动提交新 sitemap + 10 条核心/原 0 曝光 URL 请求编入索引；③ 处理 `docs/seo/backlinks/OWNER-ACTION-QUEUE.md` 中 3 封待确认邮件 | `bot:agy`（代码已就绪） + **Bruce**（审合/部署/GSC 提交/确认邮件） | 线上 20 页全部 200 OK；零死链；全站 JSON-LD 验证 0 Error；GSC 提交完成 |
 | **外链启动 + 插件上线** | **Week 2** | ① 批准启动 `bot:外链助手` 第 1–2 批目录（25 站）；② 批准启动 `bot:外链助手agy` 竞品反查 + AlternativeTo / Itch.io / Fazier / StartupFa.me；③ 提交 `extension/` 至 Chrome Web Store 审核 | Bruce + `bot:外链助手` + `bot:外链助手agy` | 累计提交 ≥25 目录 + ≥5 高 DR 垂直站；Chrome 插件过审拿到 DR 90+ 外链 |
 | **收录复查 + 目录续投** | **Week 3–4** | ① GSC 复查 6 个原 0 曝光老内页是否转为「已编入索引」；② `bot:外链助手` 完成 50 站闭环；③ `bot:外链助手agy` 推进 GitHub Awesome Lists、Planet Minecraft、Reddit 价值型教程分享 | Bruce + `bot:外链助手` + `bot:外链助手agy` | **6 个老内页 100% 收录**；有效 RD ≥ 25–30；DR 达 **6–8**；`minecraft pixel art generator` 进入前 30 |
 | **P1：功能护城河 + 决策门** | **Week 5–6** | ① **T+30d GSC 防蚕食复盘**：检查 `/` vs `/image-to-pixel-art` 是否蚕食，若交替掉排名则执行 301 合并并将 `PixelStudio` 升级至首页；② 上线 P1 功能：Lospec 调色板导入 + NES/Endesga32 调色板 + Bayer/Atkinson 抖动 + `/8-bit-image-converter`；③ Minecraft 补 `.mcfunction` 导出与 16×16 Chunk 网格 | `bot:agy` + Bruce | 通用转换器功能全面覆盖 PAV + MakeBead 亮点；低 KD 词（`pixelator`/`pixel generator`）出现首页或次页曝光 |

@@ -17,6 +17,8 @@ Image to pixel art converter. Free, private, runs entirely in the browser.
 - /image-to-minecraft-pixel-art : fast image-to-block conversion workflow
 - /minecraft-pixel-art-maker : editable block painter with undo, redo, and restore
 - /minecraft-pixel-art-converter : side-by-side 24/32/48/64 block comparison
+- /perler-bead-pattern-maker : watermark-free 29×29 Perler bead pattern generator with 32 fuse bead colors & bead count CSV
+- /crochet-tapestry-pattern-maker : numbered bottom-up RS/WS crochet tapestry chart generator with yarn counts
 - /tutorials : Minecraft pixel art tutorial directory
 - /tutorials/how-to-make-pixel-art-in-minecraft : beginner build guide, manual and generator methods
 - /tutorials/minecraft-image-to-pixel-art-guide : complete image-to-blocks conversion walkthrough
