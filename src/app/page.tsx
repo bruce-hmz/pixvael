@@ -537,6 +537,11 @@ export default function Home() {
                   name: 'Minecraft Map Art Generator',
                   desc: 'Java map art on a flat 128 × 128 canvas with crop controls.',
                 },
+                {
+                  href: '/minecraft-banner-letters',
+                  name: 'Minecraft Banner Letters',
+                  desc: 'Full A–Z and 0–9 survival Loom banner alphabet with dye totals and /give commands.',
+                },
               ].map((tool) => (
                 <li key={tool.href}>
                   <a

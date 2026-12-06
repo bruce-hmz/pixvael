@@ -1,0 +1,557 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import {
+  BANNER_GLYPHS,
+  DYE_BY_ID,
+  MINECRAFT_DYES,
+  buildBannerGiveCommand,
+  calculateWordMaterials,
+  drawBanner20x40,
+  normalizeBannerWord,
+  patternShapes20x40,
+  resolveBannerLayers,
+  type GiveCommandFormat,
+  type MinecraftDyeId,
+  type ResolvedBannerLayer,
+} from '@/lib/minecraft-banners';
+
+const WORD_PRESETS = ['MINECRAFT', 'WELCOME', 'SHOP', 'SPAWN', 'HOME', 'PVP'] as const;
+
+function BannerSvg({
+  bgColor,
+  layers,
+  className = 'w-16 h-32',
+  title,
+}: {
+  bgColor: MinecraftDyeId;
+  layers: ResolvedBannerLayer[];
+  className?: string;
+  title?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 20 40"
+      className={`${className} block border border-black/80 shadow-[0_3px_10px_rgba(0,0,0,0.45)]`}
+      role={title ? 'img' : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+      shapeRendering="crispEdges"
+    >
+      <rect x={0} y={0} width={20} height={40} fill={DYE_BY_ID[bgColor].hex} />
+      {layers.map((layer, index) => (
+        <g key={`${layer.pattern}-${layer.color}-${index}`} fill={layer.hex}>
+          {patternShapes20x40(layer.pattern).map((shape, shapeIndex) => {
+            if (shape.kind === 'rect') {
+              return (
+                <rect
+                  key={shapeIndex}
+                  x={shape.x}
+                  y={shape.y}
+                  width={shape.w}
+                  height={shape.h}
+                />
+              );
+            }
+            if (shape.kind === 'border') {
+              const t = shape.thickness;
+              return (
+                <g key={shapeIndex}>
+                  <rect x={0} y={0} width={20} height={t} />
+                  <rect x={0} y={40 - t} width={20} height={t} />
+                  <rect x={0} y={0} width={t} height={40} />
+                  <rect x={20 - t} y={0} width={t} height={40} />
+                </g>
+              );
+            }
+            return <polygon key={shapeIndex} points={shape.points} />;
+          })}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function DyePicker({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: MinecraftDyeId;
+  onChange: (dye: MinecraftDyeId) => void;
+}) {
+  const active = DYE_BY_ID[value];
+  return (
+    <div>
+      <div className="flex items-center justify-between font-mono text-xs">
+        <span className="uppercase text-[var(--paper)]">{label}</span>
+        <span className="text-[var(--pixel-lime)]">{active.name}</span>
+      </div>
+      <div className="mt-2 grid grid-cols-8 gap-1.5" role="radiogroup" aria-label={label}>
+        {MINECRAFT_DYES.map((dye) => {
+          const selected = dye.id === value;
+          return (
+            <button
+              key={dye.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              aria-label={`${label}: ${dye.name}`}
+              title={dye.name}
+              onClick={() => onChange(dye.id)}
+              className={`h-7 w-full cursor-pointer border transition-transform ${
+                selected
+                  ? 'scale-105 border-2 border-[var(--pixel-lime)] ring-1 ring-[var(--pixel-lime)]'
+                  : 'border-white/25 hover:scale-105 hover:border-white/80'
+              }`}
+              style={{ backgroundColor: dye.hex }}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function MinecraftBannerLetters() {
+  const [rawWord, setRawWord] = useState('MINECRAFT');
+  const [fgColor, setFgColor] = useState<MinecraftDyeId>('white');
+  const [bgColor, setBgColor] = useState<MinecraftDyeId>('black');
+  const [selectedChar, setSelectedChar] = useState('M');
+  const [commandFormat, setCommandFormat] = useState<GiveCommandFormat>('1.20.5+');
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const normalizedWord = useMemo(() => normalizeBannerWord(rawWord, 20), [rawWord]);
+  const activeChar = useMemo(() => {
+    if (selectedChar && BANNER_GLYPHS.some((g) => g.char === selectedChar)) {
+      return selectedChar;
+    }
+    return normalizedWord[0] ?? 'A';
+  }, [normalizedWord, selectedChar]);
+
+  const activeLayers = useMemo(
+    () => resolveBannerLayers(activeChar, fgColor, bgColor),
+    [activeChar, fgColor, bgColor],
+  );
+
+  const materials = useMemo(
+    () => calculateWordMaterials(normalizedWord, fgColor, bgColor),
+    [normalizedWord, fgColor, bgColor],
+  );
+
+  const activeCommand = useMemo(
+    () => buildBannerGiveCommand(activeChar, fgColor, bgColor, commandFormat),
+    [activeChar, fgColor, bgColor, commandFormat],
+  );
+
+  const allWordCommands = useMemo(
+    () =>
+      Array.from(normalizedWord)
+        .map((ch) => buildBannerGiveCommand(ch, fgColor, bgColor, commandFormat))
+        .join('\n'),
+    [normalizedWord, fgColor, bgColor, commandFormat],
+  );
+
+  async function copyText(text: string, key: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      window.setTimeout(() => setCopiedKey((curr) => (curr === key ? null : curr)), 1800);
+    } catch {
+      setCopiedKey(null);
+    }
+  }
+
+  function downloadWordPng() {
+    const chars = Array.from(normalizedWord);
+    if (chars.length === 0) return;
+    const bannerW = 80;
+    const bannerH = 160;
+    const gap = 16;
+    const pad = 28;
+    const labelH = 26;
+    const canvas = document.createElement('canvas');
+    canvas.width = pad * 2 + chars.length * bannerW + (chars.length - 1) * gap;
+    canvas.height = pad * 2 + bannerH + labelH;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.fillStyle = '#0a0f0c';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    chars.forEach((ch, index) => {
+      const bx = pad + index * (bannerW + gap);
+      const by = pad;
+      const layers = resolveBannerLayers(ch, fgColor, bgColor);
+      drawBanner20x40(ctx, bx, by, bannerW, bannerH, bgColor, layers);
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, by, bannerW, bannerH);
+      ctx.fillStyle = '#d7e2d9';
+      ctx.font = 'bold 16px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(ch === ' ' ? 'SPACE' : ch, bx + bannerW / 2, by + bannerH + 20);
+    });
+
+    const link = document.createElement('a');
+    const safeName = normalizedWord.replace(/[^A-Z0-9]+/g, '-').toLowerCase() || 'banners';
+    link.download = `minecraft-banner-${safeName}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  const letters = BANNER_GLYPHS.filter((g) => g.category === 'letter');
+  const digitsAndSymbols = BANNER_GLYPHS.filter((g) => g.category !== 'letter' && g.char !== ' ');
+
+  return (
+    <div id="tool" className="pixel-panel overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] bg-black/40 px-4 py-3 sm:px-6">
+        <div>
+          <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
+            / minecraft banner letters generator
+          </p>
+          <h2 className="mt-1 text-lg font-black text-[var(--paper)] sm:text-xl">
+            Spell any word, pick 2 dyes, and get exact Survival Loom steps.
+          </h2>
+        </div>
+        <div className="flex flex-wrap gap-2 text-xs">
+          <span className="status-chip">≤ 6 Loom patterns</span>
+          <span className="status-chip">Java &amp; Bedrock</span>
+        </div>
+      </div>
+
+      {/* Controls */}
+      <div className="grid gap-5 border-b border-[var(--line)] bg-black/25 p-4 sm:p-6 lg:grid-cols-[1.15fr_1fr_1fr]">
+        <div>
+          <div className="flex items-center justify-between font-mono text-xs">
+            <label htmlFor="banner-word-input" className="uppercase text-[var(--paper)]">
+              Spell a word (A–Z, 0–9, - + ?)
+            </label>
+            <span className="text-[var(--paper-muted)]">{normalizedWord.length}/20</span>
+          </div>
+          <input
+            id="banner-word-input"
+            type="text"
+            maxLength={20}
+            value={rawWord}
+            onChange={(event) => {
+              const next = event.target.value;
+              setRawWord(next);
+              const cleaned = normalizeBannerWord(next, 20);
+              if (cleaned.length > 0 && !cleaned.includes(activeChar)) {
+                setSelectedChar(cleaned[0]);
+              }
+            }}
+            placeholder="Type a word, e.g. MINECRAFT"
+            className="control-field mt-2 w-full px-3 py-2.5 font-mono text-base uppercase tracking-[0.14em]"
+          />
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {WORD_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => {
+                  setRawWord(preset);
+                  setSelectedChar(preset[0]);
+                }}
+                className="cursor-pointer border border-[var(--line-bright)] bg-black/40 px-2.5 py-1 font-mono text-[11px] text-[var(--paper-muted)] transition-colors hover:border-[var(--pixel-lime)] hover:text-[var(--pixel-lime)]"
+              >
+                {preset}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setFgColor(bgColor);
+                setBgColor(fgColor);
+              }}
+              className="cursor-pointer border border-[var(--pixel-lime)]/50 bg-[rgba(184,255,61,0.08)] px-2.5 py-1 font-mono text-[11px] text-[var(--pixel-lime)] transition-colors hover:border-[var(--pixel-lime)]"
+            >
+              ⇄ Swap colors
+            </button>
+          </div>
+        </div>
+
+        <DyePicker label="Letter dye" value={fgColor} onChange={setFgColor} />
+        <DyePicker label="Background banner" value={bgColor} onChange={setBgColor} />
+      </div>
+
+      {/* Word Banner Strip */}
+      <div className="checker-field border-b border-[var(--line)] p-4 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-mono text-xs uppercase text-[var(--paper-muted)]">
+            Live banner preview · click any banner for its Loom recipe
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={downloadWordPng}
+              disabled={normalizedWord.length === 0}
+              className="pixel-button cursor-pointer px-3 py-1.5 text-xs disabled:opacity-40"
+            >
+              Download word PNG
+            </button>
+            <button
+              type="button"
+              onClick={() => copyText(allWordCommands, 'all-cmds')}
+              disabled={normalizedWord.length === 0}
+              className="cursor-pointer border border-[var(--line-bright)] bg-black/60 px-3 py-1.5 font-mono text-xs text-[var(--paper)] transition-colors hover:border-[var(--pixel-lime)] hover:text-[var(--pixel-lime)] disabled:opacity-40"
+            >
+              {copiedKey === 'all-cmds' ? '✓ Copied all /give' : `Copy all ${normalizedWord.length} /give`}
+            </button>
+          </div>
+        </div>
+
+        {normalizedWord.length === 0 ? (
+          <p className="py-10 text-center font-mono text-sm text-[var(--paper-muted)]">
+            Type letters A–Z or digits 0–9 above to preview your banners.
+          </p>
+        ) : (
+          <div className="mt-4 flex flex-wrap items-end justify-center gap-3 py-2">
+            {Array.from(normalizedWord).map((ch, index) => {
+              const layers = resolveBannerLayers(ch, fgColor, bgColor);
+              const isSelected = ch === activeChar;
+              return (
+                <button
+                  key={`${ch}-${index}`}
+                  type="button"
+                  onClick={() => setSelectedChar(ch)}
+                  aria-pressed={isSelected}
+                  className={`group flex cursor-pointer flex-col items-center p-1.5 transition-all ${
+                    isSelected
+                      ? 'bg-[rgba(184,255,61,0.14)] ring-2 ring-[var(--pixel-lime)]'
+                      : 'hover:bg-white/5'
+                  }`}
+                >
+                  <span className="h-1.5 w-[70px] rounded-xs bg-[#8a6843]" aria-hidden="true" />
+                  <BannerSvg
+                    bgColor={bgColor}
+                    layers={layers}
+                    className="h-32 w-16"
+                    title={`Minecraft banner for ${ch === ' ' ? 'space' : ch}`}
+                  />
+                  <span className="mt-1.5 font-mono text-xs font-bold text-[var(--paper)] group-hover:text-[var(--pixel-lime)]">
+                    {ch === ' ' ? 'SPACE' : ch}
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--paper-muted)]">
+                    {layers.length} {layers.length === 1 ? 'step' : 'steps'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Step-by-Step Loom Recipe + Word Survival Materials */}
+      <div className="grid gap-6 border-b border-[var(--line)] p-4 sm:p-6 lg:grid-cols-[1.55fr_1fr]">
+        <div className="pixel-panel-raised p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
+                Loom crafting steps
+              </p>
+              <h3 className="mt-1 text-xl font-black text-[var(--paper)]">
+                Letter &ldquo;{activeChar === ' ' ? 'SPACE' : activeChar}&rdquo; · {activeLayers.length} Loom{' '}
+                {activeLayers.length === 1 ? 'step' : 'steps'}
+              </h3>
+            </div>
+            <span className="status-chip">
+              Base: {DYE_BY_ID[bgColor].name} Banner
+            </span>
+          </div>
+
+          <ol className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+            <li className="flex items-center gap-3 border border-[var(--line)] bg-black/35 p-2.5">
+              <BannerSvg bgColor={bgColor} layers={[]} className="h-16 w-8 shrink-0" />
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] text-[var(--pixel-lime)]">STEP 0 · BASE</p>
+                <p className="text-xs font-bold text-[var(--paper)]">
+                  {DYE_BY_ID[bgColor].name} Banner
+                </p>
+                <p className="text-[11px] text-[var(--paper-muted)]">6 Wool + 1 Stick</p>
+              </div>
+            </li>
+            {activeLayers.map((layer, index) => (
+              <li
+                key={`${layer.pattern}-${index}`}
+                className="flex items-center gap-3 border border-[var(--line)] bg-black/35 p-2.5"
+              >
+                <BannerSvg
+                  bgColor={bgColor}
+                  layers={activeLayers.slice(0, index + 1)}
+                  className="h-16 w-8 shrink-0"
+                />
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] text-[var(--pixel-lime)]">
+                    STEP {index + 1}
+                  </p>
+                  <p className="truncate text-xs font-bold text-[var(--paper)]" title={layer.loomName}>
+                    {layer.shortLabel}
+                  </p>
+                  <p className="truncate text-[11px] text-[var(--paper-muted)]" title={layer.loomName}>
+                    {DYE_BY_ID[layer.color].name} Dye · {layer.loomName.split(' (')[0]}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          {/* /give command box */}
+          <div className="mt-5 border-t border-[var(--line)] pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-xs uppercase text-[var(--paper)]">
+                Java Edition /give command
+              </p>
+              <div className="flex gap-1.5 font-mono text-[11px]">
+                {(['1.20.5+', 'legacy'] as const).map((fmt) => (
+                  <button
+                    key={fmt}
+                    type="button"
+                    aria-pressed={commandFormat === fmt}
+                    onClick={() => setCommandFormat(fmt)}
+                    className={`cursor-pointer border px-2 py-0.5 ${
+                      commandFormat === fmt
+                        ? 'border-[var(--pixel-lime)] bg-[rgba(184,255,61,0.14)] text-[var(--pixel-lime)]'
+                        : 'border-[var(--line-bright)] text-[var(--paper-muted)] hover:text-[var(--paper)]'
+                    }`}
+                  >
+                    {fmt === '1.20.5+' ? '1.20.5 – 1.21+' : '1.13 – 1.20.4'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+              <code className="block flex-1 overflow-x-auto border border-[var(--line)] bg-black/70 px-3 py-2 font-mono text-xs text-[var(--pixel-lime)]">
+                {activeCommand}
+              </code>
+              <button
+                type="button"
+                onClick={() => copyText(activeCommand, 'single-cmd')}
+                className="pixel-button shrink-0 cursor-pointer px-3 py-2 text-xs"
+              >
+                {copiedKey === 'single-cmd' ? '✓ Copied' : 'Copy /give'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Survival Materials Summary */}
+        <div className="pixel-panel-raised p-4 sm:p-5">
+          <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
+            survival shopping list
+          </p>
+          <h3 className="mt-1 text-xl font-black text-[var(--paper)]">
+            Materials for &ldquo;{normalizedWord || '—'}&rdquo;
+          </h3>
+          <dl className="mt-4 space-y-2.5 text-sm">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+              <dt className="text-[var(--paper-muted)]">Base banners ({DYE_BY_ID[bgColor].name})</dt>
+              <dd className="font-mono font-bold text-[var(--paper)]">{materials.bannerCount}</dd>
+            </div>
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+              <dt className="text-[var(--paper-muted)]">{DYE_BY_ID[bgColor].name} Wool</dt>
+              <dd className="font-mono font-bold text-[var(--paper)]">{materials.woolCount}</dd>
+            </div>
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+              <dt className="text-[var(--paper-muted)]">Sticks</dt>
+              <dd className="font-mono font-bold text-[var(--paper)]">{materials.stickCount}</dd>
+            </div>
+            {materials.dyeCounts.map((dye) => (
+              <div key={dye.color} className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+                <dt className="flex items-center gap-2 text-[var(--paper-muted)]">
+                  <span
+                    className="inline-block size-3.5 border border-white/30"
+                    style={{ backgroundColor: dye.hex }}
+                    aria-hidden="true"
+                  />
+                  {dye.name} Dye
+                </dt>
+                <dd className="font-mono font-bold text-[var(--pixel-lime)]">{dye.count}</dd>
+              </div>
+            ))}
+            <div className="flex items-center justify-between pt-1">
+              <dt className="text-[var(--paper-muted)]">Total Loom steps</dt>
+              <dd className="font-mono font-bold text-[var(--paper)]">{materials.totalSteps}</dd>
+            </div>
+          </dl>
+          <p className="mt-4 text-xs leading-5 text-[var(--paper-muted)]">
+            Tip: To duplicate any finished letter banner in Survival, combine it
+            with a blank {DYE_BY_ID[bgColor].name} banner on a Crafting Table —
+            zero extra dyes needed.
+          </p>
+        </div>
+      </div>
+
+      {/* Full A–Z and 0–9 Interactive Alphabet Grid */}
+      <div className="p-4 sm:p-6">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
+              full survival alphabet
+            </p>
+            <h3 className="mt-1 text-xl font-black text-[var(--paper)]">
+              All 26 letters (A–Z) &amp; numbers (0–9)
+            </h3>
+          </div>
+          <p className="font-mono text-xs text-[var(--paper-muted)]">
+            Click any character to inspect its Loom steps
+          </p>
+        </div>
+
+        <div className="mt-4 grid grid-cols-4 gap-2.5 sm:grid-cols-6 md:grid-cols-9 lg:grid-cols-13">
+          {letters.map((glyph) => {
+            const layers = resolveBannerLayers(glyph.char, fgColor, bgColor);
+            const selected = glyph.char === activeChar;
+            return (
+              <button
+                key={glyph.char}
+                type="button"
+                aria-label={`Inspect banner letter ${glyph.char}`}
+                aria-pressed={selected}
+                onClick={() => setSelectedChar(glyph.char)}
+                className={`flex cursor-pointer flex-col items-center border p-2 transition-colors ${
+                  selected
+                    ? 'border-[var(--pixel-lime)] bg-[rgba(184,255,61,0.12)]'
+                    : 'border-[var(--line)] bg-black/35 hover:border-[var(--pixel-lime)]'
+                }`}
+              >
+                <BannerSvg bgColor={bgColor} layers={layers} className="h-20 w-10" />
+                <span className="mt-1.5 font-mono text-xs font-bold text-[var(--paper)]">
+                  {glyph.char}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-3 grid grid-cols-4 gap-2.5 sm:grid-cols-6 md:grid-cols-13">
+          {digitsAndSymbols.map((glyph) => {
+            const layers = resolveBannerLayers(glyph.char, fgColor, bgColor);
+            const selected = glyph.char === activeChar;
+            return (
+              <button
+                key={glyph.char}
+                type="button"
+                aria-label={`Inspect banner character ${glyph.char}`}
+                aria-pressed={selected}
+                onClick={() => setSelectedChar(glyph.char)}
+                className={`flex cursor-pointer flex-col items-center border p-2 transition-colors ${
+                  selected
+                    ? 'border-[var(--pixel-lime)] bg-[rgba(184,255,61,0.12)]'
+                    : 'border-[var(--line)] bg-black/35 hover:border-[var(--pixel-lime)]'
+                }`}
+              >
+                <BannerSvg bgColor={bgColor} layers={layers} className="h-20 w-10" />
+                <span className="mt-1.5 font-mono text-xs font-bold text-[var(--paper)]">
+                  {glyph.char}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

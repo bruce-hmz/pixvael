@@ -310,6 +310,12 @@ export default function MinecraftPixelArtGeneratorPage() {
               body: 'Flat 128 × 128 Java map canvas with square crop and .litematic export.',
             },
             {
+              href: '/minecraft-banner-letters',
+              label: 'banners',
+              title: 'Minecraft Banner Letters',
+              body: 'Spell any word in A–Z and 0–9 Minecraft banners with exact Loom steps and /give.',
+            },
+            {
               href: '/pixel-art-converter',
               label: 'general',
               title: 'Pixel Art Converter',

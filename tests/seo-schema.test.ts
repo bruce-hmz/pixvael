@@ -10,13 +10,14 @@ import {
   buildWebSiteSchema,
 } from '../src/lib/structured-data';
 
-test('sitemap includes all 17 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
+test('sitemap includes all 18 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
-  assert.equal(urls.length, 17);
+  assert.equal(urls.length, 18);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://pixvael.com'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art-generator'));
+  assert.ok(urls.includes('https://pixvael.com/minecraft-banner-letters'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-map-art-generator'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-converter'));

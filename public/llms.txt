@@ -12,6 +12,7 @@ Image to pixel art converter. Free, private, runs entirely in the browser.
 - /photo-to-pixel-art : photo to pixel art with subject-specific block sizes
 - /picture-to-pixel-art : picture to pixel art converter (any source)
 - /minecraft-pixel-art-generator : all-in-one Minecraft pixel art generator with 52 blocks, survival filter, block-by-block editor, material BOM, and native .litematic / .mcstructure / .schematic export
+- /minecraft-banner-letters : interactive A–Z and 0–9 Minecraft banner letters generator with Survival Loom recipes, 16 dyes, material totals, and Java 1.21+ /give commands
 - /minecraft-map-art-generator : 128×128 flat Java Minecraft map art generator with crop controls and native .litematic / .schematic export
 - /minecraft-pixel-art : Minecraft pixel art build planner with section grids and saved progress tracking
 - /perler-bead-pattern-maker : watermark-free 29×29 Perler bead pattern generator with 32 fuse bead colors & bead count CSV

@@ -7,6 +7,7 @@ const ROUTES = [
   '/image-to-pixel-art',
   '/minecraft-pixel-art',
   '/minecraft-pixel-art-generator',
+  '/minecraft-banner-letters',
   '/minecraft-map-art-generator',
   '/jpg-to-pixel-art',
   '/png-to-pixel-art',
@@ -29,6 +30,7 @@ const LAST_UPDATED = '2026-12-06';
 
 const HIGH_PRIORITY_ROUTES = new Set([
   '/minecraft-pixel-art-generator',
+  '/minecraft-banner-letters',
   '/pixel-art-converter',
   '/image-to-pixel-art',
   '/perler-bead-pattern-maker',

@@ -203,6 +203,12 @@ export function PixelLanding({
                     title: 'Java Map Art',
                     body: '1 × 1 map canvas with a flat 128 × 128 native export.',
                   },
+                  {
+                    href: '/minecraft-banner-letters',
+                    step: 'SIGN',
+                    title: 'Banner Letters',
+                    body: 'Spell A–Z & 0–9 signs with Survival Loom steps and /give.',
+                  },
                 ].map((step) => (
                   <MinecraftWorkflowLink
                     key={step.href}
