@@ -1,49 +1,11 @@
 import Link from 'next/link';
-
-const FOOTER_GROUPS = [
-  {
-    heading: 'Pixel Art Converters',
-    links: [
-      { href: '/', label: 'Image to Pixel Art' },
-      { href: '/pixel-art-converter', label: 'Pixel Art Converter' },
-      { href: '/image-to-pixel-art', label: 'Pixel Art Studio' },
-      { href: '/photo-to-pixel-art', label: 'Photo to Pixel Art' },
-      { href: '/picture-to-pixel-art', label: 'Picture to Pixel Art' },
-      { href: '/jpg-to-pixel-art', label: 'JPG to Pixel Art' },
-      { href: '/png-to-pixel-art', label: 'PNG to Pixel Art' },
-      { href: '/webp-to-pixel-art', label: 'WebP to Pixel Art' },
-      { href: '/spreadsheet-pixel-art', label: 'Spreadsheet Pixel Art (.xlsx)' },
-    ],
-  },
-  {
-    heading: 'Minecraft Pixel Art',
-    links: [
-      { href: '/minecraft-pixel-art-generator', label: 'Minecraft Pixel Art Generator' },
-      { href: '/minecraft-banner-letters', label: 'Minecraft Banner Letters' },
-      { href: '/minecraft-pixel-art', label: 'Minecraft Build Planner' },
-      { href: '/minecraft-map-art-generator', label: 'Minecraft Map Art Generator' },
-    ],
-  },
-  {
-    heading: 'Craft Patterns & Guides',
-    links: [
-      { href: '/perler-bead-pattern-maker', label: 'Perler Bead Pattern Maker' },
-      { href: '/kandi-pattern-maker', label: 'Kandi Pattern Maker' },
-      { href: '/crochet-tapestry-pattern-maker', label: 'Crochet Tapestry Pattern Maker' },
-      { href: '/filet-crochet-pattern-maker', label: 'Filet Crochet Pattern Maker' },
-      { href: '/tutorials', label: 'Minecraft Pixel Art Tutorials' },
-      {
-        href: '/tutorials/how-to-make-pixel-art-in-minecraft',
-        label: 'How to Make Pixel Art in Minecraft',
-      },
-      {
-        href: '/tutorials/minecraft-image-to-pixel-art-guide',
-        label: 'Minecraft Image to Pixel Art Guide',
-      },
-      { href: '/privacy', label: 'Privacy Policy' },
-    ],
-  },
-];
+import {
+  LOCALES,
+  LOCALE_INFO,
+  SHELL_COPY,
+  getLocalizedPath,
+  type Locale,
+} from '@/lib/i18n';
 
 // 目录站验证徽章/互惠友链：每个目录仅渲染 1 次，
 // 保留全部官方要求的 href、target 与 rel="noopener"（dofollow）属性。
@@ -117,30 +79,96 @@ function DirectoryBadges() {
   );
 }
 
-export function Footer() {
+export function Footer({ locale = 'en' }: { locale?: Locale }) {
+  const copy = SHELL_COPY[locale] ?? SHELL_COPY.en;
+  const f = copy.footer;
+
+  const groups = [
+    {
+      heading: f.groupPixel,
+      links: [
+        { href: getLocalizedPath('', locale), label: f.links.home },
+        { href: getLocalizedPath('/pixel-art-editor', locale), label: f.links.editor },
+        { href: getLocalizedPath('/pixel-art-converter', locale), label: f.links.converter },
+        ...(locale === 'en'
+          ? [
+              { href: '/image-to-pixel-art', label: 'Pixel Art Studio' },
+              { href: '/photo-to-pixel-art', label: 'Photo to Pixel Art' },
+              { href: '/picture-to-pixel-art', label: 'Picture to Pixel Art' },
+              { href: '/jpg-to-pixel-art', label: 'JPG to Pixel Art' },
+              { href: '/png-to-pixel-art', label: 'PNG to Pixel Art' },
+              { href: '/webp-to-pixel-art', label: 'WebP to Pixel Art' },
+            ]
+          : []),
+        { href: getLocalizedPath('/spreadsheet-pixel-art', locale), label: f.links.spreadsheet },
+      ],
+    },
+    {
+      heading: f.groupMinecraft,
+      links: [
+        { href: getLocalizedPath('/minecraft-pixel-art-generator', locale), label: f.links.mcGenerator },
+        { href: getLocalizedPath('/minecraft-banner-letters', locale), label: f.links.mcBanners },
+        ...(locale === 'en'
+          ? [
+              { href: '/minecraft-pixel-art', label: 'Minecraft Build Planner' },
+              { href: '/minecraft-map-art-generator', label: 'Minecraft Map Art Generator' },
+            ]
+          : []),
+      ],
+    },
+    {
+      heading: f.groupCrafts,
+      links: [
+        { href: getLocalizedPath('/perler-bead-pattern-maker', locale), label: f.links.perler },
+        { href: getLocalizedPath('/kandi-pattern-maker', locale), label: f.links.kandi },
+        ...(locale === 'en'
+          ? [
+              { href: '/crochet-tapestry-pattern-maker', label: 'Crochet Tapestry Pattern Maker' },
+            ]
+          : []),
+        { href: getLocalizedPath('/filet-crochet-pattern-maker', locale), label: f.links.filetCrochet },
+        { href: '/tutorials', label: f.tutorialsLabel },
+        ...(locale === 'en'
+          ? [
+              {
+                href: '/tutorials/how-to-make-pixel-art-in-minecraft',
+                label: 'How to Make Pixel Art in Minecraft',
+              },
+              {
+                href: '/tutorials/minecraft-image-to-pixel-art-guide',
+                label: 'Minecraft Image to Pixel Art Guide',
+              },
+            ]
+          : []),
+        { href: '/privacy', label: f.privacyLabel },
+      ],
+    },
+  ];
+
   return (
     <footer className="border-t border-st-line bg-st-surface text-sm text-st-ink-2">
       <DirectoryBadges />
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link href="/" className="font-pixel text-xl font-semibold text-st-ink">
+            <Link
+              href={getLocalizedPath('', locale)}
+              className="font-pixel text-xl font-semibold text-st-ink"
+            >
               Pixvael
             </Link>
             <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-st-ink-3">
-              Free browser-based image to pixel art converter, image pixelator,
-              Perler bead pattern maker, and Minecraft block art generator. Your
-              images stay on your device — no signup, no upload, no watermark.
+              {f.tagline}
             </p>
           </div>
-          {FOOTER_GROUPS.map((group) => (
+          {groups.map((group) => (
             <nav key={group.heading} aria-label={group.heading}>
               <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink">
                 {group.heading}
               </p>
               <ul className="mt-3 space-y-2">
                 {group.links.map((link) => (
-                  <li key={link.href}>
+                  <li key={`${link.href}-${link.label}`}>
                     <Link
                       href={link.href}
                       className="text-[13px] text-st-ink-2 transition-colors hover:text-st-ink"
@@ -153,9 +181,33 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-st-line pt-5 text-xs text-st-ink-3">
-          <span>Pixvael · Deterministic Canvas Pixelator (No AI)</span>
-          <span>100% local processing · Zero uploads</span>
+
+        <nav
+          aria-label={f.groupLanguages}
+          className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-st-line pt-5 text-xs"
+        >
+          <span className="font-semibold uppercase tracking-[0.06em] text-st-ink">
+            {f.groupLanguages}:
+          </span>
+          {LOCALES.map((loc) => (
+            <Link
+              key={loc}
+              href={getLocalizedPath('', loc)}
+              hrefLang={loc}
+              className={
+                loc === locale
+                  ? 'font-semibold text-st-accent-text'
+                  : 'text-st-ink-2 transition-colors hover:text-st-ink'
+              }
+            >
+              {LOCALE_INFO[loc].native}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-st-line pt-5 text-xs text-st-ink-3">
+          <span>{f.bottomLeft}</span>
+          <span>{f.bottomRight}</span>
         </div>
       </div>
     </footer>

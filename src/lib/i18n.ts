@@ -1,0 +1,712 @@
+import type { Metadata } from 'next';
+
+export const SITE_URL = 'https://pixvael.com';
+
+export const LOCALES = ['en', 'ja', 'ko', 'es', 'pt-BR'] as const;
+export const NON_DEFAULT_LOCALES = ['ja', 'ko', 'es', 'pt-BR'] as const;
+
+export type Locale = (typeof LOCALES)[number];
+export type NonDefaultLocale = (typeof NON_DEFAULT_LOCALES)[number];
+
+export const LOCALE_INFO: Record<
+  Locale,
+  { short: string; native: string; ogLocale: string }
+> = {
+  en: { short: 'EN', native: 'English', ogLocale: 'en_US' },
+  ja: { short: 'JA', native: '日本語', ogLocale: 'ja_JP' },
+  ko: { short: 'KO', native: '한국어', ogLocale: 'ko_KR' },
+  es: { short: 'ES', native: 'Español', ogLocale: 'es_ES' },
+  'pt-BR': { short: 'PT', native: 'Português (BR)', ogLocale: 'pt_BR' },
+};
+
+export const LOCALIZED_ROUTES = [
+  '',
+  '/pixel-art-editor',
+  '/pixel-art-converter',
+  '/minecraft-pixel-art-generator',
+  '/minecraft-banner-letters',
+  '/perler-bead-pattern-maker',
+  '/kandi-pattern-maker',
+  '/filet-crochet-pattern-maker',
+  '/spreadsheet-pixel-art',
+] as const;
+
+export type LocalizedRoute = (typeof LOCALIZED_ROUTES)[number];
+
+const NON_DEFAULT_LOCALE_SET = new Set<string>(NON_DEFAULT_LOCALES);
+const LOCALIZED_ROUTE_SET = new Set<string>(LOCALIZED_ROUTES);
+
+export function isLocale(value: string): value is Locale {
+  return (LOCALES as readonly string[]).includes(value);
+}
+
+export function isNonDefaultLocale(value: string): value is NonDefaultLocale {
+  return NON_DEFAULT_LOCALE_SET.has(value);
+}
+
+export function isLocalizedRoute(route: string): route is LocalizedRoute {
+  const normalized = route === '/' ? '' : route.replace(/\/+$/, '');
+  return LOCALIZED_ROUTE_SET.has(normalized);
+}
+
+export function normalizeBaseRoute(route: string): string {
+  if (!route || route === '/') return '';
+  const trimmed = route.replace(/\/+$/, '');
+  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+}
+
+export function getLocalizedPath(route: string, locale: Locale): string {
+  const normalized = normalizeBaseRoute(route);
+  if (locale === 'en') {
+    return normalized || '/';
+  }
+  return normalized ? `/${locale}${normalized}` : `/${locale}`;
+}
+
+export function stripLocaleFromPath(pathname: string | null | undefined): {
+  locale: Locale;
+  basePath: string;
+} {
+  if (!pathname) {
+    return { locale: 'en', basePath: '/' };
+  }
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  for (const loc of NON_DEFAULT_LOCALES) {
+    const prefix = `/${loc}`;
+    if (normalized === prefix) {
+      return { locale: loc, basePath: '/' };
+    }
+    if (normalized.startsWith(`${prefix}/`)) {
+      return { locale: loc, basePath: normalized.slice(prefix.length) || '/' };
+    }
+  }
+  return { locale: 'en', basePath: normalized || '/' };
+}
+
+export function buildHreflangAlternates(
+  route: LocalizedRoute,
+): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const loc of LOCALES) {
+    const path = getLocalizedPath(route, loc);
+    map[loc] = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+  }
+  map['x-default'] = map.en;
+  return map;
+}
+
+export function buildLocalizedMetadata(options: {
+  route: LocalizedRoute;
+  locale: Locale;
+  title: string;
+  absoluteTitle?: boolean;
+  description: string;
+  ogImage?: string;
+  ogWidth?: number;
+  ogHeight?: number;
+}): Metadata {
+  const path = getLocalizedPath(options.route, options.locale);
+  const canonical = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+  const ogImage = options.ogImage ?? '/hero-portrait-v2.jpg';
+  const ogWidth = options.ogWidth ?? 1024;
+  const ogHeight = options.ogHeight ?? 559;
+
+  return {
+    title: options.absoluteTitle ? { absolute: options.title } : options.title,
+    description: options.description,
+    alternates: {
+      canonical,
+      languages: buildHreflangAlternates(options.route),
+    },
+    openGraph: {
+      title: options.title,
+      description: options.description,
+      url: canonical,
+      siteName: 'Pixvael',
+      locale: LOCALE_INFO[options.locale].ogLocale,
+      type: 'website',
+      images: [{ url: ogImage, width: ogWidth, height: ogHeight }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: options.title,
+      description: options.description,
+      images: [ogImage],
+    },
+  };
+}
+
+export type RelatedCardCopy = {
+  href: string;
+  title: string;
+  desc: string;
+};
+
+export type ShellCopy = {
+  skipToContent: string;
+  homeAria: string;
+  homeLabel: string;
+  runsInBrowser: string;
+  languageLabel: string;
+  nav: {
+    editor: string;
+    editorShort: string;
+    converter: string;
+    converterShort: string;
+    perler: string;
+    perlerShort: string;
+    crochet: string;
+    crochetShort: string;
+    minecraft: string;
+    minecraftShort: string;
+    tutorials: string;
+  };
+  footer: {
+    tagline: string;
+    groupPixel: string;
+    groupMinecraft: string;
+    groupCrafts: string;
+    groupLanguages: string;
+    privacyLabel: string;
+    tutorialsLabel: string;
+    links: {
+      home: string;
+      editor: string;
+      converter: string;
+      spreadsheet: string;
+      mcGenerator: string;
+      mcBanners: string;
+      perler: string;
+      kandi: string;
+      filetCrochet: string;
+    };
+    bottomLeft: string;
+    bottomRight: string;
+  };
+  sections: {
+    quickAnswers: string;
+    faqSubtitle: string;
+    relatedTitle: string;
+    relatedSubtitle: string;
+    relatedCards: RelatedCardCopy[];
+  };
+};
+
+export const SHELL_COPY: Record<Locale, ShellCopy> = {
+  en: {
+    skipToContent: 'Skip to content',
+    homeAria: 'Pixvael home',
+    homeLabel: 'Home',
+    runsInBrowser: 'Runs in your browser',
+    languageLabel: 'Select language',
+    nav: {
+      editor: 'Pixel Editor',
+      editorShort: 'Editor',
+      converter: 'Pixel Art Converter',
+      converterShort: 'Converter',
+      perler: 'Perler Beads',
+      perlerShort: 'Perler',
+      crochet: 'Crochet',
+      crochetShort: 'Crochet',
+      minecraft: 'Minecraft Generator',
+      minecraftShort: 'Minecraft',
+      tutorials: 'Tutorials',
+    },
+    footer: {
+      tagline:
+        'Free browser-based image to pixel art converter, pixel art editor, Perler bead pattern maker, and Minecraft block art generator. Your images stay on your device — no signup, no upload, no watermark.',
+      groupPixel: 'Pixel Art & Editor',
+      groupMinecraft: 'Minecraft Pixel Art',
+      groupCrafts: 'Craft Patterns & Guides',
+      groupLanguages: 'Languages',
+      privacyLabel: 'Privacy Policy',
+      tutorialsLabel: 'Minecraft Pixel Art Tutorials',
+      links: {
+        home: 'Image to Pixel Art',
+        editor: 'Pixel Art Editor',
+        converter: 'Pixel Art Converter',
+        spreadsheet: 'Spreadsheet Pixel Art (.xlsx)',
+        mcGenerator: 'Minecraft Pixel Art Generator',
+        mcBanners: 'Minecraft Banner Letters',
+        perler: 'Perler Bead Pattern Maker',
+        kandi: 'Kandi Pattern Maker',
+        filetCrochet: 'Filet Crochet Pattern Maker',
+      },
+      bottomLeft: 'Pixvael · Deterministic Canvas Pixelator (No AI)',
+      bottomRight: '100% local processing · Zero uploads',
+    },
+    sections: {
+      quickAnswers: 'Quick answers',
+      faqSubtitle:
+        'Practical notes about privacy, exporting, and getting cleaner pixel art from real photos.',
+      relatedTitle: 'Related pixel art tools',
+      relatedSubtitle:
+        'Every Pixvael tool runs locally in your browser with zero uploads and watermark-free export.',
+      relatedCards: [
+        {
+          href: '/',
+          title: 'Image to Pixel Art Converter',
+          desc: 'Main online pixelator & pixel generator with before/after comparison and retro palettes.',
+        },
+        {
+          href: '/pixel-art-editor',
+          title: 'Pixel Art Editor & Drawing Canvas',
+          desc: 'Draw sprites from scratch with symmetry mode, fill bucket, templates, and crisp PNG export.',
+        },
+        {
+          href: '/pixel-art-converter',
+          title: 'Pixel Art Converter & Pixelator',
+          desc: 'Universal format-agnostic pixelator with grid overlay, dithering, and 1px/2× PNG export.',
+        },
+        {
+          href: '/photo-to-pixel-art',
+          title: 'Photo to Pixel Art',
+          desc: 'Subject-tuned grid recipes for portraits, pets, and scenic camera photos.',
+        },
+        {
+          href: '/picture-to-pixel-art',
+          title: 'Picture to Pixel Art',
+          desc: 'Convert illustrations, drawings, and screenshots into crisp pixel art.',
+        },
+        {
+          href: '/jpg-to-pixel-art',
+          title: 'JPG to Pixel Art',
+          desc: 'Clean JPG compression noise with 8-bit palettes and Floyd-Steinberg dithering.',
+        },
+        {
+          href: '/png-to-pixel-art',
+          title: 'PNG to Pixel Art',
+          desc: 'Preserve alpha transparency for game sprites, icons, logos, and stickers.',
+        },
+        {
+          href: '/webp-to-pixel-art',
+          title: 'WebP to Pixel Art',
+          desc: 'Convert browser-saved WebP images straight into crisp, compatible PNG pixel art.',
+        },
+        {
+          href: '/minecraft-pixel-art-generator',
+          title: 'Minecraft Pixel Art Generator',
+          desc: 'Map any photo to 52 real Minecraft blocks and export .litematic, .mcstructure, or .schematic.',
+        },
+        {
+          href: '/minecraft-banner-letters',
+          title: 'Minecraft Banner Letters',
+          desc: 'A–Z and 0–9 survival Loom banner alphabet recipes and /give commands.',
+        },
+        {
+          href: '/perler-bead-pattern-maker',
+          title: 'Perler Bead Pattern Maker',
+          desc: '29×29 pegboard fuse bead patterns with 32 bead colors, exact counts, and watermark-free export.',
+        },
+        {
+          href: '/kandi-pattern-maker',
+          title: 'Kandi Pattern Maker',
+          desc: 'Peyote & Multi-Stitch 9×6mm pony bead cuff designer with photo converter, wrist sizing, and cord calculator.',
+        },
+        {
+          href: '/crochet-tapestry-pattern-maker',
+          title: 'Crochet Tapestry Pattern Maker',
+          desc: 'Numbered bottom-up RS/WS crochet charts with automatic yarn reduction and stitch counts.',
+        },
+        {
+          href: '/filet-crochet-pattern-maker',
+          title: 'Filet Crochet Pattern Maker',
+          desc: 'Turn names, text, or silhouettes into 3-dc and 4-dc filet mesh charts with foundation chain math and live row tracking.',
+        },
+        {
+          href: '/spreadsheet-pixel-art',
+          title: 'Spreadsheet Pixel Art Maker',
+          desc: 'Export real Excel & Google Sheets .xlsx pixel art and classroom Color-by-Number conditional formatting workbooks.',
+        },
+      ],
+    },
+  },
+  ja: {
+    skipToContent: 'メインコンテンツへ移動',
+    homeAria: 'Pixvael ホーム',
+    homeLabel: 'ホーム',
+    runsInBrowser: 'ブラウザ内で完結・画像送信なし',
+    languageLabel: '言語を切り替え',
+    nav: {
+      editor: 'ドット絵メーカー',
+      editorShort: 'ドット絵作成',
+      converter: 'ドット絵変換',
+      converterShort: '変換',
+      perler: 'アイロンビーズ',
+      perlerShort: 'ビーズ',
+      crochet: '方眼編み',
+      crochetShort: '編み図',
+      minecraft: 'マイクラドット絵',
+      minecraftShort: 'マイクラ',
+      tutorials: 'ガイド',
+    },
+    footer: {
+      tagline:
+        '完全無料・登録不要で使えるドット絵メーカー、画像ドット絵変換、アイロンビーズ図案作成、マイクラドット絵設計図ツール。すべての処理がお使いのブラウザ内で完結します。',
+      groupPixel: 'ドット絵・エディター',
+      groupMinecraft: 'マイクラ建築・ドット絵',
+      groupCrafts: '手芸図案・スプレッドシート',
+      groupLanguages: '表示言語',
+      privacyLabel: 'プライバシーポリシー',
+      tutorialsLabel: 'マイクラ ドット絵チュートリアル',
+      links: {
+        home: '画像ドット絵変換',
+        editor: 'ドット絵メーカー（エディター）',
+        converter: 'ドット絵コンバーター',
+        spreadsheet: 'Excel ドット絵 (.xlsx)',
+        mcGenerator: 'マイクラ ドット絵メーカー',
+        mcBanners: 'マイクラ 旗アルファベット',
+        perler: 'アイロンビーズ 図案メーカー',
+        kandi: 'ペヨーテステッチ Kandi 図案',
+        filetCrochet: '方眼編み 編み図メーカー',
+      },
+      bottomLeft: 'Pixvael · 非AI・決定的キャンバス処理',
+      bottomRight: '完全ローカル処理・透かしなし',
+    },
+    sections: {
+      quickAnswers: 'よくある質問',
+      faqSubtitle: 'プライバシー保護、PNG・設計図書き出し、きれいなドット絵のコツについて。',
+      relatedTitle: '関連ツール',
+      relatedSubtitle: 'Pixvael の全ツールはサーバー送信なし・登録不要・透かしなしでそのまま使えます。',
+      relatedCards: [
+        {
+          href: '',
+          title: '画像ドット絵変換ツール',
+          desc: '写真やイラストを比較ビューとレトロパレットで即座にドット絵化。',
+        },
+        {
+          href: '/pixel-art-editor',
+          title: 'ドット絵メーカー（エディター）',
+          desc: '対称描画・塗りつぶし・テンプレート付きでゼロからドット絵を作成。',
+        },
+        {
+          href: '/pixel-art-converter',
+          title: 'ドット絵コンバーター',
+          desc: 'グリッド表示・ディザリング・1px/2× PNG 書き出し対応の高精度変換。',
+        },
+        {
+          href: '/minecraft-pixel-art-generator',
+          title: 'マイクラ ドット絵メーカー',
+          desc: '52種類の実ブロックに変換し、.litematic・.mcstructure・.schematic を書き出し。',
+        },
+        {
+          href: '/minecraft-banner-letters',
+          title: 'マイクラ 旗 アルファベット文字',
+          desc: 'A〜Z・0〜9の織り機レシピ、必要染料数、/give コマンドを一覧生成。',
+        },
+        {
+          href: '/perler-bead-pattern-maker',
+          title: 'アイロンビーズ 図案メーカー',
+          desc: '29×29 プレート区切り線と32色ビーズ集計CSVを透かし無料で出力。',
+        },
+        {
+          href: '/kandi-pattern-maker',
+          title: 'Kandi ブレスレット図案',
+          desc: '9×6mm ポニービーズのペヨーテ・マルチステッチ対応ブレスレット設計。',
+        },
+        {
+          href: '/filet-crochet-pattern-maker',
+          title: '方眼編み 編み図メーカー',
+          desc: '名前や文字・イラストから鎖目計算付きの無料方眼編み図を作成。',
+        },
+        {
+          href: '/spreadsheet-pixel-art',
+          title: 'Excel ドット絵・塗り絵 (.xlsx)',
+          desc: 'Excel / Google スプレッドシート用の色付きドット絵と条件付き書式塗り絵を出力。',
+        },
+      ],
+    },
+  },
+  ko: {
+    skipToContent: '본문으로 건너뛰기',
+    homeAria: 'Pixvael 홈',
+    homeLabel: '홈',
+    runsInBrowser: '브라우저 로컬 처리 · 서버 전송 없음',
+    languageLabel: '언어 선택',
+    nav: {
+      editor: '도트 찍기',
+      editorShort: '에디터',
+      converter: '도트 변환기',
+      converterShort: '변환기',
+      perler: '펄러비즈 도안',
+      perlerShort: '비즈',
+      crochet: '방안뜨기 도안',
+      crochetShort: '코바늘',
+      minecraft: '마크 도트',
+      minecraftShort: '마크',
+      tutorials: '가이드',
+    },
+    footer: {
+      tagline:
+        '회원가입·워터마크 없는 무료 온라인 도트 변환기, 픽셀 아트 에디터, 펄러비즈 도안, 마인크래프트 도트 설계기. 모든 변환은 내 기기 브라우저 안에서만 실행됩니다.',
+      groupPixel: '픽셀 아트 · 도트 에디터',
+      groupMinecraft: '마인크래프트 도트 · 현수막',
+      groupCrafts: '공예 도안 · 스프레드시트',
+      groupLanguages: '언어 설정',
+      privacyLabel: '개인정보 처리방침',
+      tutorialsLabel: '마인크래프트 도트 튜토리얼',
+      links: {
+        home: '이미지 도트 변환기',
+        editor: '도트 찍기 에디터',
+        converter: '픽셀 아트 변환기',
+        spreadsheet: '엑셀 픽셀 아트 (.xlsx)',
+        mcGenerator: '마크 도트 변환기',
+        mcBanners: '마크 현수막 알파벳',
+        perler: '펄러비즈 도안 만들기',
+        kandi: '캔디 비즈 팔찌 도안',
+        filetCrochet: '방안뜨기 도안 메이커',
+      },
+      bottomLeft: 'Pixvael · AI 없는 정밀 캔버스 픽셀화',
+      bottomRight: '100% 브라우저 처리 · 서버 업로드 없음',
+    },
+    sections: {
+      quickAnswers: '자주 묻는 질문',
+      faqSubtitle: '개인정보 보호, 깔끔한 PNG/도안 내보내기, 선명한 도트 제작 팁.',
+      relatedTitle: '관련 픽셀 아트 도구',
+      relatedSubtitle: 'Pixvael의 모든 도구는 서버 업로드와 워터마크 없이 브라우저에서 무료로 동작합니다.',
+      relatedCards: [
+        {
+          href: '',
+          title: '이미지 도트 변환기',
+          desc: '사진이나 일러스트를 비교 슬라이더와 레트로 팔레트로 즉시 도트 변환.',
+        },
+        {
+          href: '/pixel-art-editor',
+          title: '도트 찍기 (픽셀 아트 에디터)',
+          desc: '대칭 그리기, 채우기, 기본 템플릿과 PNG 저장을 지원하는 무료 도트 캔버스.',
+        },
+        {
+          href: '/pixel-art-converter',
+          title: '픽셀 아트 컨버터',
+          desc: '그리드 오버레이, 디더링, 1px/2× 고화질 PNG 내보내기 지원.',
+        },
+        {
+          href: '/minecraft-pixel-art-generator',
+          title: '마크 도트 변환기',
+          desc: '52종 마인크래프트 블록 매핑 및 .litematic·.mcstructure·.schematic 내보내기.',
+        },
+        {
+          href: '/minecraft-banner-letters',
+          title: '마크 현수막 글자 조합법',
+          desc: 'A–Z, 0–9 베틀 제작 순서, 염료 수량 및 /give 명령어 생성기.',
+        },
+        {
+          href: '/perler-bead-pattern-maker',
+          title: '펄러비즈 도안 만들기',
+          desc: '29×29 판 기준선과 32색 비즈 수량 CSV를 워터마크 없이 다운로드.',
+        },
+        {
+          href: '/kandi-pattern-maker',
+          title: '캔디 비즈 팔찌 도안',
+          desc: '9×6mm 포니비즈 페요테·멀티스티치 팔찌 도안과 줄 길이 계산기.',
+        },
+        {
+          href: '/filet-crochet-pattern-maker',
+          title: '방안뜨기 도안 메이커',
+          desc: '이름·텍스트·실루엣을 3-dc / 4-dc 코바늘 방안뜨기 차트로 자동 생성.',
+        },
+        {
+          href: '/spreadsheet-pixel-art',
+          title: '엑셀 픽셀 아트 (.xlsx)',
+          desc: '엑셀·구글 시트 색칠 픽셀 아트 및 조건부 서식 번호 칠하기 파일 생성.',
+        },
+      ],
+    },
+  },
+  es: {
+    skipToContent: 'Ir al contenido',
+    homeAria: 'Inicio de Pixvael',
+    homeLabel: 'Inicio',
+    runsInBrowser: '100% local en tu navegador',
+    languageLabel: 'Idioma',
+    nav: {
+      editor: 'Editor Pixel Art',
+      editorShort: 'Editor',
+      converter: 'Conversor Pixel Art',
+      converterShort: 'Conversor',
+      perler: 'Hama y Perler',
+      perlerShort: 'Hama',
+      crochet: 'Crochet Filet',
+      crochetShort: 'Crochet',
+      minecraft: 'Minecraft',
+      minecraftShort: 'Minecraft',
+      tutorials: 'Guías',
+    },
+    footer: {
+      tagline:
+        'Conversor y editor de pixel art gratis en el navegador, creador de patrones Hama/Perler y generador de bloques Minecraft. Sin registro, sin subir archivos y sin marcas de agua.',
+      groupPixel: 'Pixel Art y Editor',
+      groupMinecraft: 'Minecraft Pixel Art',
+      groupCrafts: 'Patrones y Hojas Excel',
+      groupLanguages: 'Idiomas',
+      privacyLabel: 'Política de privacidad',
+      tutorialsLabel: 'Guías de Pixel Art en Minecraft',
+      links: {
+        home: 'Imagen a Pixel Art',
+        editor: 'Editor de Pixel Art',
+        converter: 'Conversor de Pixel Art',
+        spreadsheet: 'Pixel Art en Excel (.xlsx)',
+        mcGenerator: 'Generador Pixel Art Minecraft',
+        mcBanners: 'Letras en Estandartes Minecraft',
+        perler: 'Patrones Hama / Perler Beads',
+        kandi: 'Patrones Kandi (Peyote)',
+        filetCrochet: 'Patrones de Crochet Filet',
+      },
+      bottomLeft: 'Pixvael · Pixelador Determinista (Sin IA)',
+      bottomRight: 'Procesamiento local · Cero subidas',
+    },
+    sections: {
+      quickAnswers: 'Preguntas frecuentes',
+      faqSubtitle:
+        'Notas prácticas sobre privacidad, exportación sin pérdida y mejores resultados.',
+      relatedTitle: 'Más herramientas gratuitas de pixel art',
+      relatedSubtitle:
+        'Todas las herramientas de Pixvael funcionan en tu navegador sin subir imágenes ni marcas de agua.',
+      relatedCards: [
+        {
+          href: '',
+          title: 'Conversor de Imagen a Pixel Art',
+          desc: 'Convierte fotos e ilustraciones con comparativa en vivo y paletas retro.',
+        },
+        {
+          href: '/pixel-art-editor',
+          title: 'Editor de Pixel Art Online',
+          desc: 'Dibuja sprites desde cero con simetría, bote de pintura, plantillas y exportación PNG.',
+        },
+        {
+          href: '/pixel-art-converter',
+          title: 'Conversor y Pixelador Pixel Art',
+          desc: 'Cuadrícula visible, tramado Floyd-Steinberg y exportación 1px o 2×.',
+        },
+        {
+          href: '/minecraft-pixel-art-generator',
+          title: 'Generador Pixel Art Minecraft',
+          desc: 'Mapea fotos a 52 bloques reales y exporta .litematic, .mcstructure y .schematic.',
+        },
+        {
+          href: '/minecraft-banner-letters',
+          title: 'Letras en Estandartes Minecraft',
+          desc: 'Alfabeto A–Z y 0–9 con pasos de telar, conteo de tintes y comando /give.',
+        },
+        {
+          href: '/perler-bead-pattern-maker',
+          title: 'Creador de Patrones Hama y Perler',
+          desc: 'Tableros de 29×29, paleta de 32 colores y lista CSV exacta sin marca de agua.',
+        },
+        {
+          href: '/kandi-pattern-maker',
+          title: 'Creador de Patrones Kandi',
+          desc: 'Pulseras Peyote y Multi-Stitch con cuentas de 9×6 mm y calculadora de muñeca.',
+        },
+        {
+          href: '/filet-crochet-pattern-maker',
+          title: 'Creador de Crochet Filet',
+          desc: 'Convierte nombres o siluetas en gráficos de red 3-pa / 4-pa con cadenetas base.',
+        },
+        {
+          href: '/spreadsheet-pixel-art',
+          title: 'Pixel Art en Excel y Google Sheets (.xlsx)',
+          desc: 'Exporta celdas coloreadas y hojas para colorear por números con formato condicional.',
+        },
+      ],
+    },
+  },
+  'pt-BR': {
+    skipToContent: 'Ir para o conteúdo',
+    homeAria: 'Início do Pixvael',
+    homeLabel: 'Início',
+    runsInBrowser: 'Roda 100% no navegador',
+    languageLabel: 'Idioma',
+    nav: {
+      editor: 'Editor Pixel Art',
+      editorShort: 'Editor',
+      converter: 'Conversor Pixel',
+      converterShort: 'Conversor',
+      perler: 'Perler / Hama',
+      perlerShort: 'Miçangas',
+      crochet: 'Crochê Filé',
+      crochetShort: 'Crochê',
+      minecraft: 'Minecraft',
+      minecraftShort: 'Minecraft',
+      tutorials: 'Tutoriais',
+    },
+    footer: {
+      tagline:
+        'Conversor e editor de pixel art grátis no navegador, gerador de gráficos para miçangas Perler/Hama e pixel art de Minecraft. Sem cadastro, sem envio de fotos e sem marca d’água.',
+      groupPixel: 'Pixel Art e Editor',
+      groupMinecraft: 'Minecraft Pixel Art',
+      groupCrafts: 'Gráficos e Planilhas',
+      groupLanguages: 'Idiomas',
+      privacyLabel: 'Política de Privacidade',
+      tutorialsLabel: 'Tutoriais de Pixel Art no Minecraft',
+      links: {
+        home: 'Imagem para Pixel Art',
+        editor: 'Editor de Pixel Art',
+        converter: 'Conversor de Pixel Art',
+        spreadsheet: 'Pixel Art no Excel (.xlsx)',
+        mcGenerator: 'Gerador Pixel Art Minecraft',
+        mcBanners: 'Letras em Estandartes Minecraft',
+        perler: 'Gráficos Perler / Hama Beads',
+        kandi: 'Gráficos Kandi (Peyote)',
+        filetCrochet: 'Gerador de Crochê Filé',
+      },
+      bottomLeft: 'Pixvael · Pixelador Determinístico (Sem IA)',
+      bottomRight: 'Processamento local · Zero uploads',
+    },
+    sections: {
+      quickAnswers: 'Perguntas frequentes',
+      faqSubtitle:
+        'Notas práticas sobre privacidade, exportação sem borrões e melhores resultados.',
+      relatedTitle: 'Mais ferramentas de pixel art',
+      relatedSubtitle:
+        'Todas as ferramentas do Pixvael rodam direto no seu navegador, sem uploads nem marca d’água.',
+      relatedCards: [
+        {
+          href: '',
+          title: 'Conversor de Imagem para Pixel Art',
+          desc: 'Transforme fotos e desenhos com comparação ao vivo e paletas retrô.',
+        },
+        {
+          href: '/pixel-art-editor',
+          title: 'Editor de Pixel Art Online',
+          desc: 'Desenhe sprites do zero com simetria, balde de tinta, modelos prontos e PNG nítido.',
+        },
+        {
+          href: '/pixel-art-converter',
+          title: 'Conversor e Pixelador Pixel Art',
+          desc: 'Grade visível, dithering Floyd-Steinberg e exportação 1px ou 2×.',
+        },
+        {
+          href: '/minecraft-pixel-art-generator',
+          title: 'Gerador de Pixel Art Minecraft',
+          desc: 'Mapeie imagens em 52 blocos reais e exporte .litematic, .mcstructure e .schematic.',
+        },
+        {
+          href: '/minecraft-banner-letters',
+          title: 'Letras em Estandartes Minecraft',
+          desc: 'Alfabeto A–Z e 0–9 com passo a passo no Tear, contagem de corantes e /give.',
+        },
+        {
+          href: '/perler-bead-pattern-maker',
+          title: 'Gerador de Gráficos Perler e Hama',
+          desc: 'Placas 29×29 com divisórias, 32 cores e lista CSV sem marca d’água.',
+        },
+        {
+          href: '/kandi-pattern-maker',
+          title: 'Criador de Gráficos Kandi',
+          desc: 'Pulseiras Peyote e Multi-Stitch para miçangas 9×6 mm com medida do pulso.',
+        },
+        {
+          href: '/filet-crochet-pattern-maker',
+          title: 'Gerador de Crochê Filé',
+          desc: 'Converta nomes ou silhuetas em gráficos de rede 3-pa e 4-pa com correntinhas.',
+        },
+        {
+          href: '/spreadsheet-pixel-art',
+          title: 'Pixel Art no Excel e Google Sheets (.xlsx)',
+          desc: 'Exporte células coloridas e planilhas de colorir por número prontas para aula.',
+        },
+      ],
+    },
+  },
+};

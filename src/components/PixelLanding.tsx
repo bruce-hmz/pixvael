@@ -10,6 +10,7 @@ import {
   StudioPage,
   StudioRelatedTools,
 } from '@/components/studio/StudioSections';
+import type { Locale } from '@/lib/i18n';
 import type { HowTo } from '@/lib/structured-data';
 
 export type FaqItem = {
@@ -40,6 +41,7 @@ type PixelLandingProps = {
   faqs?: FaqItem[];
   howTo?: HowTo;
   currentPath?: string;
+  locale?: Locale;
 };
 
 export function PixelLanding({
@@ -66,6 +68,7 @@ export function PixelLanding({
   faqs,
   howTo,
   currentPath,
+  locale = 'en',
 }: PixelLandingProps) {
   const note =
     mode === 'minecraft'
@@ -80,6 +83,7 @@ export function PixelLanding({
         facts={facts}
         breadcrumbs={breadcrumbs}
         note={note}
+        locale={locale}
       />
 
       {mode === 'minecraft' ? (
@@ -188,13 +192,14 @@ export function PixelLanding({
         <PixelStudio
           defaultPixelSize={defaultPixelSize}
           defaultPaletteId={defaultPaletteId}
+          locale={locale}
         />
       )}
 
       {howTo && <StudioHowTo howTo={howTo} />}
       {children}
-      {faqs && <StudioFaq faqs={faqs} />}
-      {mode === 'pixel' && <StudioRelatedTools currentPath={currentPath} />}
+      {faqs && <StudioFaq faqs={faqs} locale={locale} />}
+      {mode === 'pixel' && <StudioRelatedTools currentPath={currentPath} locale={locale} />}
     </StudioPage>
   );
 }

@@ -1,9 +1,18 @@
 import type { MetadataRoute } from 'next';
+import {
+  LOCALIZED_ROUTES,
+  NON_DEFAULT_LOCALES,
+  SITE_URL,
+  buildHreflangAlternates,
+  getLocalizedPath,
+  isLocalizedRoute,
+} from '@/lib/i18n';
 
 export const dynamic = 'force-static';
 
-const ROUTES = [
+const ENGLISH_ROUTES = [
   '',
+  '/pixel-art-editor',
   '/image-to-pixel-art',
   '/minecraft-pixel-art',
   '/minecraft-pixel-art-generator',
@@ -26,12 +35,10 @@ const ROUTES = [
   '/privacy',
 ];
 
-// 站点级最后更新日期。每次内容更新后手动 bump。
-// 之前用 new Date() 让 lastmod 每次 build 都变 → Google 学会忽略该字段;
-// 改成固定日期让 Google 能正确判断页面新鲜度。
 const LAST_UPDATED = '2026-12-06';
 
 const HIGH_PRIORITY_ROUTES = new Set([
+  '/pixel-art-editor',
   '/minecraft-pixel-art-generator',
   '/minecraft-banner-letters',
   '/pixel-art-converter',
@@ -43,10 +50,10 @@ const HIGH_PRIORITY_ROUTES = new Set([
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://pixvael.com';
   const lastModified = new Date(LAST_UPDATED);
-  return ROUTES.map((r) => ({
-    url: `${base}${r}`,
+
+  const enEntries: MetadataRoute.Sitemap = ENGLISH_ROUTES.map((r) => ({
+    url: `${SITE_URL}${r}`,
     lastModified,
     changeFrequency: 'weekly' as const,
     priority:
@@ -57,5 +64,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
           : HIGH_PRIORITY_ROUTES.has(r)
             ? 0.9
             : 0.8,
+    ...(isLocalizedRoute(r)
+      ? { alternates: { languages: buildHreflangAlternates(r) } }
+      : {}),
   }));
+
+  const i18nEntries: MetadataRoute.Sitemap = [];
+  for (const locale of NON_DEFAULT_LOCALES) {
+    for (const route of LOCALIZED_ROUTES) {
+      const path = getLocalizedPath(route, locale);
+      i18nEntries.push({
+        url: `${SITE_URL}${path}`,
+        lastModified,
+        changeFrequency: 'weekly' as const,
+        priority: route === '' ? 0.9 : HIGH_PRIORITY_ROUTES.has(route) ? 0.85 : 0.8,
+        alternates: { languages: buildHreflangAlternates(route) },
+      });
+    }
+  }
+
+  return [...enEntries, ...i18nEntries];
 }

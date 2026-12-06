@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PIXVAEL_EVENTS, trackEvent } from '@/lib/analytics';
 import { downloadCanvasPng } from '@/lib/exporters';
+import type { Locale } from '@/lib/i18n';
 import { PALETTES, getPalette, type Palette } from '@/lib/palettes';
 import { pixelize } from '@/lib/pixelize';
 import type {
@@ -25,7 +26,227 @@ const RAINBOW = ['#e4572e', '#f3a712', '#f6e27f', '#76b041', '#17bebb', '#2e86ab
 type View = 'pixel' | 'compare' | 'original';
 type ExportSize = 'grid' | 'source' | 'double';
 
-type Sample = { id: string; label: string; sources: string[]; thumb: string };
+type PixelStudioCopy = {
+  views: Record<View, string>;
+  previewModeAria: string;
+  samples: Record<'portrait' | 'cat' | 'hero', string>;
+  exportOptions: Record<ExportSize, string>;
+  loadingSample: string;
+  loadingSampleEllipsis: string;
+  rendering: string;
+  blocksSuffix: string;
+  dropToConvert: string;
+  trySample: string;
+  orDropFile: string;
+  uploadButton: string;
+  convertingPrefix: string;
+  convertingSuffix: string;
+  settingsAria: string;
+  blockSize: string;
+  blockSizePresetSuffix: string;
+  palette: string;
+  allColors: string;
+  colorsSuffix: string;
+  effects: string;
+  dithering: string;
+  ditheringDesc: string;
+  showGrid: string;
+  showGridDesc: string;
+  exportSize: string;
+  downloadPng: string;
+  paletteSectionTitle: string;
+  paletteSectionDesc: string;
+  compareSliderAria: string;
+  originalBadge: string;
+  pixelArtBadge: string;
+  invalidFileAlert: string;
+  paletteNames: Record<string, string>;
+};
+
+const PIXEL_STUDIO_COPY: Record<Locale, PixelStudioCopy> = {
+  en: {
+    views: { pixel: 'Pixel art', compare: 'Compare', original: 'Original' },
+    previewModeAria: 'Preview mode',
+    samples: { portrait: 'Portrait', cat: 'Cat', hero: 'Game hero' },
+    exportOptions: { grid: '1 px/block', source: 'Full size', double: '2×' },
+    loadingSample: 'Loading sample…',
+    loadingSampleEllipsis: 'Loading a sample…',
+    rendering: 'Rendering…',
+    blocksSuffix: ' blocks',
+    dropToConvert: 'Drop to convert',
+    trySample: 'Try a sample',
+    orDropFile: 'or drop a file on the canvas',
+    uploadButton: 'Upload your image',
+    convertingPrefix: 'Converting ',
+    convertingSuffix: ' on this device',
+    settingsAria: 'Converter settings',
+    blockSize: 'Block size',
+    blockSizePresetSuffix: ' pixel blocks',
+    palette: 'Palette',
+    allColors: 'all colors',
+    colorsSuffix: ' colors',
+    effects: 'Effects',
+    dithering: 'Dithering',
+    ditheringDesc: 'Floyd-Steinberg. Smoother shading with small palettes.',
+    showGrid: 'Show block grid',
+    showGridDesc: 'Preview only. Handy for bead and cross-stitch plans.',
+    exportSize: 'Export size',
+    downloadPng: 'Download PNG',
+    paletteSectionTitle: 'Your picture in every palette',
+    paletteSectionDesc: 'Live previews of the image above. Pick one and the converter switches to it.',
+    compareSliderAria: 'Drag to compare the original and the pixel art',
+    originalBadge: 'Original',
+    pixelArtBadge: 'Pixel art',
+    invalidFileAlert: 'Please drop an image file (JPG, PNG, or WebP).',
+    paletteNames: {},
+  },
+  ja: {
+    views: { pixel: 'ドット絵', compare: '比較', original: '元画像' },
+    previewModeAria: '表示モード',
+    samples: { portrait: '人物', cat: 'ネコ', hero: 'キャラ' },
+    exportOptions: { grid: '1px/マス', source: '等倍', double: '2×' },
+    loadingSample: '見本を読み込み中…',
+    loadingSampleEllipsis: '見本を読み込んでいます…',
+    rendering: '変換中…',
+    blocksSuffix: ' ドット',
+    dropToConvert: 'ここにドロップして変換',
+    trySample: '見本で試す',
+    orDropFile: 'または画像をここにドロップ',
+    uploadButton: '画像をアップロード',
+    convertingPrefix: '変換中: ',
+    convertingSuffix: '（ブラウザ内処理）',
+    settingsAria: '変換設定',
+    blockSize: 'ドットサイズ',
+    blockSizePresetSuffix: ' ピクセルブロック',
+    palette: 'カラーパレット',
+    allColors: 'フルカラー',
+    colorsSuffix: '色',
+    effects: '仕上げ効果',
+    dithering: 'ディザリング',
+    ditheringDesc: '誤差拡散法で少ない色数でも滑らかな陰影を再現。',
+    showGrid: 'グリッド線を表示',
+    showGridDesc: 'アイロンビーズ・クロスステッチ図案の確認に便利です。',
+    exportSize: '書き出しサイズ',
+    downloadPng: 'PNGをダウンロード',
+    paletteSectionTitle: 'パレット別の仕上がりプレビュー',
+    paletteSectionDesc: 'クリックすると上の変換設定がそのパレットに切り替わります。',
+    compareSliderAria: 'スライダーを動かして元画像とドット絵を比較',
+    originalBadge: '元画像',
+    pixelArtBadge: 'ドット絵',
+    invalidFileAlert: 'JPG・PNG・WebP などの画像ファイルを選択してください。',
+    paletteNames: { full: 'フルカラー', retro: 'レトロ PICO-8', gameboy: 'ゲームボーイ' },
+  },
+  ko: {
+    views: { pixel: '도트 아트', compare: '비교', original: '원본' },
+    previewModeAria: '미리보기 모드',
+    samples: { portrait: '인물', cat: '고양이', hero: '캐릭터' },
+    exportOptions: { grid: '1px/칸', source: '원본 크기', double: '2×' },
+    loadingSample: '샘플 불러오는 중…',
+    loadingSampleEllipsis: '샘플 이미지를 불러오고 있습니다…',
+    rendering: '변환 중…',
+    blocksSuffix: ' 블록',
+    dropToConvert: '여기에 놓아 변환하기',
+    trySample: '샘플 체험',
+    orDropFile: '또는 이미지를 여기에 끌어다 놓으세요',
+    uploadButton: '이미지 업로드',
+    convertingPrefix: '기기 내 변환 중: ',
+    convertingSuffix: '',
+    settingsAria: '변환기 설정',
+    blockSize: '도트 크기',
+    blockSizePresetSuffix: ' 픽셀 블록',
+    palette: '색상 팔레트',
+    allColors: '전체 색상',
+    colorsSuffix: '색',
+    effects: '효과',
+    dithering: '디더링',
+    ditheringDesc: 'Floyd-Steinberg 방식. 적은 색상에서도 부드러운 명암을 만듭니다.',
+    showGrid: '격자선 표시',
+    showGridDesc: '펄러비즈·십자수 도안 칸을 확인할 때 유용합니다.',
+    exportSize: '내보내기 크기',
+    downloadPng: 'PNG 다운로드',
+    paletteSectionTitle: '팔레트별 실시간 미리보기',
+    paletteSectionDesc: '원하는 팔레트를 클릭하면 위 변환기에 바로 적용됩니다.',
+    compareSliderAria: '슬라이더를 끌어 원본과 도트 아트를 비교하세요',
+    originalBadge: '원본',
+    pixelArtBadge: '도트 아트',
+    invalidFileAlert: 'JPG, PNG 또는 WebP 이미지 파일을 선택해 주세요.',
+    paletteNames: { full: '풀 컬러', retro: '레트로 PICO-8', gameboy: '게임보이' },
+  },
+  es: {
+    views: { pixel: 'Pixel art', compare: 'Comparar', original: 'Original' },
+    previewModeAria: 'Modo de vista',
+    samples: { portrait: 'Retrato', cat: 'Gato', hero: 'Héroe' },
+    exportOptions: { grid: '1 px/bloque', source: 'Tamaño real', double: '2×' },
+    loadingSample: 'Cargando ejemplo…',
+    loadingSampleEllipsis: 'Cargando imagen de ejemplo…',
+    rendering: 'Procesando…',
+    blocksSuffix: ' bloques',
+    dropToConvert: 'Suelta aquí para convertir',
+    trySample: 'Probar ejemplo',
+    orDropFile: 'o arrastra una imagen aquí',
+    uploadButton: 'Subir imagen',
+    convertingPrefix: 'Convirtiendo ',
+    convertingSuffix: ' en este dispositivo',
+    settingsAria: 'Ajustes del conversor',
+    blockSize: 'Tamaño de píxel',
+    blockSizePresetSuffix: ' bloques de píxel',
+    palette: 'Paleta',
+    allColors: 'todos los colores',
+    colorsSuffix: ' colores',
+    effects: 'Efectos',
+    dithering: 'Tramado (Dithering)',
+    ditheringDesc: 'Floyd-Steinberg. Degradados suaves con pocas paletas.',
+    showGrid: 'Mostrar cuadrícula',
+    showGridDesc: 'Solo vista previa. Útil para Hama Beads y punto de cruz.',
+    exportSize: 'Tamaño PNG',
+    downloadPng: 'Descargar PNG',
+    paletteSectionTitle: 'Tu imagen en cada paleta',
+    paletteSectionDesc: 'Vistas previas en vivo. Pulsa una para aplicarla arriba.',
+    compareSliderAria: 'Arrastra para comparar original y pixel art',
+    originalBadge: 'Original',
+    pixelArtBadge: 'Pixel art',
+    invalidFileAlert: 'Por favor elige una imagen válida (JPG, PNG o WebP).',
+    paletteNames: { full: 'Color completo', retro: 'Retro PICO-8', gameboy: 'Game Boy' },
+  },
+  'pt-BR': {
+    views: { pixel: 'Pixel art', compare: 'Comparar', original: 'Original' },
+    previewModeAria: 'Modo de visualização',
+    samples: { portrait: 'Retrato', cat: 'Gato', hero: 'Herói' },
+    exportOptions: { grid: '1 px/bloco', source: 'Tamanho real', double: '2×' },
+    loadingSample: 'Carregando exemplo…',
+    loadingSampleEllipsis: 'Carregando imagem de exemplo…',
+    rendering: 'Convertendo…',
+    blocksSuffix: ' blocos',
+    dropToConvert: 'Solte aqui para converter',
+    trySample: 'Testar exemplo',
+    orDropFile: 'ou solte um arquivo aqui',
+    uploadButton: 'Enviar imagem',
+    convertingPrefix: 'Convertendo ',
+    convertingSuffix: ' neste dispositivo',
+    settingsAria: 'Ajustes do conversor',
+    blockSize: 'Tamanho do pixel',
+    blockSizePresetSuffix: ' blocos de pixel',
+    palette: 'Paleta',
+    allColors: 'todas as cores',
+    colorsSuffix: ' cores',
+    effects: 'Efeitos',
+    dithering: 'Pontilhamento (Dithering)',
+    ditheringDesc: 'Floyd-Steinberg. Suaviza transições com paletas curtas.',
+    showGrid: 'Mostrar grade',
+    showGridDesc: 'Apenas visualização. Útil para Perler Beads e ponto cruz.',
+    exportSize: 'Escala PNG',
+    downloadPng: 'Baixar PNG',
+    paletteSectionTitle: 'Sua imagem em cada paleta',
+    paletteSectionDesc: 'Prévias ao vivo. Clique em uma para aplicar no conversor.',
+    compareSliderAria: 'Arraste para comparar a imagem original e a pixel art',
+    originalBadge: 'Original',
+    pixelArtBadge: 'Pixel art',
+    invalidFileAlert: 'Escolha um arquivo de imagem válido (JPG, PNG ou WebP).',
+    paletteNames: { full: 'Cor completa', retro: 'Retrô PICO-8', gameboy: 'Game Boy' },
+  },
+};
+
+type Sample = { id: 'portrait' | 'cat' | 'hero'; label: string; sources: string[]; thumb: string };
 
 const SAMPLES: Sample[] = [
   {
@@ -48,18 +269,6 @@ const SAMPLES: Sample[] = [
   },
 ];
 
-const VIEW_OPTIONS: { value: View; label: string }[] = [
-  { value: 'pixel', label: 'Pixel art' },
-  { value: 'compare', label: 'Compare' },
-  { value: 'original', label: 'Original' },
-];
-
-const EXPORT_OPTIONS: { value: ExportSize; label: string }[] = [
-  { value: 'grid', label: '1 px/block' },
-  { value: 'source', label: 'Full size' },
-  { value: 'double', label: '2×' },
-];
-
 type Source = {
   canvas: HTMLCanvasElement;
   id: string;
@@ -72,6 +281,7 @@ type GridResult = { canvas: HTMLCanvasElement; sourceId: string };
 type PixelStudioProps = {
   defaultPixelSize?: number;
   defaultPaletteId?: string;
+  locale?: Locale;
 };
 
 function toSourceCanvas(image: HTMLImageElement) {
@@ -97,8 +307,10 @@ function swatchColors(palette: Palette) {
   return colors.map((c) => `rgb(${c.r}, ${c.g}, ${c.b})`);
 }
 
-function paletteCount(palette: Palette) {
-  return palette.colors.length === 0 ? 'all colors' : `${palette.colors.length} colors`;
+function paletteCount(palette: Palette, copy: PixelStudioCopy) {
+  return palette.colors.length === 0
+    ? copy.allColors
+    : `${palette.colors.length}${copy.colorsSuffix}`;
 }
 
 function exportScale(size: ExportSize, pixelSize: number, cols: number, rows: number) {
@@ -247,7 +459,9 @@ function Toggle({
 export function PixelStudio({
   defaultPixelSize = 12,
   defaultPaletteId = 'full',
+  locale = 'en',
 }: PixelStudioProps) {
+  const copy = PIXEL_STUDIO_COPY[locale] ?? PIXEL_STUDIO_COPY.en;
   const [source, setSource] = useState<Source | null>(null);
   const [grid, setGrid] = useState<GridResult | null>(null);
   const [pixelSize, setPixelSize] = useState(defaultPixelSize);
@@ -302,7 +516,7 @@ export function PixelStudio({
   const loadFile = useCallback(
     (file: File, inputMethod: 'file_or_drop' | 'chrome_extension' = 'file_or_drop') => {
       if (!file.type.startsWith('image/')) {
-        setError('Please choose an image file (JPG, PNG, or WebP).');
+        setError(copy.invalidFileAlert);
         return;
       }
       setError(null);
@@ -338,7 +552,7 @@ export function PixelStudio({
       setError('Could not load that image. It may be corrupted or too large.');
     };
     image.src = url;
-  }, []);
+  }, [copy.invalidFileAlert]);
 
   // Chrome 插件导入:插件抓取右键图片后向页面 postMessage,这里转成 File 复用 loadFile。
   // 契约(与 extension/background.js 对应):插件轮询 documentElement 上的
@@ -575,12 +789,23 @@ export function PixelStudio({
 
   const scale = exportScale(exportSize, pixelSize, cols, rows);
   const statusText = !source
-    ? 'Loading sample…'
+    ? copy.loadingSample
     : isRendering || !currentGrid
-      ? 'Rendering…'
+      ? copy.rendering
       : `${cols} × ${rows}`;
   const showBlocksSuffix = Boolean(source && currentGrid && !isRendering);
   const activePalette = getPalette(paletteId);
+  const activePaletteName = copy.paletteNames[activePalette.id] ?? activePalette.name;
+  const viewOptions: { value: View; label: string }[] = [
+    { value: 'pixel', label: copy.views.pixel },
+    { value: 'compare', label: copy.views.compare },
+    { value: 'original', label: copy.views.original },
+  ];
+  const exportOptions: { value: ExportSize; label: string }[] = [
+    { value: 'grid', label: copy.exportOptions.grid },
+    { value: 'source', label: copy.exportOptions.source },
+    { value: 'double', label: copy.exportOptions.double },
+  ];
 
   return (
     <div id="tool" className="scroll-mt-4">
@@ -588,10 +813,10 @@ export function PixelStudio({
         <div className="flex flex-col lg:flex-row">
           <div className="flex min-w-0 flex-1 flex-col border-st-line lg:border-r">
             <div className="flex items-center gap-3 border-b border-st-line px-3 py-2.5 sm:px-4">
-              <Segmented label="Preview mode" options={VIEW_OPTIONS} value={view} onChange={setView} />
+              <Segmented label={copy.previewModeAria} options={viewOptions} value={view} onChange={setView} />
               <p className="ml-auto whitespace-nowrap font-mono text-[13px] text-st-ink-3" aria-live="polite">
                 {statusText}
-                {showBlocksSuffix && <span className="hidden sm:inline"> blocks</span>}
+                {showBlocksSuffix && <span className="hidden sm:inline">{copy.blocksSuffix}</span>}
               </p>
             </div>
 
@@ -627,10 +852,10 @@ export function PixelStudio({
                 {view === 'compare' && source && (
                   <>
                     <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-[rgba(23,23,26,0.72)] px-2 py-1.5 text-xs font-semibold leading-none text-white">
-                      Original
+                      {copy.originalBadge}
                     </span>
                     <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-[rgba(51,70,240,0.92)] px-2 py-1.5 text-xs font-semibold leading-none text-white">
-                      Pixel art
+                      {copy.pixelArtBadge}
                     </span>
                     <input
                       type="range"
@@ -638,7 +863,7 @@ export function PixelStudio({
                       max={100}
                       value={split}
                       onChange={(event) => setSplit(Number(event.target.value))}
-                      aria-label="Drag to compare the original and the pixel art"
+                      aria-label={copy.compareSliderAria}
                       className="st-compare absolute inset-0 m-0 h-full w-full"
                     />
                   </>
@@ -646,12 +871,12 @@ export function PixelStudio({
               </div>
 
               {!source && !error && (
-                <p className="absolute text-sm text-st-ink-3">Loading a sample…</p>
+                <p className="absolute text-sm text-st-ink-3">{copy.loadingSampleEllipsis}</p>
               )}
 
               {isDragging && (
                 <div className="pointer-events-none absolute inset-3 flex items-center justify-center rounded-xl border-2 border-dashed border-st-accent bg-st-surface/85 text-base font-semibold text-st-ink">
-                  Drop to convert
+                  {copy.dropToConvert}
                 </div>
               )}
 
@@ -666,7 +891,7 @@ export function PixelStudio({
             </div>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 border-t border-st-line px-3 py-3 sm:px-4">
-              <span className="text-[13px] font-medium text-st-ink-3">Try a sample</span>
+              <span className="text-[13px] font-medium text-st-ink-3">{copy.trySample}</span>
               <div className="flex flex-wrap gap-2">
                 {SAMPLES.map((sample) => {
                   const active = source?.id === `sample:${sample.id}`;
@@ -690,14 +915,14 @@ export function PixelStudio({
                         decoding="async"
                         className="h-[34px] w-[52px] rounded-md object-cover"
                       />
-                      {sample.label}
+                      {copy.samples[sample.id]}
                     </button>
                   );
                 })}
               </div>
               <div className="flex w-full items-center gap-3 sm:ml-auto sm:w-auto">
                 <span className="hidden text-[13px] text-st-ink-3 2xl:inline">
-                  or drop a file on the canvas
+                  {copy.orDropFile}
                 </span>
                 <button
                   type="button"
@@ -709,25 +934,27 @@ export function PixelStudio({
                     <path d="M7 9l5-5 5 5" />
                     <path d="M4 20h16" />
                   </svg>
-                  Upload your image
+                  {copy.uploadButton}
                 </button>
               </div>
               {source?.kind === 'upload' && (
                 <p className="w-full truncate text-[13px] text-st-ink-3">
-                  Converting <span className="text-st-ink">{source.label}</span> on this device
+                  {copy.convertingPrefix}
+                  <span className="text-st-ink">{source.label}</span>
+                  {copy.convertingSuffix}
                 </p>
               )}
             </div>
           </div>
 
           <aside
-            aria-label="Converter settings"
+            aria-label={copy.settingsAria}
             className="flex w-full shrink-0 flex-col gap-7 border-t border-st-line p-4 sm:p-5 lg:w-[340px] lg:border-t-0"
           >
             <div className="flex flex-col gap-2.5">
               <div className="flex items-baseline justify-between">
                 <label htmlFor="st-block-size" className="text-sm font-semibold">
-                  Block size
+                  {copy.blockSize}
                 </label>
                 <span className="font-mono text-[13px] text-st-accent-text">{pixelSize} px</span>
               </div>
@@ -749,7 +976,7 @@ export function PixelStudio({
                       key={size}
                       type="button"
                       aria-pressed={active}
-                      aria-label={`${size} pixel blocks`}
+                      aria-label={`${size}${copy.blockSizePresetSuffix}`}
                       onClick={() => setPixelSize(size)}
                       className={`min-h-10 rounded-lg border font-mono text-[13px] transition-colors ${
                         active
@@ -766,10 +993,11 @@ export function PixelStudio({
 
             <fieldset className="flex flex-col gap-2.5">
               <legend className="mb-2.5 flex w-full items-baseline justify-between text-sm font-semibold">
-                Palette
+                {copy.palette}
               </legend>
               {PALETTES.map((palette) => {
                 const active = palette.id === paletteId;
+                const displayName = copy.paletteNames[palette.id] ?? palette.name;
                 return (
                   <button
                     key={palette.id}
@@ -787,35 +1015,35 @@ export function PixelStudio({
                         <span key={`${color}-${index}`} className="flex-1" style={{ background: color }} />
                       ))}
                     </span>
-                    <span className="flex-1 text-sm font-semibold text-st-ink">{palette.name}</span>
-                    <span className="font-mono text-xs text-st-ink-3">{paletteCount(palette)}</span>
+                    <span className="flex-1 text-sm font-semibold text-st-ink">{displayName}</span>
+                    <span className="font-mono text-xs text-st-ink-3">{paletteCount(palette, copy)}</span>
                   </button>
                 );
               })}
             </fieldset>
 
             <div className="flex flex-col gap-1">
-              <span className="mb-1 text-sm font-semibold">Effects</span>
+              <span className="mb-1 text-sm font-semibold">{copy.effects}</span>
               <Toggle
                 checked={dither}
                 onChange={setDither}
-                title="Dithering"
-                description="Floyd-Steinberg. Smoother shading with small palettes."
+                title={copy.dithering}
+                description={copy.ditheringDesc}
               />
               <Toggle
                 checked={showGrid}
                 onChange={setShowGrid}
-                title="Show block grid"
-                description="Preview only. Handy for bead and cross-stitch plans."
+                title={copy.showGrid}
+                description={copy.showGridDesc}
               />
             </div>
 
             <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-auto flex flex-col gap-3 border-t border-st-line bg-st-surface p-4 sm:-mx-5 sm:-mb-5 sm:p-5">
               <div className="flex flex-col gap-2">
-                <span className="text-sm font-semibold">Export size</span>
+                <span className="text-sm font-semibold">{copy.exportSize}</span>
                 <Segmented
-                  label="Export size"
-                  options={EXPORT_OPTIONS}
+                  label={copy.exportSize}
+                  options={exportOptions}
                   value={exportSize}
                   onChange={setExportSize}
                   stretch
@@ -833,11 +1061,11 @@ export function PixelStudio({
                     <path d="M7 11l5 5 5-5" />
                     <path d="M4 20h16" />
                   </svg>
-                  Download PNG
+                  {copy.downloadPng}
                 </button>
               </div>
               <p className="text-center font-mono text-xs text-st-ink-3">
-                {cols > 0 ? `${cols * scale} × ${rows * scale} px PNG · ${activePalette.name}` : 'PNG'}
+                {cols > 0 ? `${cols * scale} × ${rows * scale} px PNG · ${activePaletteName}` : 'PNG'}
               </p>
             </div>
           </aside>
@@ -859,14 +1087,15 @@ export function PixelStudio({
 
       <section aria-labelledby="palette-previews-title" className="mt-16">
         <h2 id="palette-previews-title" className="text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-st-ink">
-          Your picture in every palette
+          {copy.paletteSectionTitle}
         </h2>
         <p className="mt-2 max-w-[64ch] text-base leading-relaxed text-st-ink-2">
-          Live previews of the image above. Pick one and the converter switches to it.
+          {copy.paletteSectionDesc}
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {PALETTES.map((palette) => {
             const active = palette.id === paletteId;
+            const displayName = copy.paletteNames[palette.id] ?? palette.name;
             return (
               <button
                 key={palette.id}
@@ -892,8 +1121,8 @@ export function PixelStudio({
                   />
                 </span>
                 <span className="flex items-baseline justify-between gap-3 px-3 py-2.5">
-                  <span className="text-sm font-semibold text-st-ink">{palette.name}</span>
-                  <span className="font-mono text-xs text-st-ink-3">{paletteCount(palette)}</span>
+                  <span className="text-sm font-semibold text-st-ink">{displayName}</span>
+                  <span className="font-mono text-xs text-st-ink-3">{paletteCount(palette, copy)}</span>
                 </span>
               </button>
             );

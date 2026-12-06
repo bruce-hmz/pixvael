@@ -1,6 +1,9 @@
-// 全站已统一为"工作室"（Studio）设计：包含首页、像素工具、手工工具、教程、隐私与全部 Minecraft 页面。
+import { stripLocaleFromPath } from '@/lib/i18n';
+
+// 全站已统一为"工作室"（Studio）设计：包含首页、像素工具、编辑器、手工工具、教程、隐私、全部 Minecraft 页面及多语言页面。
 export const STUDIO_PATHS = new Set([
   '/',
+  '/pixel-art-editor',
   '/image-to-pixel-art',
   '/photo-to-pixel-art',
   '/picture-to-pixel-art',
@@ -25,8 +28,8 @@ export const STUDIO_PATHS = new Set([
 
 export function isStudioPath(pathname: string | null | undefined) {
   if (!pathname) return false;
-  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  return STUDIO_PATHS.has(normalized);
+  const { basePath } = stripLocaleFromPath(pathname);
+  return STUDIO_PATHS.has(basePath);
 }
 
 // Logo 的 2×2 四色块,同时是栏目颜色:图片工具 / 教程 / 调色板 / Minecraft
