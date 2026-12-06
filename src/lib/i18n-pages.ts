@@ -552,6 +552,49 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '29×29プレート1枚で作れる簡単アイロンビーズ図案18種と必要粒数カウント。',
     featureList: ['18種の1:1アイロンビーズ見本', '29×29プレート対応', 'ビーズ色別カウント＆PNG印刷保存'],
   },
+  '/bead-loom-pattern-maker': {
+    seoTitle: '無料ビーズ織り図案メーカー — ミユキ デリカビーズ 11/0 対応',
+    seoDescription:
+      'ミユキデリカビーズ11/0・丸小ビーズ対応の無料ビーズ織り図案作成ツール。文字ブレスレット・写真変換・たて糸本数計算・DB色番ごとの必要グラム数と印刷用PNGを無料出力。',
+    breadcrumbName: 'ビーズ織り図案メーカー',
+    heroTitle: '無料ビーズ織り図案メーカー（デリカ 11/0）',
+    heroDescription:
+      'ミユキ デリカビーズ 11/0（1.6×1.3mm）の実寸比率でビーズ織りブレスレットやストラップの図案をブラウザで作成。名前・文字入れ、写真変換、たて糸本数計算、段ごとの拾い数リストまで透かし無料で使えます。',
+    facts: ['デリカ11/0 DB色番対応', 'たて糸本数・グラム自動計算', '段ごとの拾い数トラッカー'],
+    note: PRIVACY_NOTE.ja,
+    howTo: {
+      name: 'ビーズ織り図案の作成手順',
+      steps: [
+        { name: '見本柄・文字入れ・写真から選択', text: 'ネイティブ菱形や花柄などの織機見本、名前ブレスレット、手持ち写真変換の3モードから開始します。' },
+        { name: 'ビーズ規格と幅・長さを調整', text: 'デリカ11/0または丸小11/0を選び、横の列数と段数を決めると仕上がり寸法（mm/cm）とたて糸本数（列数+1）を自動算出します。' },
+        { name: 'DB色番で微調整しながら織り進める', text: 'マスをクリックして24色のDB色番で塗り替え、ライブ段トラッカーで左からの拾い数を確認します。' },
+        { name: '印刷用PNG・CSV・拾い数表を無料保存', text: '1インチ基準バー付きの印刷用PNGやデリカDB色番リストCSVを透かしなしで出力します。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '正方形ドットではなくデリカビーズ11/0の実寸比で設計',
+        paragraphs: [
+          'デリカビーズ11/0は幅1.6mm×高さ1.3mmの横長シリンダー形状のため、正方形の方眼紙で図案を描くと織り上がりが縦につぶれてしまいます。Pixvaelは実寸比率とたて糸（列数+1本）を正確に反映し、1グラムあたり約200粒換算で必要グラム数まで自動計算します。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'デリカDB', title: '24色の定番DB色番＆重量目安', body: 'DB0010黒やDB0200白など定番24色の粒数と必要グラム数を一覧集計し、買い足し漏れを防ぎます。' },
+      { label: '段トラッカー', title: '今織る1段をハイライト表示', body: 'オレンジ枠で現在の段を追跡しながら「2×DB0010, 4×DB0724…」の拾い順を読み上げ感覚で確認できます。' },
+      { label: '印刷対応', title: 'たて糸線＆1インチ実寸バー付き', body: '5段区切り線と25.4mm確認バー付きの透かしなしPNGをブラウザ内で即時生成します。' },
+    ],
+    faqs: [
+      { question: 'ビーズ織りのたて糸は何本張ればいいですか？', answer: '図案の横列数より1本多い「列数＋1本」が基本です。幅11粒のブレスレットなら12本のたて糸を織機に張ります。' },
+      { question: 'ミユキ デリカビーズ11/0と丸小ビーズの違いは反映されますか？', answer: 'はい。デリカ11/0（1.6×1.3mm・約200粒/g）と丸小11/0（2.0×1.5mm・約110粒/g）をワンクリックで切り替え、仕上がりサイズとグラム数を再計算します。' },
+      { question: '名前やイニシャル入りのミサンガ風ブレスレット図案も作れますか？', answer: 'はい。「文字・名前」モードでA〜Z・0〜9・♥を入力すると、手首に巻いたとき横向きに読める向きで自動配置されます。' },
+      { question: '図案のダウンロードは無料ですか？', answer: 'はい。印刷用PNG・DB色番CSV・段ごとテキストすべて登録不要・透かし無料で保存できます。' },
+    ],
+    faqTitle: 'ビーズ織り図案のよくある質問',
+    webAppName: 'Pixvael ビーズ織り図案メーカー',
+    webAppDescription: 'ミユキ デリカビーズ11/0対応の無料ビーズ織りブレスレット図案・DB色番集計ツール。',
+    featureList: ['ミユキデリカ11/0実寸比率描画', '文字ブレスレット＆写真変換モード', 'たて糸本数・必要グラム計算＆PNG/CSV出力'],
+  },
 };
 
 const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1032,6 +1075,49 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '표준 29×29 판에 맞는 무료 펄러비즈 도안 18종과 색상 수량 계산기.',
     featureList: ['1:1 무손실 18종 비즈 도안', '29×29 페그보드 1장 맞춤', '비즈 개수 CSV 및 PNG 저장'],
   },
+  '/bead-loom-pattern-maker': {
+    seoTitle: '무료 비즈룸 팔찌 도안 메이커 — 미유키 델리카 11/0 직조기',
+    seoDescription:
+      '미유키 델리카 11/0·시드비즈 팔찌용 무료 비즈룸 도안 생성기. 이니셜 문구, 사진 변환, 날실 개수·중량(g) 계산, 행별 비즈 순서 가이드와 PNG/CSV 저장을 무료 제공합니다.',
+    breadcrumbName: '비즈룸 도안 메이커',
+    heroTitle: '무료 비즈룸 팔찌 도안 메이커',
+    heroDescription:
+      '미유키 델리카 11/0(1.6×1.3mm) 실제 비율에 맞춰 비즈룸 팔찌 도안을 브라우저에서 바로 설계하세요. 이니셜 팔찌, 사진 변환, 날실(열+1) 계산과 행별 비즈 끼우기 가이드까지 워터마크 없이 무료입니다.',
+    facts: ['미유키 11/0 DB 색상표', '날실 개수·예상 그램 계산', '실시간 행 트래커 지원'],
+    note: PRIVACY_NOTE.ko,
+    howTo: {
+      name: '비즈룸 팔찌 도안 만드는 법',
+      steps: [
+        { name: '기본 패턴·이니셜·사진 중 선택', text: '다이아몬드·데이지 등 4가지 직조 패턴, 영문 이니셜 팔찌, 사진 변환 중 원하는 방식으로 시작하세요.' },
+        { name: '비즈 규격과 폭·길이 설정', text: '델리카 11/0 또는 시드비즈 11/0을 선택하면 완성 폭·길이(mm/cm)와 필요한 날실 수(가로 칸+1)가 자동 계산됩니다.' },
+        { name: 'DB 색상 수정 및 행별 직조 확인', text: '좌우 대칭 모드로 패턴을 다듬고, 실시간 행 트래커에서 이번 줄에 꿸 비즈 순서를 확인하세요.' },
+        { name: '인쇄용 PNG·CSV·행 가이드 저장', text: '1인치 축척 기준선이 포함된 고화질 도안 PNG와 DB 재료표 CSV를 무료 다운로드합니다.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '정사각형 픽셀이 아닌 델리카 11/0 원통 비즈 비율 적용',
+        paragraphs: [
+          '미유키 델리카 11/0은 가로 1.6mm, 세로 1.3mm의 직사각형 형태라 일반 픽셀 격자에 그리면 실제 팔찌가 납작하게 왜곡됩니다. Pixvael은 실제 원통 비즈 비율과 날실 줄, 그리고 g당 약 200알 기준의 예상 중량까지 자동으로 계산해 드립니다.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'DB 코드', title: '미유키 24색 코드와 그램 수량표', body: 'DB0010 블랙부터 DB0724 터쿼이즈까지 필요한 비즈 알 수와 예상 그램을 자동 합산합니다.' },
+      { label: '직조 가이드', title: '현재 행 강조 및 왼쪽→오른쪽 순서', body: '작업 중인 행을 주황색으로 표시하고 ‘2×DB0010, 4×DB0724’ 형태로 한눈에 읽어 줍니다.' },
+      { label: '인쇄 맞춤', title: '날실 구분선 + 1인치 스케일 바', body: '5행 구분선과 25.4mm 실측 바가 들어간 워터마크 없는 PNG를 바로 저장합니다.' },
+    ],
+    faqs: [
+      { question: '비즈룸 날실은 몇 가닥을 걸어야 하나요?', answer: '도안 가로 비즈 칸 수보다 항상 1가닥 더 많은 ‘열 수 + 1’ 가닥이 필요합니다. 예를 들어 11열 팔찌에는 날실 12가닥을 겁니다.' },
+      { question: '이름이나 문구가 들어간 비즈 팔찌도 만들 수 있나요?', answer: '네. ‘이니셜/문구’ 모드에서 A–Z, 0–9, ♥를 입력하면 손목에 찼을 때 가로로 자연스럽게 읽히도록 자동 배치됩니다.' },
+      { question: '일반 시드비즈 11/0으로도 치수 계산이 되나요?', answer: '네. 델리카 11/0(1.6×1.3mm)과 일반 11/0 시드비즈(2.0×1.5mm) 규격을 바로 전환해 완성 길이를 확인할 수 있습니다.' },
+      { question: '도안 저장 시 워터마크나 로그인이 필요한가요?', answer: '전혀 필요하지 않습니다. 100% 브라우저 로컬에서 무료·무제한으로 PNG와 CSV를 저장할 수 있습니다.' },
+    ],
+    faqTitle: '비즈룸 도안 메이커 FAQ',
+    webAppName: 'Pixvael 비즈룸 도안 메이커',
+    webAppDescription: '미유키 델리카 11/0 비즈룸 팔찌 도안, 날실 계산 및 행별 가이드를 제공하는 무료 웹 도구.',
+    featureList: ['미유키 델리카 11/0 실측 비율', '이니셜 팔찌·사진 변환·4종 패턴', '날실 계산·행별 가이드 및 PNG/CSV 출력'],
+  },
 };
 
 const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1508,6 +1594,49 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Galería gratuita de 18 patrones Hama y Perler Beads para placa 29×29 con conteo de cuentas.',
     featureList: ['18 patrones 1:1 para placa 29×29', 'Tabla exacta de cuentas por color', 'Descarga PNG y CSV sin marca de agua'],
   },
+  '/bead-loom-pattern-maker': {
+    seoTitle: 'Creador de Patrones para Telar de Abalorios Gratis (Miyuki Delica)',
+    seoDescription:
+      'Diseña pulseras en telar de Miyuki Delica 11/0 y rocalla gratis. Incluye nombres, conversión de fotos, cálculo de urdimbre y gramos DB, guía fila por fila y PNG sin marcas.',
+    breadcrumbName: 'Patrones Telar Miyuki',
+    heroTitle: 'Creador de patrones para telar de abalorios',
+    heroDescription:
+      'Crea pulseras y brazaletes en telar con proporciones reales de Miyuki Delica 11/0 (1.6×1.3 mm). Genera pulseras con nombre, convierte fotos a códigos DB, controla cada fila tejida y descarga PNG y CSV gratis.',
+    facts: ['Códigos Miyuki Delica DB', 'Cálculo de urdimbre N+1', 'Guía interactiva por fila'],
+    note: PRIVACY_NOTE.es,
+    howTo: {
+      name: 'Cómo diseñar un patrón para telar de abalorios',
+      steps: [
+        { name: 'Elige Motivos, Nombre o Foto', text: 'Empieza con 4 diseños tejidos, escribe un nombre personalizado o convierte cualquier imagen local.' },
+        { name: 'Ajusta Miyuki Delica 11/0 o Rocalla 11/0', text: 'Define columnas y filas para ver al instante el ancho/largo en mm y los N+1 hilos de urdimbre.' },
+        { name: 'Retoca códigos DB y sigue la fila activa', text: 'Pinta con simetría espejo y usa el rastreador de filas para ensartar cuentas sin perderte.' },
+        { name: 'Descarga PNG imprimible, CSV y guía por filas', text: 'Exporta el gráfico con barra de escala de 1 pulgada, lista de gramos por código DB y guía de texto.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Proporciones reales de Miyuki Delica 11/0 en lugar de cuadrados',
+        paragraphs: [
+          'Las cuentas cilíndricas Miyuki Delica 11/0 miden 1.6 mm de ancho por 1.3 mm de alto. Diseñar en cuadrícula cuadrada deforma letras y rombos; Pixvael dibuja la proporción real, calcula los hilos de urdimbre (columnas + 1) y estima los gramos por cada color DB.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'miyuki db', title: '24 códigos DB reales y peso estimado', body: 'Consulta exactamente cuántas cuentas y gramos aproximados necesitas antes de montar el telar.' },
+      { label: 'pasadas', title: 'Rastreador de fila y lectura rápida', body: 'Resalta la fila actual en naranja y lee la secuencia de izquierda a derecha (ej. 2×DB0010, 4×DB0724).' },
+      { label: 'impresión', title: 'Urdimbre y barra de 1 pulgada', body: 'Descarga PNG limpios sin marca de agua con divisiones cada 5 filas y referencia de 25.4 mm.' },
+    ],
+    faqs: [
+      { question: '¿Cuántos hilos de urdimbre necesito en mi telar?', answer: 'Siempre uno más que el ancho en cuentas (columnas + 1). Una pulsera de 11 cuentas de ancho requiere 12 hilos de urdimbre.' },
+      { question: '¿Puedo crear pulseras de telar con nombres o palabras?', answer: 'Sí. En el modo Nombre / Texto escribe hasta 16 caracteres (A–Z, 0–9 o ♥) y el generador orientará las letras para que se lean en horizontal al llevar la pulsera.' },
+      { question: '¿Sirve para rocallas 11/0 además de Miyuki Delica?', answer: 'Sí. Puedes alternar entre Miyuki Delica 11/0 (1.6×1.3 mm) y rocalla 11/0 (2.0×1.5 mm) para recalcular el tamaño final y los gramos.' },
+      { question: '¿Tiene coste o marca de agua en la exportación?', answer: 'No. Es 100% gratis, sin registro y procesado localmente en tu navegador.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre patrones de telar',
+    webAppName: 'Pixvael Patrones para Telar de Abalorios',
+    webAppDescription: 'Herramienta gratuita de patrones para telar Miyuki Delica 11/0 con códigos DB, cálculo de urdimbre y guía por filas.',
+    featureList: ['Proporción real Miyuki Delica 11/0', 'Generador de nombres y conversión de fotos', 'Lista DB en gramos y PNG imprimible gratis'],
+  },
 };
 
 const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1981,6 +2110,49 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppName: 'Pixvael Gráficos Perler e Hama Grátis',
     webAppDescription: 'Galeria com 18 moldes gratuitos para placa 29×29 Perler e Hama Beads com contagem de cores.',
     featureList: ['18 moldes 1:1 para placa 29×29', 'Lista exata de miçangas por cor', 'PNG imprimível e CSV grátis'],
+  },
+  '/bead-loom-pattern-maker': {
+    seoTitle: 'Criador de Gráficos para Tear de Miçangas Grátis (Miyuki Delica)',
+    seoDescription:
+      'Crie gráficos grátis para pulseiras no tear com Miyuki Delica 11/0 e miçangas. Gere nomes, converta fotos em códigos DB, calcule fios de urdidura e baixe PNG/CSV sem marca.',
+    breadcrumbName: 'Tear de Miçangas',
+    heroTitle: 'Criador de gráficos para tear de miçangas',
+    heroDescription:
+      'Desenhe pulseiras de tear com a proporção real das Miyuki Delica 11/0 (1.6×1.3 mm). Crie faixas com nome, converta fotos para códigos DB, acompanhe a fileira ativa e baixe o gráfico imprimível grátis.',
+    facts: ['Códigos Miyuki Delica DB', 'Cálculo de urdidura N+1', 'Guia interativo por fileira'],
+    note: PRIVACY_NOTE['pt-BR'],
+    howTo: {
+      name: 'Como criar um gráfico de pulseira no tear',
+      steps: [
+        { name: 'Escolha Motivos, Nome ou Foto', text: 'Comece com 4 padrões prontos, digite uma palavra personalizada ou carregue uma imagem do seu dispositivo.' },
+        { name: 'Ajuste Miyuki Delica 11/0 ou Miçanga 11/0', text: 'Defina colunas e fileiras para calcular na hora a largura, o comprimento e os N+1 fios de urdidura.' },
+        { name: 'Edite códigos DB e siga a fileira ativa', text: 'Use o modo espelho e o marcador de fileira para enfiar cada sequência de miçangas sem errar.' },
+        { name: 'Baixe o PNG imprimível, CSV e guia em texto', text: 'Exporte o gráfico com barra de escala de 1 polegada, gramas por código DB e guia linha a linha.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Proporção real da Miyuki Delica 11/0 sem distorcer o desenho',
+        paragraphs: [
+          'As miçangas cilíndricas Miyuki Delica 11/0 medem 1.6 mm por 1.3 mm. Usar grades quadradas comuns achata letras e losangos no tear; o Pixvael aplica a proporção real, calcula os fios de urdidura (colunas + 1) e estima os gramas de cada cor DB.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'miyuki db', title: '24 códigos DB reais e peso em gramas', body: 'Veja a quantidade exata de miçangas e o peso aproximado de cada cor antes de começar a tecer.' },
+      { label: 'fileira ativa', title: 'Marcador ao vivo e leitura rápida', body: 'Destaque a fileira atual em laranja e acompanhe a sequência da esquerda para a direita sem se perder.' },
+      { label: 'impressão', title: 'Fios de urdidura e régua de 1 polegada', body: 'PNG limpo sem marca d’água com divisões a cada 5 fileiras e referência de 25.4 mm.' },
+    ],
+    faqs: [
+      { question: 'Quantos fios de urdidura devo colocar no tear?', answer: 'Sempre 1 fio a mais que o número de colunas de miçangas (colunas + 1). Uma pulseira de 11 colunas usa 12 fios de urdidura.' },
+      { question: 'Posso fazer pulseiras de tear com nomes ou palavras?', answer: 'Sim. No modo Nome / Palavra, digite até 16 caracteres (A–Z, 0–9 ou ♥) e as letras ficam alinhadas para leitura horizontal no pulso.' },
+      { question: 'Funciona com miçanga comum 11/0 além de Miyuki Delica?', answer: 'Sim. Você pode alternar entre Miyuki Delica 11/0 (1.6×1.3 mm) e miçanga 11/0 (2.0×1.5 mm) para atualizar as medidas finais.' },
+      { question: 'Precisa criar conta ou pagar para baixar o gráfico?', answer: 'Não. Tudo roda localmente no navegador, 100% gratuito e sem marca d’água.' },
+    ],
+    faqTitle: 'Dúvidas sobre gráficos para tear de miçangas',
+    webAppName: 'Pixvael Criador de Tear de Miçangas',
+    webAppDescription: 'Ferramenta gratuita de gráficos para tear Miyuki Delica 11/0 com códigos DB, urdidura e guia por fileira.',
+    featureList: ['Proporção real Miyuki Delica 11/0', 'Pulseiras com nome e conversão de foto', 'Lista DB em gramas e PNG imprimível grátis'],
   },
 };
 

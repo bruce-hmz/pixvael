@@ -122,6 +122,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
       links: [
         { href: getLocalizedPath('/perler-bead-pattern-maker', locale), label: f.links.perler },
         { href: getLocalizedPath('/perler-bead-patterns', locale), label: f.links.perlerPatterns },
+        { href: getLocalizedPath('/bead-loom-pattern-maker', locale), label: f.links.beadLoom },
         { href: getLocalizedPath('/kandi-pattern-maker', locale), label: f.links.kandi },
         ...(locale === 'en'
           ? [

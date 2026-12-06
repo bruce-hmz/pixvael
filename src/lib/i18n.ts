@@ -28,6 +28,7 @@ export const LOCALIZED_ROUTES = [
   '/minecraft-banner-letters',
   '/perler-bead-pattern-maker',
   '/perler-bead-patterns',
+  '/bead-loom-pattern-maker',
   '/kandi-pattern-maker',
   '/filet-crochet-pattern-maker',
   '/spreadsheet-pixel-art',
@@ -181,6 +182,7 @@ export type ShellCopy = {
       mcBanners: string;
       perler: string;
       perlerPatterns: string;
+      beadLoom: string;
       kandi: string;
       filetCrochet: string;
     };
@@ -235,6 +237,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         mcBanners: 'Minecraft Banner Letters',
         perler: 'Perler Bead Pattern Maker',
         perlerPatterns: 'Free Perler Bead Patterns',
+        beadLoom: 'Bead Loom Pattern Maker',
         kandi: 'Kandi Pattern Maker',
         filetCrochet: 'Filet Crochet Pattern Maker',
       },
@@ -315,6 +318,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: '18 easy fuse bead templates sized for 1×1 pegboards with one-click editing and bead tallies.',
         },
         {
+          href: '/bead-loom-pattern-maker',
+          title: 'Bead Loom Pattern Maker (Miyuki Delica)',
+          desc: 'Design Miyuki Delica 11/0 loom bracelets with DB color codes, word bands, warp math, and row guides.',
+        },
+        {
           href: '/kandi-pattern-maker',
           title: 'Kandi Pattern Maker',
           desc: 'Peyote & Multi-Stitch 9×6mm pony bead cuff designer with photo converter, wrist sizing, and cord calculator.',
@@ -375,6 +383,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         mcBanners: 'マイクラ 旗アルファベット',
         perler: 'アイロンビーズ 図案メーカー',
         perlerPatterns: '無料アイロンビーズ図案集',
+        beadLoom: 'ビーズ織り 図案メーカー (デリカ)',
         kandi: 'ペヨーテステッチ Kandi 図案',
         filetCrochet: '方眼編み 編み図メーカー',
       },
@@ -426,6 +435,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/perler-bead-patterns',
           title: '無料アイロンビーズ図案集',
           desc: '29×29プレート1枚で作れる動物・ハート・季節の簡単ビーズ図案18種。',
+        },
+        {
+          href: '/bead-loom-pattern-maker',
+          title: 'ビーズ織り図案メーカー（デリカ 11/0）',
+          desc: 'ミユキデリカDB色番・たて糸本数・段ごとの拾い数ガイド付きの無料ビーズ織りツール。',
         },
         {
           href: '/kandi-pattern-maker',
@@ -483,6 +497,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         mcBanners: '마크 현수막 알파벳',
         perler: '펄러비즈 도안 만들기',
         perlerPatterns: '무료 펄러비즈 도안 모음',
+        beadLoom: '비즈룸 팔찌 도안 (미유키)',
         kandi: '캔디 비즈 팔찌 도안',
         filetCrochet: '방안뜨기 도안 메이커',
       },
@@ -534,6 +549,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/perler-bead-patterns',
           title: '무료 펄러비즈 도안 모음 (29×29)',
           desc: '표준 페그보드 1장에 쏙 들어가는 쉬운 펄러비즈 도안 18종.',
+        },
+        {
+          href: '/bead-loom-pattern-maker',
+          title: '비즈룸 팔찌 도안 메이커 (미유키 델리카)',
+          desc: '미유키 11/0 DB 색상표, 날실 개수 계산, 행별 비즈 순서 가이드와 PNG 저장 지원.',
         },
         {
           href: '/kandi-pattern-maker',
@@ -591,6 +611,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         mcBanners: 'Letras en Estandartes Minecraft',
         perler: 'Patrones Hama / Perler Beads',
         perlerPatterns: 'Patrones Hama Beads Gratis',
+        beadLoom: 'Patrones Telar Miyuki Delica',
         kandi: 'Patrones Kandi (Peyote)',
         filetCrochet: 'Patrones de Crochet Filet',
       },
@@ -644,6 +665,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/perler-bead-patterns',
           title: 'Patrones Hama y Perler Gratis (29×29)',
           desc: '18 plantillas fáciles para placa estándar 1×1 con edición directa y conteo.',
+        },
+        {
+          href: '/bead-loom-pattern-maker',
+          title: 'Creador de Patrones de Telar (Miyuki Delica)',
+          desc: 'Pulseras en telar con códigos DB 11/0, nombres, urdimbre y guía fila por fila.',
         },
         {
           href: '/kandi-pattern-maker',
@@ -701,6 +727,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         mcBanners: 'Letras em Estandartes Minecraft',
         perler: 'Gráficos Perler / Hama Beads',
         perlerPatterns: 'Gráficos Perler Beads Grátis',
+        beadLoom: 'Gráficos Tear Miyuki Delica',
         kandi: 'Gráficos Kandi (Peyote)',
         filetCrochet: 'Gerador de Crochê Filé',
       },
@@ -754,6 +781,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/perler-bead-patterns',
           title: 'Moldes Grátis Perler e Hama (29×29)',
           desc: '18 gráficos fáceis para placa padrão 1×1 com edição com 1 clique.',
+        },
+        {
+          href: '/bead-loom-pattern-maker',
+          title: 'Criador de Gráficos de Tear (Miyuki Delica)',
+          desc: 'Pulseiras no tear com códigos DB 11/0, palavras, fios de urdidura e guia por fileira.',
         },
         {
           href: '/kandi-pattern-maker',
