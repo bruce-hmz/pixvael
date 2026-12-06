@@ -8,7 +8,6 @@ import { BANNER_GLYPHS, BANNER_PATTERNS } from '@/lib/minecraft-banners';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
-  buildHowToSchema,
   buildWebAppSchema,
 } from '@/lib/structured-data';
 
@@ -290,7 +289,6 @@ export default function MinecraftBannerLettersPage() {
 
       <FaqSection faqs={faqs} faqTitle="Questions about Minecraft banner letters" />
 
-      <JsonLd data={buildHowToSchema(howTo)} />
       <JsonLd data={buildFaqSchema(faqs)} />
       <JsonLd
         data={buildWebAppSchema({
