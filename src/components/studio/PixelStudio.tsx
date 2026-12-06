@@ -299,18 +299,19 @@ export function PixelStudio({
     tryLoad(0);
   }, []);
 
-  const loadFile = useCallback((file: File) => {
-    if (!file.type.startsWith('image/')) {
-      setError('Please choose an image file (JPG, PNG, or WebP).');
-      return;
-    }
-    setError(null);
-    trackEvent(PIXVAEL_EVENTS.uploadStarted, {
-      product_mode: 'pixel',
-      file_type: file.type.slice('image/'.length) || 'unknown',
-      file_size_kb: Math.max(1, Math.round(file.size / 1024)),
-      input_method: 'file_or_drop',
-    });
+  const loadFile = useCallback(
+    (file: File, inputMethod: 'file_or_drop' | 'chrome_extension' = 'file_or_drop') => {
+      if (!file.type.startsWith('image/')) {
+        setError('Please choose an image file (JPG, PNG, or WebP).');
+        return;
+      }
+      setError(null);
+      trackEvent(PIXVAEL_EVENTS.uploadStarted, {
+        product_mode: 'pixel',
+        file_type: file.type.slice('image/'.length) || 'unknown',
+        file_size_kb: Math.max(1, Math.round(file.size / 1024)),
+        input_method: inputMethod,
+      });
     const token = ++loadTokenRef.current;
     const url = URL.createObjectURL(file);
     const sourceId = `${file.name}:${file.size}:${file.lastModified}`;
@@ -338,6 +339,40 @@ export function PixelStudio({
     };
     image.src = url;
   }, []);
+
+  // Chrome 插件导入:插件抓取右键图片后向页面 postMessage,这里转成 File 复用 loadFile。
+  // 契约(与 extension/background.js 对应):插件轮询 documentElement 上的
+  // data-pixvael-import-ready 标记,就绪后发 { source: 'pixvael-extension', dataUrl }。
+  useEffect(() => {
+    const importFromExtension = (event: MessageEvent) => {
+      const data = event.data as { source?: unknown; dataUrl?: unknown } | null;
+      if (
+        !data ||
+        data.source !== 'pixvael-extension' ||
+        typeof data.dataUrl !== 'string' ||
+        !data.dataUrl.startsWith('data:image/')
+      ) {
+        return;
+      }
+      const dataUrl = data.dataUrl;
+      void (async () => {
+        try {
+          const blob = await (await fetch(dataUrl)).blob();
+          const type = blob.type || 'image/png';
+          const name = `chrome-extension-import.${type.split('/')[1] ?? 'png'}`;
+          loadFile(new File([blob], name, { type }), 'chrome_extension');
+        } catch {
+          setError('The image from the extension could not be loaded.');
+        }
+      })();
+    };
+    window.addEventListener('message', importFromExtension);
+    document.documentElement.dataset.pixvaelImportReady = 'true';
+    return () => {
+      window.removeEventListener('message', importFromExtension);
+      delete document.documentElement.dataset.pixvaelImportReady;
+    };
+  }, [loadFile]);
 
   // 首次打开就放一张示例图,用户不用先找图就能看到效果
   useEffect(() => {

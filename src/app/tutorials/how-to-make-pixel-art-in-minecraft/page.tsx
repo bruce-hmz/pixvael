@@ -179,14 +179,14 @@ export default function HowToMakePixelArtInMinecraftPage() {
 
       <TutorialSection title="Beginner mistakes to avoid">
         <p>
-          <strong className="text-[var(--paper)]">
+          <strong className="text-st-ink">
             Starting too wide.
           </strong>{' '}
           A 128-wide first build is how pixel art projects die at 30%
           complete. Earn the width with two or three smaller pieces first.
         </p>
         <p>
-          <strong className="text-[var(--paper)]">
+          <strong className="text-st-ink">
             Low-contrast references.
           </strong>{' '}
           If the source image is all mid-tones, the block version will be a
@@ -194,14 +194,14 @@ export default function HowToMakePixelArtInMinecraftPage() {
           before converting — or pick a better source.
         </p>
         <p>
-          <strong className="text-[var(--paper)]">
+          <strong className="text-st-ink">
             Skipping the distance check.
           </strong>{' '}
           Colors that look distinct at your face merge at 40 blocks. Step
           back and squint before committing to the expensive dyes.
         </p>
         <p>
-          <strong className="text-[var(--paper)]">
+          <strong className="text-st-ink">
             Mixing matte and texture.
           </strong>{' '}
           Wool, terracotta, and concrete are the matte families — they read
@@ -211,16 +211,16 @@ export default function HowToMakePixelArtInMinecraftPage() {
       </TutorialSection>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-black text-[var(--paper)]">
+        <h2 className="text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-st-ink">
           Frequently asked questions
         </h2>
         <dl className="mt-6 grid gap-4">
           {faqs.map((faq) => (
-            <div className="pixel-panel-raised p-5" key={faq.question}>
-              <dt className="font-mono text-sm text-[var(--paper)]">
+            <div className="rounded-2xl border border-st-line bg-st-surface p-5" key={faq.question}>
+              <dt className="text-base font-semibold text-st-ink">
                 {faq.question}
               </dt>
-              <dd className="mt-3 leading-7 text-[var(--paper-muted)]">
+              <dd className="mt-2.5 leading-7 text-st-ink-2">
                 {faq.answer}
               </dd>
             </div>

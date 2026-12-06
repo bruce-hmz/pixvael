@@ -1,6 +1,7 @@
-// 已迁移到新版"工作室"设计的页面。逐页迁移:页面自身加 data-theme="studio",
-// Header/Footer 按这里的列表切换成新样式。
+// 已迁移到新版"工作室"设计的页面。仅剩 4 个 Minecraft 页面保持旧版 CRT 终端风（计划 12/20 GSC 观察期后迁移），
+// Header/Footer 按这里的列表切换成 Studio 样式。
 export const STUDIO_PATHS = new Set([
+  '/',
   '/image-to-pixel-art',
   '/photo-to-pixel-art',
   '/picture-to-pixel-art',
@@ -13,6 +14,10 @@ export const STUDIO_PATHS = new Set([
   '/perler-bead-pattern-maker',
   '/kandi-pattern-maker',
   '/spreadsheet-pixel-art',
+  '/tutorials',
+  '/tutorials/how-to-make-pixel-art-in-minecraft',
+  '/tutorials/minecraft-image-to-pixel-art-guide',
+  '/privacy',
 ]);
 
 export function isStudioPath(pathname: string | null | undefined) {

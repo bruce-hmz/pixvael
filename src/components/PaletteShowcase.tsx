@@ -141,12 +141,12 @@ export function PaletteShowcase() {
   const canvasRefs = [fullRef, retroRef, gameboyRef];
 
   return (
-    <div className="pixel-panel overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-st-line bg-st-surface">
       {/* 三 palette 并排:md 以上三列,移动端单列纵向 */}
-      <div className="grid gap-3 p-4 md:grid-cols-3">
+      <div className="grid gap-4 p-4 sm:p-5 md:grid-cols-3">
         {VARIANTS.map((variant, i) => (
           <figure key={variant.id} className="min-w-0">
-            <div className="relative aspect-[16/9] overflow-hidden border border-[var(--line)] bg-[#050711]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-st-line bg-st-sunken">
               {/* canvas 实际尺寸是缩小后的像素网格(pixelSize 10 → 48×27),
                   用 CSS 拉满容器并保留硬边。 */}
               <canvas
@@ -160,16 +160,16 @@ export function PaletteShowcase() {
               />
               {isLoading && (
                 <div
-                  className="absolute inset-0 animate-pulse bg-[var(--line)]/20"
+                  className="absolute inset-0 animate-pulse bg-st-line/40"
                   aria-hidden="true"
                 />
               )}
             </div>
             <figcaption className="mt-3 px-1">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--pixel-lime)]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-st-accent-text">
                 {variant.name}
               </p>
-              <p className="mt-1 text-sm leading-5 text-[var(--paper-muted)]">
+              <p className="mt-1 text-sm leading-5 text-st-ink-2">
                 {variant.caption}
               </p>
             </figcaption>
@@ -177,9 +177,9 @@ export function PaletteShowcase() {
         ))}
       </div>
 
-      {/* 图源切换 tabs:抄 BeforeAfter 的 button + aria-pressed 模式 */}
+      {/* 图源切换 tabs */}
       <div
-        className="grid grid-cols-3 gap-2 border-t border-[var(--line)] bg-black/30 p-2"
+        className="grid grid-cols-3 gap-2 border-t border-st-line bg-st-sunken p-2.5"
         role="group"
         aria-label="Switch source image for palette comparison"
       >
@@ -196,17 +196,15 @@ export function PaletteShowcase() {
               setIsLoading(true);
               setError(null);
             }}
-            className={`flex min-h-11 items-center justify-center gap-2 border px-2 font-mono text-[0.65rem] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pixel-lime)] sm:text-xs ${
+            className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-st-accent-text sm:text-sm ${
               index === activeCase
-                ? 'border-[var(--pixel-lime)] bg-[rgba(51,255,51,0.12)] text-[var(--paper)]'
-                : 'border-[var(--line)] text-[var(--paper-muted)] hover:border-[var(--line-bright)] hover:text-[var(--paper)]'
+                ? 'border-st-accent bg-st-accent-tint text-st-accent-text'
+                : 'border-st-line bg-st-surface text-st-ink-2 hover:border-st-line-strong hover:text-st-ink'
             }`}
           >
             <span
-              className={`size-1.5 shrink-0 ${
-                index === activeCase
-                  ? 'bg-[var(--pixel-lime)]'
-                  : 'bg-[var(--line-bright)]'
+              className={`size-1.5 shrink-0 rounded-full ${
+                index === activeCase ? 'bg-st-accent' : 'bg-st-ink-3'
               }`}
               aria-hidden="true"
             />
@@ -218,7 +216,7 @@ export function PaletteShowcase() {
       {error && (
         <p
           role="alert"
-          className="border-t border-[var(--pixel-rose)] bg-black/90 px-4 py-2 font-mono text-xs text-[var(--paper)]"
+          className="border-t border-st-danger bg-st-danger-tint px-4 py-2 font-mono text-xs text-st-ink"
         >
           {error}
         </p>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
+import { StudioPage } from '@/components/studio/StudioSections';
 import { buildBreadcrumbSchema } from '@/lib/structured-data';
 
 const pageUrl = 'https://pixvael.com/tutorials';
@@ -46,34 +47,36 @@ export const metadata: Metadata = {
 
 export default function TutorialsPage() {
   return (
-    <div className="page-shell">
+    <StudioPage>
       <div className="mx-auto max-w-4xl">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 font-mono text-xs text-[var(--paper-muted)]"
+          className="flex items-center gap-2 text-sm text-st-ink-3"
         >
-          <Link href="/" className="hover:text-[var(--pixel-lime)]">
+          <Link href="/" className="hover:text-st-ink">
             Pixvael
           </Link>
           <span aria-hidden>/</span>
-          <span className="text-[var(--paper)]">Tutorials</span>
+          <span className="text-st-ink">Tutorials</span>
         </nav>
 
         <header className="mt-6">
-          <p className="terminal-label">/ tutorials</p>
-          <h1 className="crt-title mt-5 text-[clamp(2.4rem,5vw,4rem)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
+            / tutorials
+          </p>
+          <h1 className="mt-3 text-[2rem] font-bold leading-[1.08] tracking-[-0.025em] text-st-ink sm:text-[2.75rem]">
             Minecraft pixel art tutorials
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--paper)]">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-st-ink-2 sm:text-lg">
             Written guides for every stage of the craft — choosing a grid
             size, converting an image into blocks, editing the result, and
             getting it built in your world. Every tutorial pairs with the{' '}
-            <a
+            <Link
               href="/minecraft-pixel-art-generator"
-              className="text-[var(--pixel-lime)] underline"
+              className="text-st-accent-text underline underline-offset-2 hover:text-st-ink"
             >
               minecraft pixel art generator
-            </a>
+            </Link>
             , so you can read a step and try it immediately.
           </p>
         </header>
@@ -81,41 +84,44 @@ export default function TutorialsPage() {
         <section className="mt-10 grid gap-4">
           {tutorials.map((tutorial) =>
             tutorial.live ? (
-              <article className="pixel-panel-raised p-6" key={tutorial.href}>
-                <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
+              <article
+                className="rounded-2xl border border-st-line bg-st-surface p-6 transition-colors hover:border-st-accent"
+                key={tutorial.href}
+              >
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-st-accent-text">
                   {tutorial.label}
                 </p>
-                <h2 className="mt-3 text-2xl font-black text-[var(--paper)]">
-                  <a
+                <h2 className="mt-2.5 text-2xl font-bold text-st-ink">
+                  <Link
                     href={tutorial.href}
-                    className="hover:text-[var(--pixel-lime)]"
+                    className="hover:text-st-accent-text"
                   >
                     {tutorial.title}
-                  </a>
+                  </Link>
                 </h2>
-                <p className="mt-3 leading-7 text-[var(--paper-muted)]">
+                <p className="mt-3 leading-7 text-st-ink-2">
                   {tutorial.body}
                 </p>
-                <a
+                <Link
                   href={tutorial.href}
-                  className="mt-4 inline-block font-mono text-sm text-[var(--pixel-lime)] underline"
+                  className="mt-4 inline-block font-mono text-sm font-medium text-st-accent-text underline underline-offset-2 hover:text-st-ink"
                 >
                   Read the tutorial →
-                </a>
+                </Link>
               </article>
             ) : (
               <article
-                className="pixel-panel p-6 opacity-80"
+                className="rounded-2xl border border-st-line bg-st-sunken/60 p-6 opacity-85"
                 key={tutorial.title}
                 aria-label={`${tutorial.title} (coming soon)`}
               >
-                <p className="font-mono text-xs uppercase text-[var(--paper-muted)]">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
                   {tutorial.label}
                 </p>
-                <h2 className="mt-3 text-2xl font-black text-[var(--paper)]">
+                <h2 className="mt-2.5 text-2xl font-bold text-st-ink">
                   {tutorial.title}
                 </h2>
-                <p className="mt-3 leading-7 text-[var(--paper-muted)]">
+                <p className="mt-3 leading-7 text-st-ink-2">
                   {tutorial.body}
                 </p>
               </article>
@@ -123,30 +129,38 @@ export default function TutorialsPage() {
           )}
         </section>
 
-        <section className="pixel-panel mt-10 p-6 sm:p-8">
-          <p className="terminal-label">start here</p>
-          <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+        <section className="mt-10 rounded-2xl border border-st-line bg-st-surface p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
+            start here
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-st-ink">
             New to all of it?
           </h2>
-          <p className="mt-4 leading-7 text-[var(--paper-muted)]">
+          <p className="mt-3 leading-7 text-st-ink-2">
             Read tutorial 01 for the fundamentals, then convert your first
             image on the{' '}
-            <a
+            <Link
               href="/minecraft-pixel-art-generator"
-              className="text-[var(--pixel-lime)] underline"
+              className="text-st-accent-text underline underline-offset-2 hover:text-st-ink"
             >
               minecraft pixel art generator
-            </a>{' '}
+            </Link>{' '}
             — upload, choose a width, and export the block plan. For
             non-Minecraft pixel art from the same photos, the{' '}
-            <Link href="/" className="text-[var(--pixel-lime)] underline">
+            <Link
+              href="/"
+              className="text-st-accent-text underline underline-offset-2 hover:text-st-ink"
+            >
               pixel art converter
             </Link>{' '}
             runs the same engine with retro palettes.
           </p>
-          <a href="/minecraft-pixel-art-generator#tool" className="pixel-button mt-5 text-sm">
+          <Link
+            href="/minecraft-pixel-art-generator#tool"
+            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover"
+          >
             Open the generator
-          </a>
+          </Link>
         </section>
       </div>
       <JsonLd
@@ -169,6 +183,6 @@ export default function TutorialsPage() {
             })),
         }}
       />
-    </div>
+    </StudioPage>
   );
 }

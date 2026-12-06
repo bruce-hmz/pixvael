@@ -16,7 +16,8 @@ function trackMinecraftNav(isMinecraftPage: boolean) {
 }
 
 function StudioHeader({ pathname }: { pathname: string }) {
-  const isMinecraftPage = pathname.includes('minecraft');
+  const isMinecraftPage =
+    pathname.includes('minecraft') && !pathname.startsWith('/tutorials');
   const isCraftPage =
     pathname.startsWith('/crochet-tapestry-pattern-maker') ||
     pathname.startsWith('/filet-crochet-pattern-maker') ||
@@ -24,7 +25,16 @@ function StudioHeader({ pathname }: { pathname: string }) {
     pathname.startsWith('/kandi-pattern-maker');
   const links = [
     // active = 当前栏目(高亮);aria-current 只给正好是这一页的链接
-    { href: '/pixel-art-converter', label: 'Pixel Art Converter', short: 'Converter', active: isStudioPath(pathname) && !isCraftPage },
+    {
+      href: '/pixel-art-converter',
+      label: 'Pixel Art Converter',
+      short: 'Converter',
+      active:
+        isStudioPath(pathname) &&
+        !isCraftPage &&
+        !pathname.startsWith('/tutorials') &&
+        pathname !== '/privacy',
+    },
     { href: '/perler-bead-pattern-maker', label: 'Perler Beads', short: 'Perler', active: pathname.startsWith('/perler-bead-pattern-maker') || pathname.startsWith('/kandi-pattern-maker') },
     { href: '/crochet-tapestry-pattern-maker', label: 'Crochet', short: 'Crochet', active: pathname.startsWith('/crochet-tapestry-pattern-maker') || pathname.startsWith('/filet-crochet-pattern-maker') },
     { href: '/minecraft-pixel-art-generator', label: 'Minecraft Generator', short: 'Minecraft', active: isMinecraftPage },

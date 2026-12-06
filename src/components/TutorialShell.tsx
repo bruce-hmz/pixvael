@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { JsonLd } from '@/components/JsonLd';
+import { StudioPage } from '@/components/studio/StudioSections';
 import { buildBreadcrumbSchema } from '@/lib/structured-data';
 
-// 教程页共享外壳:面包屑导航、文首高亮 CTA、文末强 CTA、BreadcrumbList schema。
+// 教程页共享外壳(Studio 风格):面包屑导航、文首高亮 CTA、文末强 CTA、BreadcrumbList schema。
 // 正文 sections 由各教程页传入 children,保持手写内容与结构化数据同源。
 export function TutorialShell({
   eyebrow,
@@ -29,58 +30,66 @@ export function TutorialShell({
   children: ReactNode;
 }) {
   return (
-    <div className="page-shell">
+    <StudioPage>
       <article className="mx-auto max-w-3xl">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--paper-muted)]"
+          className="flex flex-wrap items-center gap-2 text-sm text-st-ink-3"
         >
-          <Link href="/" className="hover:text-[var(--pixel-lime)]">
+          <Link href="/" className="hover:text-st-ink">
             Pixvael
           </Link>
           <span aria-hidden>/</span>
-          <Link href="/tutorials" className="hover:text-[var(--pixel-lime)]">
+          <Link href="/tutorials" className="hover:text-st-ink">
             Tutorials
           </Link>
           <span aria-hidden>/</span>
-          <span className="text-[var(--paper)]">{title}</span>
+          <span className="text-st-ink">{title}</span>
         </nav>
 
         <header className="mt-6">
-          <p className="terminal-label">{eyebrow}</p>
-          <h1 className="crt-title mt-5 text-[clamp(2.2rem,5vw,3.6rem)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
+            {eyebrow}
+          </p>
+          <h1 className="mt-3 text-[2rem] font-bold leading-[1.08] tracking-[-0.025em] text-st-ink sm:text-[2.75rem]">
             {title}
           </h1>
-          <p className="mt-5 text-lg leading-8 text-[var(--paper)]">
+          <p className="mt-4 text-base leading-relaxed text-st-ink-2 sm:text-lg">
             {description}
           </p>
-          <p className="mt-4 font-mono text-xs text-[var(--paper-muted)]">
+          <p className="mt-3 font-mono text-xs text-st-ink-3">
             {readingTime} · updated {updated} · Pixvael
           </p>
         </header>
 
-        <div className="pixel-panel mt-8 border-[var(--pixel-lime)] p-5">
-          <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
+        <div className="mt-8 rounded-2xl border border-st-accent/40 bg-st-accent-tint/50 p-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-accent-text">
             try it while you read
           </p>
-          <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
+          <p className="mt-2 text-sm leading-6 text-st-ink-2">
             {ctaNote}
           </p>
-          <Link href={ctaHref} className="pixel-button mt-4 text-sm">
+          <Link
+            href={ctaHref}
+            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover"
+          >
             {ctaLabel}
           </Link>
         </div>
 
         <div className="mt-4">{children}</div>
 
-        <div className="pixel-panel-raised mt-12 p-6 text-center">
-          <h2 className="text-2xl font-black text-[var(--paper)]">
+        <div className="mt-12 rounded-2xl border border-st-line bg-st-surface p-6 text-center">
+          <h2 className="text-2xl font-bold text-st-ink">
             Ready to build it?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[var(--paper-muted)]">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-st-ink-2">
             {ctaNote}
           </p>
-          <Link href={ctaHref} className="pixel-button mt-5 text-sm">
+          <Link
+            href={ctaHref}
+            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover"
+          >
             {ctaLabel}
           </Link>
         </div>
@@ -92,7 +101,7 @@ export function TutorialShell({
           { name: title, url: pageUrl },
         ])}
       />
-    </div>
+    </StudioPage>
   );
 }
 
@@ -105,9 +114,11 @@ export function TutorialSection({
   children: ReactNode;
 }) {
   return (
-    <section className="pixel-panel mt-8 p-6 sm:p-8">
-      <h2 className="text-2xl font-black text-[var(--paper)]">{title}</h2>
-      <div className="mt-4 space-y-4 text-base leading-7 text-[var(--paper-muted)]">
+    <section className="mt-12">
+      <h2 className="text-[1.5rem] font-bold leading-tight tracking-[-0.015em] text-st-ink">
+        {title}
+      </h2>
+      <div className="mt-4 space-y-4 text-base leading-[1.7] text-st-ink-2">
         {children}
       </div>
     </section>
@@ -122,8 +133,11 @@ export function TutorialLink({
   children: ReactNode;
 }) {
   return (
-    <a href={href} className="text-[var(--pixel-lime)] underline">
+    <Link
+      href={href}
+      className="text-st-accent-text underline underline-offset-2 hover:text-st-ink"
+    >
       {children}
-    </a>
+    </Link>
   );
 }

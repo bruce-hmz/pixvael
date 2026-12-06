@@ -206,26 +206,26 @@ export default function MinecraftImageToPixelArtGuidePage() {
       <TutorialSection title="Exporting: blueprint, materials, and .schematic">
         <p>
           Three exports cover three ways of building. The{' '}
-          <strong className="text-[var(--paper)]">blueprint PNG</strong>{' '}
+          <strong className="text-st-ink">blueprint PNG</strong>{' '}
           prints the grid with section lines, row and column coordinates —
           build from it by hand exactly like the manual method in the{' '}
           <TutorialLink href="/tutorials/how-to-make-pixel-art-in-minecraft">
             beginner tutorial
           </TutorialLink>
           . The{' '}
-          <strong className="text-[var(--paper)]">material CSV</strong>{' '}
+          <strong className="text-st-ink">material CSV</strong>{' '}
           totals every block type so a survival run is a shopping list, not
           a guess. The{' '}
-          <strong className="text-[var(--paper)]">.schematic file</strong>{' '}
+          <strong className="text-st-ink">.schematic file</strong>{' '}
           carries the build itself into the game: drop it in your
           schematics folder and WorldEdit pastes it whole, layer by layer,
           in seconds.
         </p>
         <p>
           The schematic comes in two orientations.{' '}
-          <strong className="text-[var(--paper)]">Vertical</strong> stands
+          <strong className="text-st-ink">Vertical</strong> stands
           the art up as a wall — murals, billboards, base interiors.{' '}
-          <strong className="text-[var(--paper)]">Flat</strong> lays it on
+          <strong className="text-st-ink">Flat</strong> lays it on
           the ground for map art viewed from above, sized to the 128 × 128
           area a fully-zoomed map covers. Exporting the .schematic also
           embeds the palette mapping, so WorldEdit places real wool,
@@ -248,12 +248,12 @@ export default function MinecraftImageToPixelArtGuidePage() {
         <p>
           With WorldEdit: copy the .schematic into your schematic folder,
           run{' '}
-          <code className="font-mono text-[var(--pixel-lime)]">
+          <code className="font-mono text-st-accent-text">
             {'//schem load'}
           </code>{' '}
           with the file name, stand where the art’s bottom-left corner
           should land, and{' '}
-          <code className="font-mono text-[var(--pixel-lime)]">
+          <code className="font-mono text-st-accent-text">
             {'//paste'}
           </code>
           . For survival servers that restrict WorldEdit, paste in creative
@@ -265,16 +265,16 @@ export default function MinecraftImageToPixelArtGuidePage() {
       </TutorialSection>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-black text-[var(--paper)]">
+        <h2 className="text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-st-ink">
           Frequently asked questions
         </h2>
         <dl className="mt-6 grid gap-4">
           {faqs.map((faq) => (
-            <div className="pixel-panel-raised p-5" key={faq.question}>
-              <dt className="font-mono text-sm text-[var(--paper)]">
+            <div className="rounded-2xl border border-st-line bg-st-surface p-5" key={faq.question}>
+              <dt className="text-base font-semibold text-st-ink">
                 {faq.question}
               </dt>
-              <dd className="mt-3 leading-7 text-[var(--paper-muted)]">
+              <dd className="mt-2.5 leading-7 text-st-ink-2">
                 {faq.answer}
               </dd>
             </div>

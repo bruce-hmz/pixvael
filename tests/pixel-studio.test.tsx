@@ -68,13 +68,21 @@ describe('PixelStudio', () => {
     fireEvent.change(input, { target: { files: [file] } });
     expect(screen.getByRole('alert')).toHaveTextContent(/image file/i);
   });
+
+  it('sets data-pixvael-import-ready for the Chrome extension while mounted', () => {
+    render(<PixelStudio />);
+    expect(document.documentElement.dataset.pixvaelImportReady).toBe('true');
+    cleanup();
+    expect(document.documentElement.dataset.pixvaelImportReady).toBeUndefined();
+  });
 });
 
 describe('isStudioPath', () => {
   it('matches migrated pages with or without a trailing slash', () => {
     expect(isStudioPath('/image-to-pixel-art')).toBe(true);
     expect(isStudioPath('/image-to-pixel-art/')).toBe(true);
-    expect(isStudioPath('/')).toBe(false);
+    expect(isStudioPath('/')).toBe(true);
+    expect(isStudioPath('/tutorials')).toBe(true);
     expect(isStudioPath('/minecraft-pixel-art')).toBe(false);
     expect(isStudioPath(null)).toBe(false);
   });
@@ -91,7 +99,7 @@ describe('PixelLanding variants', () => {
     expect(screen.getByRole('button', { name: /upload your image/i })).toBeInTheDocument();
   });
 
-  it('keeps the classic layout by default (homepage and Minecraft pages)', async () => {
+  it('keeps the classic layout by default (Minecraft pages)', async () => {
     const { PixelLanding } = await import('../src/components/PixelLanding');
     const { container } = render(
       <PixelLanding eyebrow="/ test" title="Test page" description="Desc" />,
