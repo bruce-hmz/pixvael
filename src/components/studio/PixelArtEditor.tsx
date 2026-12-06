@@ -1,9 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PIXVAEL_EVENTS, trackEvent } from '@/lib/analytics';
 import { downloadCanvasPng } from '@/lib/exporters';
-import type { Locale } from '@/lib/i18n';
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
+import { decodeTemplateToGrid, isTemplateId } from '@/lib/templates';
 import {
   EDITOR_PALETTES,
   STARTER_SPRITES,
@@ -40,6 +42,7 @@ type EditorCopy = {
   undo: string;
   redo: string;
   startersLabel: string;
+  allTemplatesLink: string;
   starters: Record<StarterSpriteId, string>;
   importImage: string;
   clearCanvas: string;
@@ -84,6 +87,7 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     undo: 'Undo',
     redo: 'Redo',
     startersLabel: 'Starter sprites',
+    allTemplatesLink: 'All 18 templates →',
     starters: {
       heart: 'Heart',
       sword: 'Sword',
@@ -137,6 +141,7 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     undo: '元に戻す',
     redo: 'やり直す',
     startersLabel: '見本テンプレート',
+    allTemplatesLink: '全18テンプレートを見る →',
     starters: {
       heart: 'ハート',
       sword: '剣',
@@ -190,6 +195,7 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     undo: '실행 취소',
     redo: '다시 실행',
     startersLabel: '기본 도트 템플릿',
+    allTemplatesLink: '18개 도안 모두 보기 →',
     starters: {
       heart: '하트',
       sword: '검',
@@ -243,6 +249,7 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     undo: 'Deshacer',
     redo: 'Rehacer',
     startersLabel: 'Plantillas',
+    allTemplatesLink: 'Ver las 18 plantillas →',
     starters: {
       heart: 'Corazón',
       sword: 'Espada',
@@ -296,6 +303,7 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     undo: 'Desfazer',
     redo: 'Refazer',
     startersLabel: 'Modelos prontos',
+    allTemplatesLink: 'Ver os 18 modelos →',
     starters: {
       heart: 'Coração',
       sword: 'Espada',
@@ -365,6 +373,18 @@ export function PixelArtEditor({ locale = 'en' }: { locale?: Locale }) {
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [hasSavedDraft, setHasSavedDraft] = useState<boolean>(false);
+
+  // 客户端读取 URL ?template= 参数载入精选模板。
+  useEffect(() => {
+    const tpl = new URLSearchParams(window.location.search).get('template');
+    if (!tpl || !isTemplateId(tpl)) return;
+    const loaded = decodeTemplateToGrid(tpl);
+    if (!loaded) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount 后仅一次的 URL 参数模板载入
+    setGrid(loaded);
+    setUndoStack([]);
+    setRedoStack([]);
+  }, []);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const wellRef = useRef<HTMLDivElement | null>(null);
@@ -927,6 +947,12 @@ export function PixelArtEditor({ locale = 'en' }: { locale?: Locale }) {
                 </button>
               ))}
               <div className="ml-auto flex flex-wrap items-center gap-2">
+                <Link
+                  href={getLocalizedPath('/pixel-art-templates', locale)}
+                  className="text-xs font-medium text-st-accent-text hover:underline"
+                >
+                  {copy.allTemplatesLink}
+                </Link>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}

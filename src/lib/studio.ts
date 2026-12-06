@@ -4,6 +4,7 @@ import { stripLocaleFromPath } from '@/lib/i18n';
 export const STUDIO_PATHS = new Set([
   '/',
   '/pixel-art-editor',
+  '/pixel-art-templates',
   '/image-to-pixel-art',
   '/photo-to-pixel-art',
   '/picture-to-pixel-art',
@@ -14,6 +15,7 @@ export const STUDIO_PATHS = new Set([
   '/crochet-tapestry-pattern-maker',
   '/filet-crochet-pattern-maker',
   '/perler-bead-pattern-maker',
+  '/perler-bead-patterns',
   '/kandi-pattern-maker',
   '/spreadsheet-pixel-art',
   '/minecraft-pixel-art-generator',

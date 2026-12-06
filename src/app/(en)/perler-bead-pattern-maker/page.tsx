@@ -59,6 +59,7 @@ export const metadata: Metadata = {
     description:
       'Turn any image into a watermark-free Perler bead pattern with 29×29 pegboard dividers, 32 fuse bead colors, and exact bead counts.',
     url: pageUrl,
+    siteName: 'Pixvael',
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
   twitter: { card: 'summary_large_image', images: ['/hero-portrait-v2.jpg'] },

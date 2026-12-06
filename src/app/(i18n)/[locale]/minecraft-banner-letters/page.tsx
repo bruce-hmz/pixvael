@@ -34,7 +34,7 @@ export default async function LocalizedMinecraftBannerLettersPage({
     <LocalizedToolPage
       locale={locale}
       route="/minecraft-banner-letters"
-      tool={<MinecraftBannerLetters />}
+      tool={<MinecraftBannerLetters locale={locale} />}
     />
   );
 }

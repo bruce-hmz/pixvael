@@ -468,6 +468,90 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'ExcelとGoogleスプレッドシート用の正方形セルドット絵(.xlsx)と条件付き書式塗り絵を無料生成。',
     featureList: ['正方形セルXML自動設定', '条件付き書式ミステリー塗り絵対応', 'Excel・Googleスプレッドシート両対応'],
   },
+  '/pixel-art-templates': {
+    seoTitle: '無料ドット絵テンプレート18選 — ワンクリック編集＆PNG保存',
+    seoDescription:
+      'ネコ・ハート・剣・キノコ・クリスマスなど16×16の無料ドット絵見本を18種類収録。ブラウザ上のドット絵メーカーでそのまま色替え編集や透過PNG保存ができます。',
+    breadcrumbName: 'ドット絵テンプレート',
+    heroTitle: '無料ドット絵テンプレート・見本集',
+    heroDescription:
+      '初心者でもすぐアレンジできる16×16ドット絵テンプレート18選。動物・RPGアイテム・食べ物・季節のイラストを選んで、そのままエディターで色替えや透過PNG保存ができます。',
+    facts: ['18種類の無料16×16図案', 'クリックで即編集OK', 'アイロンビーズ変換対応'],
+    note: PRIVACY_NOTE.ja,
+    howTo: {
+      name: 'ドット絵テンプレートの使い方',
+      steps: [
+        { name: 'カテゴリーから好きな見本を選ぶ', text: '動物・ゲーム・食べ物・季節の4カテゴリーから気になるデザインを探します。' },
+        { name: 'エディターまたはビーズ図案へ1クリック読込', text: '「エディターで編集」を押すと16×16マスそのままの状態でキャンバスが開き、自由に色や形を変えられます。' },
+        { name: '透過PNGやビーズ図案として保存', text: '見本そのままの16×サイズPNGを即保存することも、29×29アイロンビーズ図案へ展開することも可能です。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'ゼロから描くのが難しいときの「お絵かき下絵」として活用',
+        paragraphs: [
+          'ドット絵は輪郭の黒線や光の入れ方を少し変えるだけで大きく印象が変わります。完成済みの16×16見本をベースに目を色違いにしたり背景を足したりすると、短時間でオリジナルアイコンやゲーム素材に仕上がります。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '即編集', title: '登録不要でキャンバスに直結', body: '面倒なPNG保存→再アップロードの手間なく、URLパラメータ経由でエディターにそのまま読み込まれます。' },
+      { label: '手芸連動', title: '29×29アイロンビーズにも即対応', body: 'すべての16×16見本は「ビーズ図案化」から1:1等倍のまま標準プレートへ配置できます。' },
+      { label: '透かしなし', title: '透過PNGも1クリック保存', body: 'ロゴや透かしなしでゲーム素材やアイコン向けのくっきりPNGをすぐダウンロードできます。' },
+    ],
+    faqs: [
+      { question: 'これらのドット絵テンプレートは無料で編集できますか？', answer: 'はい。18種類すべて無料・登録不要でエディターへ読み込んで色や形を自由に変更できます。' },
+      { question: '自分で描いたドット絵のように透過PNGで書き出せますか？', answer: 'はい。カードの「PNG保存」から即座に透明背景PNGを保存できるほか、エディター上で1×から32×まで倍率を変えて書き出せます。' },
+      { question: 'アイロンビーズやマイクラ建築の参考図案としても使えますか？', answer: 'はい。「ビーズ図案化」をクリックすると29×29プレート1枚に収まる状態でピーズ数集計付き図案が開きます。' },
+      { question: '元のテンプレート自体を壊してしまう心配はありませんか？', answer: 'ありません。編集内容はすべてあなたのブラウザ上だけで展開されるため、何度でもやり直せます。' },
+    ],
+    faqTitle: 'ドット絵テンプレートのよくある質問',
+    webAppName: 'Pixvael 無料ドット絵テンプレート集',
+    webAppDescription: '16×16ドット絵見本をワンクリックで開いて編集・PNG保存できる無料ギャラリー。',
+    featureList: ['18種類の16×16テンプレート', 'ドット絵エディター直結編集', '透かしなし透過PNG保存'],
+  },
+  '/perler-bead-patterns': {
+    seoTitle: '無料アイロンビーズ図案18選 — 29×29プレート1枚で作れる簡単見本',
+    seoDescription:
+      'ネコ・カエル・パンダ・ハート・マイクラ風の剣など29×29標準プレートにそのまま入る無料アイロンビーズ図案18種。色別ビーズ数確認と編集もワンクリック。',
+    breadcrumbName: 'アイロンビーズ図案集',
+    heroTitle: '無料アイロンビーズ・アクアビーズ図案集',
+    heroDescription:
+      '標準Lプレート（29×29）1枚にきれいに収まる簡単アイロンビーズ図案を18種類厳選。図案をクリックするとそのままビーズ色番（P01〜）と必要粒数リストが開き、1粒単位の色替えもできます。',
+    facts: ['29×29 プレート1枚設計', '色番と必要粒数を自動集計', '透かしなし印刷用PNG対応'],
+    note: PRIVACY_NOTE.ja,
+    howTo: {
+      name: '無料アイロンビーズ図案の使い方',
+      steps: [
+        { name: '作りたいモチーフを選ぶ', text: '動物・ゲーム・食べ物・クリスマスの4カテゴリーから16×16サイズの簡単図案を選びます。' },
+        { name: 'ビーズメーカーで等倍表示', text: '「ビーズメーカーで開く」を押すと、ぼやけない1:1等倍で29×29プレート上に配置され、必要な色の粒数がすぐ分かります。' },
+        { name: '手持ちのビーズ色に合わせて印刷保存', text: '足りない色を手直ししてから印刷用PNGとCSVリストをダウンロードして制作スタート。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '拡大ぼけしない「1ピクセル＝1粒」の等倍配置',
+        paragraphs: [
+          '一般的な画像を縮小すると境界線がにじんで余計な中間色のビーズが混ざりがちですが、Pixvaelのテンプレートはすべて16×16の1マスをそのまま1粒のビーズとして29×29プレート中央に配置します。使う色数が4〜7色に抑えられているため、お子様との工作にも最適です。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'プレート適合', title: '16×16で29×29プレートに余裕で収納', body: '周囲に余白があるため、キーホルダーやマグネットとしてアイロン掛けしやすいサイズ感です。' },
+      { label: '材料把握', title: '必要な色番とビーズ粒数を即時集計', body: '図案を開くだけで「P01 白：〇粒、P18 黒：〇粒」が自動計算され、手持ち在庫の確認に便利です。' },
+      { label: 'アレンジ', title: '配色を自分好みにワンクリック変更', body: 'メーカー画面やドット絵エディターでリボンや目の色を好きなカラーへ簡単に差し替えられます。' },
+    ],
+    faqs: [
+      { question: 'すべての図案が標準の29×29プレート1枚で作れますか？', answer: 'はい。すべて16×16マス（最大幅16粒）で作られているため、通常の四角Lプレート（29×29）1枚の中にきれいに収まります。' },
+      { question: 'パーラービーズ以外のナノビーズやハマビーズでも作れますか？', answer: 'はい。同じ正方形配列のアイロンビーズ（5mm・2.6mmナノ・Hama等）でそのままお使いいただけます。' },
+      { question: '必要なビーズの数は事前にわかりますか？', answer: 'はい。「ビーズメーカーで開く」を押すと、色別の必要粒数テーブルとCSVダウンロードがすぐ表示されます。' },
+      { question: '印刷用の設計図PNGにロゴや透かしは入りますか？', answer: 'いいえ。完全無料・透かしなしで印刷向けの高コントラスト図案を保存できます。' },
+    ],
+    faqTitle: '無料アイロンビーズ図案のよくある質問',
+    webAppName: 'Pixvael 無料アイロンビーズ図案ギャラリー',
+    webAppDescription: '29×29プレート1枚で作れる簡単アイロンビーズ図案18種と必要粒数カウント。',
+    featureList: ['18種の1:1アイロンビーズ見本', '29×29プレート対応', 'ビーズ色別カウント＆PNG印刷保存'],
+  },
 };
 
 const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -864,6 +948,90 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Excel과 Google Sheets용 정사각형 .xlsx 픽셀 아트 및 조건부 서식 색칠 시트를 생성하는 무료 도구.',
     featureList: ['정사각형 열/행 크기 XML 출력', '조건부 서식 번호 색칠 워크북', 'Excel 및 Google Sheets 호환'],
   },
+  '/pixel-art-templates': {
+    seoTitle: '무료 도트 템플릿 18종 — 클릭 한 번으로 바로 수정 & PNG 저장',
+    seoDescription:
+      '고양이·개구리·하트·검·크리스마스 등 16×16 무료 픽셀 아트 도안 18종. 브라우저 에디터에서 바로 색상을 바꾸거나 투명 PNG로 저장하세요.',
+    breadcrumbName: '무료 도트 템플릿',
+    heroTitle: '무료 픽셀 아트 템플릿 · 도안 모음',
+    heroDescription:
+      '처음 시작해도 막막하지 않은 16×16 픽셀 아트 템플릿 18종. 동물·게임·음식·계절 도안을 고르면 에디터로 바로 열려 색상 변경과 투명 PNG 저장을 할 수 있습니다.',
+    facts: ['18종 무료 16×16 도트', '클릭 즉시 에디터 연동', '펄러비즈 도안 즉시 변환'],
+    note: PRIVACY_NOTE.ko,
+    howTo: {
+      name: '무료 도트 템플릿 활용 방법',
+      steps: [
+        { name: '카테고리에서 도안 고르기', text: '동물·게임·음식·홀리데이 탭에서 원하는 16×16 도안을 찾습니다.' },
+        { name: '에디터로 1클릭 불러오기', text: '‘에디터로 편집’을 누르면 도트 에디터에 그대로 열려 눈 색깔이나 외곽선을 마음대로 수정할 수 있습니다.' },
+        { name: 'PNG 저장 또는 펄러비즈 변환', text: '카드에서 바로 투명 PNG를 받거나 29×29 펄러비즈 도안으로 넘길 수 있습니다.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '기초 도트 연습과 아이콘 변형에 딱 맞는 16×16 구성',
+        paragraphs: [
+          '16×16 크기는 픽셀 한 칸의 배치가 뚜렷해 명암과 외곽선 감각을 익히기 가장 좋습니다. 완성된 도안을 바탕으로 색 조합을 바꿔 게임 아이템, SNS 프로필, 디즈코드 이모지로 활용해 보세요.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '즉시 편집', title: '파일 다운로드 없이 바로 수정', body: '별도 파일을 올릴 필요 없이 링크 클릭만으로 에디터 캔버스에 16×16 도안이 로드됩니다.' },
+      { label: '비즈 호환', title: '29×29 펄러비즈 판에 1:1 매칭', body: '모든 도안이 3~7색 중심이라 비즈 공예 밑그림으로도 손색없습니다.' },
+      { label: '무료 저장', title: '워터마크 없는 투명 PNG', body: '배경이 투명한 16배 선명한 PNG를 로그인 없이 즉시 다운로드합니다.' },
+    ],
+    faqs: [
+      { question: '도안 18종을 수정해서 개인 용도로 써도 되나요?', answer: '네. 무료·가입 없이 자유롭게 색칠하고 변형해 다운로드하실 수 있습니다.' },
+      { question: '원하는 배율이나 흰 배경 PNG로 저장할 수 있나요?', answer: '네. ‘에디터로 편집’에서 1×, 8×, 16×, 32× 크기와 투명/흰 배경을 선택해 저장할 수 있습니다.' },
+      { question: '대칭 모드로 나비나 하트를 수정할 수 있나요?', answer: '네. 에디터 상단에서 좌우 대칭(Mirror X)을 켜고 픽셀을 찍으면 양쪽이 동시에 수정됩니다.' },
+      { question: '펄러비즈용으로도 바로 열 수 있나요?', answer: '네. 각 카드의 ‘비즈 도안 열기’를 누르면 29×29 판에 1:1로 자동 배치됩니다.' },
+    ],
+    faqTitle: '무료 도트 템플릿 FAQ',
+    webAppName: 'Pixvael 무료 픽셀 아트 템플릿',
+    webAppDescription: '16×16 픽셀 아트 템플릿 18종을 즉시 편집하고 PNG로 저장하는 무료 갤러리.',
+    featureList: ['18종 16×16 무료 템플릿', '에디터 원클릭 연동', '워터마크 없는 투명 PNG'],
+  },
+  '/perler-bead-patterns': {
+    seoTitle: '무료 펄러비즈 도안 18종 — 29×29 페그보드 1장 완성 쉬운 모음',
+    seoDescription:
+      '고양이·판다·하트·크리스마스 트리 등 29×29 표준 판 1장에 쏙 들어가는 무료 펄러비즈 도안 18종. 클릭 즉시 색상별 비즈 수량 확인과 수정이 가능합니다.',
+    breadcrumbName: '펄러비즈 도안 모음',
+    heroTitle: '무료 펄러비즈 쉬운 도안 모음 (29×29)',
+    heroDescription:
+      '표준 사각 페그보드(29×29) 1장에 여유 있게 들어가는 16×16 펄러비즈 도안 18종을 모았습니다. 도안을 누르면 필요한 비즈 색상 코드와 개수 목록이 바로 계산됩니다.',
+    facts: ['29×29 판 1장 딱 맞는 크기', '색상별 비즈 개수 자동 계산', '워터마크 없는 도안 출력'],
+    note: PRIVACY_NOTE.ko,
+    howTo: {
+      name: '무료 펄러비즈 도안 사용법',
+      steps: [
+        { name: '테마별 쉬운 도안 선택', text: '동물·게임·음식·시즌 카테고리에서 만들고 싶은 16×16 도안을 고릅니다.' },
+        { name: '펄러비즈 메이커에서 1:1 열기', text: '‘펄러비즈로 열기’를 누르면 깨짐 없이 29×29 격자에 정중앙 배치되며 색상 수량표가 표시됩니다.' },
+        { name: '집에 있는 비즈 색으로 수정 후 저장', text: '부족한 색을 다른 색으로 터치해 바꾼 뒤 인쇄용 PNG와 CSV를 저장하세요.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '픽셀 1칸 = 비즈 1알, 흐림 없는 1:1 배치',
+        paragraphs: [
+          '사진을 축소해 비즈 도안을 만들면 경계선이 번져 필요 없는 색이 늘어나기 쉽지만, Pixvael의 18종 도안은 한 칸 한 칸 정확히 설계되어 4~7가지 색만으로 깔끔하게 완성됩니다. 열쇠고리나 아이들과의 만들기 수업용으로 알맞습니다.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '정규격', title: '표준 29×29 판 1장 완성', body: '가로·세로 16칸 이내로 설계되어 큰 판 하나면 여러 개를 동시에 배열할 수도 있습니다.' },
+      { label: '재료 계산', title: '색상별 비즈 개수와 CSV 목록', body: '검정·하양·빨강이 각각 몇 알 필요한지 작업 전에 정확히 파악할 수 있습니다.' },
+      { label: '커스텀', title: '클릭 한 번으로 색상 커스텀', body: '메이커 화면에서 빈 칸 지우기나 색상 교체를 1알 단위로 바로 적용합니다.' },
+    ],
+    faqs: [
+      { question: '모든 도안이 29×29 페그보드 1개에 들어가나요?', answer: '네. 18종 모두 16×16 크기이므로 29×29 표준 정사각형 페그보드 1장에 여유 있게 배치됩니다.' },
+      { question: '미니 펄러비즈나 하마비즈에도 쓸 수 있나요?', answer: '네. 정사각형 배열 페그보드라면 일반 5mm 비즈와 2.6mm 미니 비즈 모두 동일하게 활용 가능합니다.' },
+      { question: '필요한 비즈 수량을 미리 확인할 수 있나요?', answer: '네. ‘펄러비즈로 열기’를 누르면 하단에 색상 코드별 비즈 수량 테이블이 즉시 표시됩니다.' },
+      { question: '도안 PNG 다운로드에 워터마크나 횟수 제한이 있나요?', answer: '아니요. 완전 무료이며 워터마크 없이 무제한으로 저장할 수 있습니다.' },
+    ],
+    faqTitle: '무료 펄러비즈 도안 FAQ',
+    webAppName: 'Pixvael 무료 펄러비즈 도안 모음',
+    webAppDescription: '표준 29×29 판에 맞는 무료 펄러비즈 도안 18종과 색상 수량 계산기.',
+    featureList: ['1:1 무손실 18종 비즈 도안', '29×29 페그보드 1장 맞춤', '비즈 개수 CSV 및 PNG 저장'],
+  },
 };
 
 const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1256,6 +1424,90 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Conversor de imagen a archivos .xlsx de Excel y Google Sheets con formato condicional.',
     featureList: ['Celdas cuadradas automáticas', 'Reglas de formato condicional', 'Exportación .xlsx local'],
   },
+  '/pixel-art-templates': {
+    seoTitle: '18 Plantillas de Pixel Art Gratis — Edita y Descarga PNG',
+    seoDescription:
+      'Explora 18 plantillas de pixel art 16×16 gratis (animales, juegos, comida y fiestas). Ábrelas en el editor con un clic para personalizar colores y exportar PNG sin marcas.',
+    breadcrumbName: 'Plantillas Pixel Art',
+    heroTitle: 'Plantillas de pixel art gratis y editables',
+    heroDescription:
+      '18 sprites de 16×16 listos para usar: gatito, rana, espada RPG, corazón, cupcake o calabaza. Abre cualquiera en el editor para cambiar colores al instante o pásalo a cuentas Hama y Perler.',
+    facts: ['18 plantillas 16×16 gratis', 'Edición directa en navegador', 'Compatible con Hama/Perler'],
+    note: PRIVACY_NOTE.es,
+    howTo: {
+      name: 'Cómo usar estas plantillas pixel art',
+      steps: [
+        { name: 'Filtra por categoría', text: 'Elige entre Animales, Videojuegos, Comida o Fiestas para inspirarte.' },
+        { name: 'Ábrela en el Editor', text: 'Pulsa «Editar en el Editor» para cargar los 16×16 píxeles exactos en el lienzo interactivo.' },
+        { name: 'Descarga tu PNG sin marcas', text: 'Personaliza colores o usa simetría y exporta el PNG transparente al tamaño que necesites.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'El punto de partida más rápido para sprites e iconos',
+        paragraphs: [
+          'Empezar un lienzo en blanco puede frenar cualquier idea. Usar plantillas limpias de 16×16 te permite estudiar contornos, brillos y paletas de pocos colores antes de crear tus propios personajes.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'edición', title: 'Carga instantánea con un clic', body: 'Olvídate de descargar y volver a subir archivos: el sprite se abre listo para editar.' },
+      { label: 'cuentas', title: 'Pásalo directo a placas 29×29', body: 'Cada plantilla encaja píxel a cuenta en nuestro creador de patrones Hama y Perler.' },
+      { label: 'limpio', title: 'PNG transparente al instante', body: 'Descarga cualquier diseño en PNG nítido sin registro ni marcas de agua.' },
+    ],
+    faqs: [
+      { question: '¿Puedo modificar los colores y formas de cada plantilla?', answer: 'Sí. Al pulsar «Editar en el Editor» puedes cambiar cada píxel con lápiz, bote de pintura o modo espejo.' },
+      { question: '¿Los PNG descargados llevan fondo blanco o transparente?', answer: 'Los botones rápidos de esta página bajan PNG con fondo transparente, y en el editor puedes elegir fondo blanco o transparente.' },
+      { question: '¿Sirven también para hacer llaveros con cuentas Hama Beads?', answer: 'Sí. Pulsa «Pasar a Hama» para abrir el gráfico centrado en una placa estándar de 29×29 cuentas.' },
+      { question: '¿Necesito crear una cuenta para usar las plantillas?', answer: 'No. Todas las plantillas y exportaciones funcionan gratis y 100% en tu navegador.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre plantillas pixel art',
+    webAppName: 'Pixvael Plantillas de Pixel Art',
+    webAppDescription: 'Galería de 18 plantillas pixel art 16×16 gratuitas listas para editar en el navegador.',
+    featureList: ['18 diseños 16×16 curados', 'Conexión directa al editor pixel art', 'Descarga PNG nítida sin marca de agua'],
+  },
+  '/perler-bead-patterns': {
+    seoTitle: '18 Patrones Hama y Perler Beads Gratis (Placa 29×29)',
+    seoDescription:
+      '18 plantillas fáciles para Hama y Perler Beads diseñadas en 16×16 para una sola placa de 29×29. Ábrelas para ver el conteo exacto de cuentas y descargar PNG imprimible gratis.',
+    breadcrumbName: 'Patrones Hama / Perler',
+    heroTitle: 'Patrones gratis de Hama y Perler Beads',
+    heroDescription:
+      'Diseños fáciles de 16×16 pensados para caber en una sola placa estándar 1×1 (29×29). Ábrelos en el generador para ver cuántas cuentas necesitas de cada color o ajustarlos antes de planchar.',
+    facts: ['Caben en 1 placa 29×29', 'Conteo exacto de cuentas', 'PNG imprimible sin marcas'],
+    note: PRIVACY_NOTE.es,
+    howTo: {
+      name: 'Cómo usar los patrones gratis de Hama y Perler',
+      steps: [
+        { name: 'Elige una figura por temática', text: 'Explora animales, iconos arcade, dulces y motivos navideños o de Halloween.' },
+        { name: 'Ábrela en el generador 1:1', text: 'Pulsa «Abrir en Hama / Perler» para colocarla exactamente 1:1 en una placa 29×29 con lista de colores.' },
+        { name: 'Ajusta colores y descarga para imprimir', text: 'Comprueba tus cuentas disponibles, corrige cualquier detalle y exporta la plantilla PNG y el CSV.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Diseñados cuenta por cuenta para evitar colores extra',
+        paragraphs: [
+          'Escalar imágenes normales suele generar tonos intermedios difíciles de encontrar en tu caja de cuentas. Nuestras 18 plantillas usan entre 4 y 7 colores bien definidos, ideales para manualidades rápidas y niños.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'tamaño', title: '1 sola placa estándar 29×29', body: 'Cada figura ocupa como máximo 16×16 espacios y deja margen cómodo para planchar.' },
+      { label: 'conteo', title: 'Lista exacta de cuentas y CSV', body: 'Al abrir cualquier patrón ves de inmediato cuántas cuentas blancas, negras o rojas necesitas.' },
+      { label: 'editable', title: 'Personaliza colores en segundos', body: 'Cambia el fondo, borra cuentas o edita cada casilla antes de bajar el archivo imprimible.' },
+    ],
+    faqs: [
+      { question: '¿Entran todas las plantillas en una placa estándar de 29×29?', answer: 'Sí. Todas miden 16×16 cuentas como máximo, por lo que caben sobradamente en una placa cuadrada 1×1.' },
+      { question: '¿Sirven tanto para Hama Beads Midi como para Perler o Pyssla?', answer: 'Sí. La cuadrícula cuadrada es idéntica en Hama, Perler, Artkal y Pyssla de IKEA.' },
+      { question: '¿Puedo saber cuántas cuentas necesito antes de empezar?', answer: 'Sí. Al pulsar «Abrir en Hama / Perler» verás la tabla completa de cantidades y códigos por color.' },
+      { question: '¿Tiene algún coste o marca de agua la descarga imprimible?', answer: 'Ninguno. Todas las descargas en PNG y CSV son gratis y sin marcas de agua.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre patrones Hama y Perler',
+    webAppName: 'Pixvael Patrones Hama y Perler Gratis',
+    webAppDescription: 'Galería gratuita de 18 patrones Hama y Perler Beads para placa 29×29 con conteo de cuentas.',
+    featureList: ['18 patrones 1:1 para placa 29×29', 'Tabla exacta de cuentas por color', 'Descarga PNG y CSV sin marca de agua'],
+  },
 };
 
 const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1645,6 +1897,90 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppName: 'Pixvael Pixel Art para Planilhas',
     webAppDescription: 'Conversor gratuito de imagem para .xlsx de Excel e Google Sheets com formatação condicional.',
     featureList: ['Células quadradas em XML', 'Colorir por número condicional', 'Exportação local .xlsx'],
+  },
+  '/pixel-art-templates': {
+    seoTitle: '18 Modelos de Pixel Art Grátis — Edite e Baixe PNG',
+    seoDescription:
+      'Confira 18 modelos gratuitos de pixel art 16×16 (animais, games, comidas e festas). Abra com 1 clique no editor para trocar cores e baixar PNG nítido sem marca d’água.',
+    breadcrumbName: 'Modelos Pixel Art',
+    heroTitle: 'Modelos gratuitos e editáveis de pixel art',
+    heroDescription:
+      '18 sprites 16×16 prontos para usar: gatinho, sapo, espada RPG, coração, cupcake e abóbora. Abra qualquer modelo no editor para personalizar ou converta direto em miçangas Perler.',
+    facts: ['18 modelos 16×16 grátis', 'Edição direta no navegador', 'Integração com Perler Beads'],
+    note: PRIVACY_NOTE['pt-BR'],
+    howTo: {
+      name: 'Como usar os modelos de pixel art',
+      steps: [
+        { name: 'Escolha uma categoria', text: 'Filtre entre Animais, Games e RPG, Comidas ou Datas comemorativas.' },
+        { name: 'Abra no Editor com 1 clique', text: 'Clique em «Editar no Editor» para carregar a grade 16×16 exata pronta para alterar.' },
+        { name: 'Baixe seu PNG sem marca d’água', text: 'Ajuste cores ou simetria e exporte o PNG transparente ou em escala ampliada.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Base rápida para aprender contornos e criar ícones',
+        paragraphs: [
+          'Começar uma grade vazia pode dar trabalho. Partir de moldes simples em 16×16 ajuda a praticar sombreamento, brilho e paletas enxutas antes de desenhar seus próprios personagens e adesivos.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'prático', title: 'Carregamento instantâneo no editor', body: 'Nada de baixar e reenviar arquivos: um clique abre o modelo pronto na grade.' },
+      { label: 'artesanato', title: 'Compatível com placas 29×29 Perler', body: 'Qualquer desenho pode ser aberto 1:1 no gerador de gráficos para miçangas.' },
+      { label: 'nítido', title: 'PNG transparente sem borrões', body: 'Salve a arte em PNG sem fundo e sem marca d’água direto do navegador.' },
+    ],
+    faqs: [
+      { question: 'Posso mudar as cores e editar qualquer modelo desta página?', answer: 'Sim. Clicando em «Editar no Editor», cada pixel fica livre para pintar, apagar ou espelhar.' },
+      { question: 'Os downloads vêm com fundo transparente?', answer: 'Sim, o botão rápido salva em PNG transparente, e dentro do editor você pode alternar entre fundo transparente e branco.' },
+      { question: 'Esses desenhos também funcionam como moldes de miçangas?', answer: 'Sim. Clique em «Abrir em Perler» para carregar o desenho centralizado em uma placa 29×29.' },
+      { question: 'Precisa criar conta ou pagar para baixar?', answer: 'Não. Tudo é gratuito e roda localmente no seu navegador.' },
+    ],
+    faqTitle: 'Dúvidas sobre modelos de pixel art',
+    webAppName: 'Pixvael Modelos de Pixel Art Grátis',
+    webAppDescription: 'Galeria gratuita com 18 sprites 16×16 editáveis para pixel art e artesanato.',
+    featureList: ['18 modelos 16×16 curados', 'Abertura direta no editor pixel art', 'PNG nítido sem marca d’água'],
+  },
+  '/perler-bead-patterns': {
+    seoTitle: '18 Gráficos Perler e Hama Beads Grátis (Placa 29×29)',
+    seoDescription:
+      '18 moldes fáceis de Perler e Hama Beads em 16×16 que cabem em 1 placa padrão 29×29. Veja a contagem exata de miçangas por cor e baixe o gráfico PNG grátis.',
+    breadcrumbName: 'Gráficos Perler Grátis',
+    heroTitle: 'Moldes grátis de Perler e Hama Beads',
+    heroDescription:
+      '18 gráficos 16×16 feitos sob medida para caber em uma única placa 1×1 (29×29). Clique em qualquer desenho para ver quantas miçangas usar de cada cor e baixar a folha imprimível.',
+    facts: ['Cabe em 1 placa 29×29', 'Contagem exata de miçangas', 'PNG imprimível sem marcas'],
+    note: PRIVACY_NOTE['pt-BR'],
+    howTo: {
+      name: 'Como usar os moldes grátis de Perler Beads',
+      steps: [
+        { name: 'Escolha um desenho fácil', text: 'Navegue pelas categorias de bichinhos, games retrô, doces e temas sazonais.' },
+        { name: 'Abra 1:1 no Gerador Perler', text: 'Clique em «Abrir no Gerador Perler» para posicionar cada pixel em 1 pino exato da placa 29×29.' },
+        { name: 'Confira a lista de cores e baixe', text: 'Veja a quantidade exata por código de cor, personalize o que quiser e baixe o PNG e o CSV.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Desenhos limpos de 1 pixel = 1 miçanga sem cores extras',
+        paragraphs: [
+          'Ao contrário de fotos comuns que criam dezenas de tons parecidos, todos os nossos 18 moldes usam entre 4 e 7 cores bem contrastadas, facilitando chaveiros, ímãs e projetos escolares.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'placa 1×1', title: 'Tamanho ideal para placas 29×29', body: 'Todos os moldes têm 16×16 de grade, sobrando margem confortável para passar o ferro.' },
+      { label: 'estoque', title: 'Contagem exata e tabela CSV', body: 'Confira quantas miçangas pretas, brancas ou coloridas você precisa antes de montar.' },
+      { label: 'custom', title: 'Edite ponto a ponto no navegador', body: 'Troque cores ou limpe miçangas antes de baixar a folha de impressão.' },
+    ],
+    faqs: [
+      { question: 'Todos os gráficos cabem em uma única placa 29×29?', answer: 'Sim. Como têm no máximo 16×16 miçangas, cabem com folga em qualquer placa quadrada padrão 29×29.' },
+      { question: 'Funciona com Hama Beads, Artkal e Pyssla também?', answer: 'Sim. Qualquer marca de miçanga térmica em placa quadrada segue exatamente a mesma grade.' },
+      { question: 'Consigo ver quantas miçangas de cada cor vou gastar?', answer: 'Sim. Ao clicar em «Abrir no Gerador Perler», a lista completa por cor aparece logo abaixo do gráfico.' },
+      { question: 'Os downloads em PNG ou CSV têm marca d’água?', answer: 'Não. Todos os gráficos são 100% gratuitos, locais e livres de marca d’água.' },
+    ],
+    faqTitle: 'Dúvidas sobre gráficos Perler Beads',
+    webAppName: 'Pixvael Gráficos Perler e Hama Grátis',
+    webAppDescription: 'Galeria com 18 moldes gratuitos para placa 29×29 Perler e Hama Beads com contagem de cores.',
+    featureList: ['18 moldes 1:1 para placa 29×29', 'Lista exata de miçangas por cor', 'PNG imprimível e CSV grátis'],
   },
 };
 

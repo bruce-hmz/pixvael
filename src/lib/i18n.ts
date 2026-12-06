@@ -22,10 +22,12 @@ export const LOCALE_INFO: Record<
 export const LOCALIZED_ROUTES = [
   '',
   '/pixel-art-editor',
+  '/pixel-art-templates',
   '/pixel-art-converter',
   '/minecraft-pixel-art-generator',
   '/minecraft-banner-letters',
   '/perler-bead-pattern-maker',
+  '/perler-bead-patterns',
   '/kandi-pattern-maker',
   '/filet-crochet-pattern-maker',
   '/spreadsheet-pixel-art',
@@ -172,11 +174,13 @@ export type ShellCopy = {
     links: {
       home: string;
       editor: string;
+      pixelTemplates: string;
       converter: string;
       spreadsheet: string;
       mcGenerator: string;
       mcBanners: string;
       perler: string;
+      perlerPatterns: string;
       kandi: string;
       filetCrochet: string;
     };
@@ -224,11 +228,13 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
       links: {
         home: 'Image to Pixel Art',
         editor: 'Pixel Art Editor',
+        pixelTemplates: 'Free Pixel Art Templates',
         converter: 'Pixel Art Converter',
         spreadsheet: 'Spreadsheet Pixel Art (.xlsx)',
         mcGenerator: 'Minecraft Pixel Art Generator',
         mcBanners: 'Minecraft Banner Letters',
         perler: 'Perler Bead Pattern Maker',
+        perlerPatterns: 'Free Perler Bead Patterns',
         kandi: 'Kandi Pattern Maker',
         filetCrochet: 'Filet Crochet Pattern Maker',
       },
@@ -252,6 +258,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/pixel-art-editor',
           title: 'Pixel Art Editor & Drawing Canvas',
           desc: 'Draw sprites from scratch with symmetry mode, fill bucket, templates, and crisp PNG export.',
+        },
+        {
+          href: '/pixel-art-templates',
+          title: 'Free Editable Pixel Art Templates',
+          desc: '18 ready-to-edit 16×16 sprites (animals, RPG, food, seasonal) you can remix or download.',
         },
         {
           href: '/pixel-art-converter',
@@ -297,6 +308,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/perler-bead-pattern-maker',
           title: 'Perler Bead Pattern Maker',
           desc: '29×29 pegboard fuse bead patterns with 32 bead colors, exact counts, and watermark-free export.',
+        },
+        {
+          href: '/perler-bead-patterns',
+          title: 'Free Perler Bead Patterns (29×29)',
+          desc: '18 easy fuse bead templates sized for 1×1 pegboards with one-click editing and bead tallies.',
         },
         {
           href: '/kandi-pattern-maker',
@@ -352,11 +368,13 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
       links: {
         home: '画像ドット絵変換',
         editor: 'ドット絵メーカー（エディター）',
+        pixelTemplates: '無料ドット絵テンプレート集',
         converter: 'ドット絵コンバーター',
         spreadsheet: 'Excel ドット絵 (.xlsx)',
         mcGenerator: 'マイクラ ドット絵メーカー',
         mcBanners: 'マイクラ 旗アルファベット',
         perler: 'アイロンビーズ 図案メーカー',
+        perlerPatterns: '無料アイロンビーズ図案集',
         kandi: 'ペヨーテステッチ Kandi 図案',
         filetCrochet: '方眼編み 編み図メーカー',
       },
@@ -380,6 +398,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: '対称描画・塗りつぶし・テンプレート付きでゼロからドット絵を作成。',
         },
         {
+          href: '/pixel-art-templates',
+          title: '無料ドット絵テンプレート集',
+          desc: '動物・ゲーム・食べ物・季節の16×16ドット絵見本18種をワンクリック編集。',
+        },
+        {
           href: '/pixel-art-converter',
           title: 'ドット絵コンバーター',
           desc: 'グリッド表示・ディザリング・1px/2× PNG 書き出し対応の高精度変換。',
@@ -398,6 +421,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/perler-bead-pattern-maker',
           title: 'アイロンビーズ 図案メーカー',
           desc: '29×29 プレート区切り線と32色ビーズ集計CSVを透かし無料で出力。',
+        },
+        {
+          href: '/perler-bead-patterns',
+          title: '無料アイロンビーズ図案集',
+          desc: '29×29プレート1枚で作れる動物・ハート・季節の簡単ビーズ図案18種。',
         },
         {
           href: '/kandi-pattern-maker',
@@ -448,11 +476,13 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
       links: {
         home: '이미지 도트 변환기',
         editor: '도트 찍기 에디터',
+        pixelTemplates: '무료 도트 템플릿 모음',
         converter: '픽셀 아트 변환기',
         spreadsheet: '엑셀 픽셀 아트 (.xlsx)',
         mcGenerator: '마크 도트 변환기',
         mcBanners: '마크 현수막 알파벳',
         perler: '펄러비즈 도안 만들기',
+        perlerPatterns: '무료 펄러비즈 도안 모음',
         kandi: '캔디 비즈 팔찌 도안',
         filetCrochet: '방안뜨기 도안 메이커',
       },
@@ -476,6 +506,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: '대칭 그리기, 채우기, 기본 템플릿과 PNG 저장을 지원하는 무료 도트 캔버스.',
         },
         {
+          href: '/pixel-art-templates',
+          title: '무료 도트 템플릿 모음',
+          desc: '동물·게임·음식·홀리데이 16×16 무료 도트 도안 18종을 바로 수정하세요.',
+        },
+        {
           href: '/pixel-art-converter',
           title: '픽셀 아트 컨버터',
           desc: '그리드 오버레이, 디더링, 1px/2× 고화질 PNG 내보내기 지원.',
@@ -494,6 +529,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/perler-bead-pattern-maker',
           title: '펄러비즈 도안 만들기',
           desc: '29×29 판 기준선과 32색 비즈 수량 CSV를 워터마크 없이 다운로드.',
+        },
+        {
+          href: '/perler-bead-patterns',
+          title: '무료 펄러비즈 도안 모음 (29×29)',
+          desc: '표준 페그보드 1장에 쏙 들어가는 쉬운 펄러비즈 도안 18종.',
         },
         {
           href: '/kandi-pattern-maker',
@@ -544,11 +584,13 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
       links: {
         home: 'Imagen a Pixel Art',
         editor: 'Editor de Pixel Art',
+        pixelTemplates: 'Plantillas Pixel Art Gratis',
         converter: 'Conversor de Pixel Art',
         spreadsheet: 'Pixel Art en Excel (.xlsx)',
         mcGenerator: 'Generador Pixel Art Minecraft',
         mcBanners: 'Letras en Estandartes Minecraft',
         perler: 'Patrones Hama / Perler Beads',
+        perlerPatterns: 'Patrones Hama Beads Gratis',
         kandi: 'Patrones Kandi (Peyote)',
         filetCrochet: 'Patrones de Crochet Filet',
       },
@@ -574,6 +616,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: 'Dibuja sprites desde cero con simetría, bote de pintura, plantillas y exportación PNG.',
         },
         {
+          href: '/pixel-art-templates',
+          title: 'Plantillas de Pixel Art Editables',
+          desc: '18 diseños 16×16 gratis (animales, juegos, comida y fiestas) listos para editar.',
+        },
+        {
           href: '/pixel-art-converter',
           title: 'Conversor y Pixelador Pixel Art',
           desc: 'Cuadrícula visible, tramado Floyd-Steinberg y exportación 1px o 2×.',
@@ -592,6 +639,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/perler-bead-pattern-maker',
           title: 'Creador de Patrones Hama y Perler',
           desc: 'Tableros de 29×29, paleta de 32 colores y lista CSV exacta sin marca de agua.',
+        },
+        {
+          href: '/perler-bead-patterns',
+          title: 'Patrones Hama y Perler Gratis (29×29)',
+          desc: '18 plantillas fáciles para placa estándar 1×1 con edición directa y conteo.',
         },
         {
           href: '/kandi-pattern-maker',
@@ -642,11 +694,13 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
       links: {
         home: 'Imagem para Pixel Art',
         editor: 'Editor de Pixel Art',
+        pixelTemplates: 'Modelos de Pixel Art Grátis',
         converter: 'Conversor de Pixel Art',
         spreadsheet: 'Pixel Art no Excel (.xlsx)',
         mcGenerator: 'Gerador Pixel Art Minecraft',
         mcBanners: 'Letras em Estandartes Minecraft',
         perler: 'Gráficos Perler / Hama Beads',
+        perlerPatterns: 'Gráficos Perler Beads Grátis',
         kandi: 'Gráficos Kandi (Peyote)',
         filetCrochet: 'Gerador de Crochê Filé',
       },
@@ -672,6 +726,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: 'Desenhe sprites do zero com simetria, balde de tinta, modelos prontos e PNG nítido.',
         },
         {
+          href: '/pixel-art-templates',
+          title: 'Modelos Editáveis de Pixel Art',
+          desc: '18 sprites 16×16 gratuitos (animais, games, comidas e festas) para editar ou baixar.',
+        },
+        {
           href: '/pixel-art-converter',
           title: 'Conversor e Pixelador Pixel Art',
           desc: 'Grade visível, dithering Floyd-Steinberg e exportação 1px ou 2×.',
@@ -690,6 +749,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/perler-bead-pattern-maker',
           title: 'Gerador de Gráficos Perler e Hama',
           desc: 'Placas 29×29 com divisórias, 32 cores e lista CSV sem marca d’água.',
+        },
+        {
+          href: '/perler-bead-patterns',
+          title: 'Moldes Grátis Perler e Hama (29×29)',
+          desc: '18 gráficos fáceis para placa padrão 1×1 com edição com 1 clique.',
         },
         {
           href: '/kandi-pattern-maker',

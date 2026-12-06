@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import type { Locale } from '@/lib/i18n';
 import {
   BANNER_GLYPHS,
   DYE_BY_ID,
@@ -15,6 +16,7 @@ import {
   type MinecraftDyeId,
   type ResolvedBannerLayer,
 } from '@/lib/minecraft-banners';
+import { BANNER_LETTERS_COPY, DYE_NAMES } from '@/lib/tool-i18n';
 
 const WORD_PRESETS = ['MINECRAFT', 'WELCOME', 'SHOP', 'SPAWN', 'HOME', 'PVP'] as const;
 
@@ -75,30 +77,34 @@ function BannerSvg({
 function DyePicker({
   label,
   value,
+  dyeNames,
   onChange,
 }: {
   label: string;
   value: MinecraftDyeId;
+  dyeNames: Record<MinecraftDyeId, string>;
   onChange: (dye: MinecraftDyeId) => void;
 }) {
   const active = DYE_BY_ID[value];
+  const activeName = dyeNames[value] ?? active.name;
   return (
     <div>
       <div className="flex items-center justify-between font-mono text-xs">
         <span className="uppercase text-st-ink">{label}</span>
-        <span className="text-st-accent-text">{active.name}</span>
+        <span className="text-st-accent-text">{activeName}</span>
       </div>
       <div className="mt-2 grid grid-cols-8 gap-1.5" role="radiogroup" aria-label={label}>
         {MINECRAFT_DYES.map((dye) => {
           const selected = dye.id === value;
+          const localizedDyeName = dyeNames[dye.id] ?? dye.name;
           return (
             <button
               key={dye.id}
               type="button"
               role="radio"
               aria-checked={selected}
-              aria-label={`${label}: ${dye.name}`}
-              title={dye.name}
+              aria-label={`${label}: ${localizedDyeName}`}
+              title={localizedDyeName}
               onClick={() => onChange(dye.id)}
               className={`h-7 w-full cursor-pointer border transition-transform ${
                 selected
@@ -114,7 +120,10 @@ function DyePicker({
   );
 }
 
-export function MinecraftBannerLetters() {
+export function MinecraftBannerLetters({ locale = 'en' }: { locale?: Locale }) {
+  const copy = BANNER_LETTERS_COPY[locale] ?? BANNER_LETTERS_COPY.en;
+  const dyeNames = DYE_NAMES[locale] ?? DYE_NAMES.en;
+
   const [rawWord, setRawWord] = useState('MINECRAFT');
   const [fgColor, setFgColor] = useState<MinecraftDyeId>('white');
   const [bgColor, setBgColor] = useState<MinecraftDyeId>('black');
@@ -209,15 +218,15 @@ export function MinecraftBannerLetters() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-st-line bg-st-sunken px-4 py-3 sm:px-6">
         <div>
           <p className="font-mono text-xs uppercase text-st-accent-text">
-            / minecraft banner letters generator
+            {copy.eyebrow}
           </p>
           <h2 className="mt-1 text-lg font-bold text-st-ink sm:text-xl">
-            Spell any word, pick 2 dyes, and get exact Survival Loom steps.
+            {copy.heading}
           </h2>
         </div>
         <div className="flex flex-wrap gap-2 text-xs">
-          <span className="rounded-full border border-st-line bg-st-surface px-3 py-1.5 text-sm text-st-ink-2">≤ 6 Loom patterns</span>
-          <span className="rounded-full border border-st-line bg-st-surface px-3 py-1.5 text-sm text-st-ink-2">Java &amp; Bedrock</span>
+          <span className="rounded-full border border-st-line bg-st-surface px-3 py-1.5 text-sm text-st-ink-2">{copy.badgePatterns}</span>
+          <span className="rounded-full border border-st-line bg-st-surface px-3 py-1.5 text-sm text-st-ink-2">{copy.badgeEditions}</span>
         </div>
       </div>
 
@@ -226,7 +235,7 @@ export function MinecraftBannerLetters() {
         <div>
           <div className="flex items-center justify-between font-mono text-xs">
             <label htmlFor="banner-word-input" className="uppercase text-st-ink">
-              Spell a word (A–Z, 0–9, - + ?)
+              {copy.wordLabel}
             </label>
             <span className="text-st-ink-2">{normalizedWord.length}/20</span>
           </div>
@@ -243,7 +252,7 @@ export function MinecraftBannerLetters() {
                 setSelectedChar(cleaned[0]);
               }
             }}
-            placeholder="Type a word, e.g. MINECRAFT"
+            placeholder={copy.wordPlaceholder}
             className="rounded-lg border border-st-line bg-st-surface text-st-ink focus-visible:border-st-accent focus-visible:outline-none mt-2 w-full px-3 py-2.5 font-mono text-base uppercase tracking-[0.14em]"
           />
           <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -268,20 +277,20 @@ export function MinecraftBannerLetters() {
               }}
               className="cursor-pointer border border-st-accent/50 bg-st-accent-tint px-2.5 py-1 font-mono text-[11px] text-st-accent-text transition-colors hover:border-st-accent"
             >
-              ⇄ Swap colors
+              {copy.swapColors}
             </button>
           </div>
         </div>
 
-        <DyePicker label="Letter dye" value={fgColor} onChange={setFgColor} />
-        <DyePicker label="Background banner" value={bgColor} onChange={setBgColor} />
+        <DyePicker label={copy.letterDye} value={fgColor} dyeNames={dyeNames} onChange={setFgColor} />
+        <DyePicker label={copy.bgBanner} value={bgColor} dyeNames={dyeNames} onChange={setBgColor} />
       </div>
 
       {/* Word Banner Strip */}
       <div className="st-well border-b border-st-line p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono text-xs uppercase text-st-ink-2">
-            Live banner preview · click any banner for its Loom recipe
+            {copy.previewHint}
           </p>
           <div className="flex flex-wrap gap-2">
             <button
@@ -290,7 +299,7 @@ export function MinecraftBannerLetters() {
               disabled={normalizedWord.length === 0}
               className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover cursor-pointer px-3 py-1.5 text-xs disabled:opacity-40"
             >
-              Download word PNG
+              {copy.downloadWordPng}
             </button>
             <button
               type="button"
@@ -298,14 +307,14 @@ export function MinecraftBannerLetters() {
               disabled={normalizedWord.length === 0}
               className="cursor-pointer border rounded-xl border-st-line-strong bg-st-surface px-3 py-1.5 font-mono text-xs text-st-ink transition-colors hover:border-st-accent hover:text-st-accent-text disabled:opacity-40"
             >
-              {copiedKey === 'all-cmds' ? '✓ Copied all /give' : `Copy all ${normalizedWord.length} /give`}
+              {copiedKey === 'all-cmds' ? copy.copiedAll : copy.copyAllCmds(normalizedWord.length)}
             </button>
           </div>
         </div>
 
         {normalizedWord.length === 0 ? (
           <p className="py-10 text-center font-mono text-sm text-st-ink-2">
-            Type letters A–Z or digits 0–9 above to preview your banners.
+            {copy.emptyWordHint}
           </p>
         ) : (
           <div className="mt-4 flex flex-wrap items-end justify-center gap-3 py-2">
@@ -329,13 +338,13 @@ export function MinecraftBannerLetters() {
                     bgColor={bgColor}
                     layers={layers}
                     className="h-32 w-16"
-                    title={`Minecraft banner for ${ch === ' ' ? 'space' : ch}`}
+                    title={`Minecraft banner for ${ch === ' ' ? copy.spaceLabel : ch}`}
                   />
                   <span className="mt-1.5 font-mono text-xs font-bold text-st-ink group-hover:text-st-accent-text">
-                    {ch === ' ' ? 'SPACE' : ch}
+                    {ch === ' ' ? copy.spaceLabel : ch}
                   </span>
                   <span className="font-mono text-[10px] text-st-ink-2">
-                    {layers.length} {layers.length === 1 ? 'step' : 'steps'}
+                    {copy.stepUnit(layers.length)}
                   </span>
                 </button>
               );
@@ -350,15 +359,14 @@ export function MinecraftBannerLetters() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-mono text-xs uppercase text-st-accent-text">
-                Loom crafting steps
+                {copy.loomStepsEyebrow}
               </p>
               <h3 className="mt-1 text-xl font-bold text-st-ink">
-                Letter &ldquo;{activeChar === ' ' ? 'SPACE' : activeChar}&rdquo; · {activeLayers.length} Loom{' '}
-                {activeLayers.length === 1 ? 'step' : 'steps'}
+                {copy.letterHeading(activeChar === ' ' ? copy.spaceLabel : activeChar, activeLayers.length)}
               </h3>
             </div>
             <span className="rounded-full border border-st-line bg-st-surface px-3 py-1.5 text-sm text-st-ink-2">
-              Base: {DYE_BY_ID[bgColor].name} Banner
+              {copy.baseBadge(dyeNames[bgColor])}
             </span>
           </div>
 
@@ -366,11 +374,11 @@ export function MinecraftBannerLetters() {
             <li className="flex items-center gap-3 border border-st-line bg-st-sunken p-2.5">
               <BannerSvg bgColor={bgColor} layers={[]} className="h-16 w-8 shrink-0" />
               <div className="min-w-0">
-                <p className="font-mono text-[11px] text-st-accent-text">STEP 0 · BASE</p>
+                <p className="font-mono text-[11px] text-st-accent-text">{copy.step0Base}</p>
                 <p className="text-xs font-bold text-st-ink">
-                  {DYE_BY_ID[bgColor].name} Banner
+                  {copy.baseBannerLabel(dyeNames[bgColor])}
                 </p>
-                <p className="text-[11px] text-st-ink-2">6 Wool + 1 Stick</p>
+                <p className="text-[11px] text-st-ink-2">{copy.baseRecipe}</p>
               </div>
             </li>
             {activeLayers.map((layer, index) => (
@@ -385,13 +393,13 @@ export function MinecraftBannerLetters() {
                 />
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] text-st-accent-text">
-                    STEP {index + 1}
+                    {copy.stepPrefix} {index + 1}
                   </p>
                   <p className="truncate text-xs font-bold text-st-ink" title={layer.loomName}>
                     {layer.shortLabel}
                   </p>
                   <p className="truncate text-[11px] text-st-ink-2" title={layer.loomName}>
-                    {DYE_BY_ID[layer.color].name} Dye · {layer.loomName.split(' (')[0]}
+                    {dyeNames[layer.color]} {copy.dyeSuffix} · {layer.loomName.split(' (')[0]}
                   </p>
                 </div>
               </li>
@@ -402,7 +410,7 @@ export function MinecraftBannerLetters() {
           <div className="mt-5 border-t border-st-line pt-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-xs uppercase text-st-ink">
-                Java Edition /give command
+                {copy.javaGiveLabel}
               </p>
               <div className="flex gap-1.5 font-mono text-[11px]">
                 {(['1.20.5+', 'legacy'] as const).map((fmt) => (
@@ -431,7 +439,7 @@ export function MinecraftBannerLetters() {
                 onClick={() => copyText(activeCommand, 'single-cmd')}
                 className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover shrink-0 cursor-pointer px-3 py-2 text-xs"
               >
-                {copiedKey === 'single-cmd' ? '✓ Copied' : 'Copy /give'}
+                {copiedKey === 'single-cmd' ? copy.copied : copy.copyGive}
               </button>
             </div>
           </div>
@@ -440,22 +448,22 @@ export function MinecraftBannerLetters() {
         {/* Survival Materials Summary */}
         <div className="rounded-2xl border border-st-line bg-st-surface p-4 sm:p-5">
           <p className="font-mono text-xs uppercase text-st-accent-text">
-            survival shopping list
+            {copy.materialsEyebrow}
           </p>
           <h3 className="mt-1 text-xl font-bold text-st-ink">
-            Materials for &ldquo;{normalizedWord || '—'}&rdquo;
+            {copy.materialsHeading(normalizedWord || '—')}
           </h3>
           <dl className="mt-4 space-y-2.5 text-sm">
             <div className="flex items-center justify-between border-b border-st-line pb-2">
-              <dt className="text-st-ink-2">Base banners ({DYE_BY_ID[bgColor].name})</dt>
+              <dt className="text-st-ink-2">{copy.baseBannersRow(dyeNames[bgColor])}</dt>
               <dd className="font-mono font-bold text-st-ink">{materials.bannerCount}</dd>
             </div>
             <div className="flex items-center justify-between border-b border-st-line pb-2">
-              <dt className="text-st-ink-2">{DYE_BY_ID[bgColor].name} Wool</dt>
+              <dt className="text-st-ink-2">{copy.woolRow(dyeNames[bgColor])}</dt>
               <dd className="font-mono font-bold text-st-ink">{materials.woolCount}</dd>
             </div>
             <div className="flex items-center justify-between border-b border-st-line pb-2">
-              <dt className="text-st-ink-2">Sticks</dt>
+              <dt className="text-st-ink-2">{copy.sticksRow}</dt>
               <dd className="font-mono font-bold text-st-ink">{materials.stickCount}</dd>
             </div>
             {materials.dyeCounts.map((dye) => (
@@ -466,20 +474,18 @@ export function MinecraftBannerLetters() {
                     style={{ backgroundColor: dye.hex }}
                     aria-hidden="true"
                   />
-                  {dye.name} Dye
+                  {dyeNames[dye.color]} {copy.dyeSuffix}
                 </dt>
                 <dd className="font-mono font-bold text-st-accent-text">{dye.count}</dd>
               </div>
             ))}
             <div className="flex items-center justify-between pt-1">
-              <dt className="text-st-ink-2">Total Loom steps</dt>
+              <dt className="text-st-ink-2">{copy.totalStepsRow}</dt>
               <dd className="font-mono font-bold text-st-ink">{materials.totalSteps}</dd>
             </div>
           </dl>
           <p className="mt-4 text-xs leading-5 text-st-ink-2">
-            Tip: To duplicate any finished letter banner in Survival, combine it
-            with a blank {DYE_BY_ID[bgColor].name} banner on a Crafting Table —
-            zero extra dyes needed.
+            {copy.duplicateTip(dyeNames[bgColor])}
           </p>
         </div>
       </div>
@@ -489,14 +495,14 @@ export function MinecraftBannerLetters() {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="font-mono text-xs uppercase text-st-accent-text">
-              full survival alphabet
+              {copy.alphabetEyebrow}
             </p>
             <h3 className="mt-1 text-xl font-bold text-st-ink">
-              All 26 letters (A–Z) &amp; numbers (0–9)
+              {copy.alphabetHeading}
             </h3>
           </div>
           <p className="font-mono text-xs text-st-ink-2">
-            Click any character to inspect its Loom steps
+            {copy.alphabetHint}
           </p>
         </div>
 

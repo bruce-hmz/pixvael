@@ -89,6 +89,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
       links: [
         { href: getLocalizedPath('', locale), label: f.links.home },
         { href: getLocalizedPath('/pixel-art-editor', locale), label: f.links.editor },
+        { href: getLocalizedPath('/pixel-art-templates', locale), label: f.links.pixelTemplates },
         { href: getLocalizedPath('/pixel-art-converter', locale), label: f.links.converter },
         ...(locale === 'en'
           ? [
@@ -120,6 +121,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
       heading: f.groupCrafts,
       links: [
         { href: getLocalizedPath('/perler-bead-pattern-maker', locale), label: f.links.perler },
+        { href: getLocalizedPath('/perler-bead-patterns', locale), label: f.links.perlerPatterns },
         { href: getLocalizedPath('/kandi-pattern-maker', locale), label: f.links.kandi },
         ...(locale === 'en'
           ? [

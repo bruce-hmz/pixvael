@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   PIXVAEL_EVENTS,
@@ -8,6 +9,8 @@ import {
   type PixvaelEventName,
 } from '@/lib/analytics';
 import { cropFingerprint, cropRect, DEFAULT_CROP, type CropState } from '@/lib/crop';
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
+import { MINECRAFT_CONVERTER_COPY } from '@/lib/tool-i18n';
 import { PALETTES, getPalette } from '@/lib/palettes';
 import {
   MINECRAFT_CANONICAL_BLOCKS,
@@ -95,6 +98,7 @@ type Props = {
   inputId?: string;
   // 带参跳转:URL ?width= 传入的初始网格宽度(16-128)。合法值直接采用,否则回落默认 48。
   defaultMinecraftGridWidth?: number;
+  locale?: Locale;
 };
 
 type ConverterPreview = {
@@ -168,7 +172,9 @@ export function PixelConverter({
   minecraftTool = 'planner',
   inputId = 'pixvael-image-input',
   defaultMinecraftGridWidth,
+  locale = 'en',
 }: Props) {
+  const copy = MINECRAFT_CONVERTER_COPY[locale] ?? MINECRAFT_CONVERTER_COPY.en;
   const isMinecraftMode = mode === 'minecraft';
   const [restoredMinecraftMode, setRestoredMinecraftMode] = useState<'pixel_art' | 'map_art' | null>(null);
   const isMinecraftMaker = isMinecraftMode && minecraftTool === 'maker';
@@ -1728,34 +1734,34 @@ export function PixelConverter({
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
             {isMinecraftMapArt
-              ? '/ minecraft map art generator'
+              ? copy.eyebrows.mapArt
               : isMinecraftGenerator
-              ? '/ minecraft pixel art generator'
+              ? copy.eyebrows.generator
               : isMinecraftMaker
-              ? '/ minecraft block editor'
+              ? copy.eyebrows.maker
               : isMinecraftConverter
-                ? '/ minecraft conversion lab'
+                ? copy.eyebrows.converter
                 : isMinecraftMode
-                  ? '/ minecraft build planner'
-                  : '/ open tool'}
+                  ? copy.eyebrows.planner
+                  : copy.eyebrows.pixel}
           </p>
           <h2 className="mt-2 text-2xl font-bold text-st-ink">
             {isMinecraftMapArt
-              ? 'Create a 128 × 128 Java map art plan with native exports.'
+              ? copy.headings.mapArt
               : isMinecraftGenerator
-              ? 'Generate from an image, edit any block, export a .schematic to paste in game.'
+              ? copy.headings.generator
               : isMinecraftMaker
-                ? 'Generate a base, repaint blocks, and export the finished blueprint.'
+                ? copy.headings.maker
                 : isMinecraftConverter
-                  ? 'Compare four build sizes, then open the next tool with the winning plan.'
+                  ? copy.headings.converter
                   : isMinecraftMode
-                    ? 'Set the build grid, count blocks, and keep the section plan moving.'
-                    : 'Drop an image, tune the blocks, export PNG.'}
+                    ? copy.headings.planner
+                    : copy.headings.pixel}
           </h2>
         </div>
         <div className="grid grid-cols-2 gap-2 text-xs sm:text-right">
-          <span className="rounded-full border border-st-line bg-st-surface px-3 py-1.5 text-sm text-st-ink-2">local canvas</span>
-          <span className="rounded-full border border-st-line bg-st-surface px-3 py-1.5 text-sm text-st-ink-2">no upload</span>
+          <span className="rounded-full border border-st-line bg-st-surface px-3 py-1.5 text-sm text-st-ink-2">{copy.badgeLocal}</span>
+          <span className="rounded-full border border-st-line bg-st-surface px-3 py-1.5 text-sm text-st-ink-2">{copy.badgeNoUpload}</span>
         </div>
       </div>
 
@@ -1810,31 +1816,35 @@ export function PixelConverter({
                 ))}
               </span>
               <span className="font-pixel text-lg leading-relaxed text-st-ink sm:text-2xl">
-                {isMinecraftMapArt ? 'Choose an image for map art' : isMinecraftMode ? 'Choose a build image' : 'Upload image'}
+                {isMinecraftMapArt
+                  ? copy.uploadTitleMapArt
+                  : isMinecraftMode
+                    ? copy.uploadTitleMinecraft
+                    : copy.uploadTitlePixel}
               </span>
               <span className="mt-3 max-w-md text-sm leading-6 text-st-ink-2 sm:text-base">
                 {isMinecraftMode
                   ? isMinecraftMapArt
-                    ? 'Drop a clear JPG, PNG, or WebP. Pixvael crops it to a square 128 × 128 Java map canvas locally.'
-                    : 'Drop a clear JPG, PNG, or WebP. Pixvael will map it to Minecraft blocks and build a material list locally.'
-                  : 'Drop a JPG, PNG, or WebP here. The conversion runs in your browser, so the source image stays on your machine.'}
+                    ? copy.uploadDescMapArt
+                    : copy.uploadDescMinecraft
+                  : copy.uploadDescPixel}
               </span>
-              <span className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover mt-6 text-sm">Choose file</span>
+              <span className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover mt-6 text-sm">{copy.chooseFile}</span>
             </button>
 
             {isMinecraftMode && !isMinecraftMapArt && (
               <div
-                aria-label="Build settings"
+                aria-label={copy.buildSettingsAria}
                 className="flex flex-col justify-between gap-4 border border-st-line bg-st-sunken p-4"
               >
                 <div className="space-y-4">
                   <div>
                     <div className="flex items-center justify-between font-mono text-xs">
                       <label htmlFor="preupload-mc-width" className="uppercase text-st-ink">
-                        Build width
+                        {copy.buildWidth}
                       </label>
                       <span className="text-st-accent-text">
-                        {targetBlocksAcross} blocks
+                        {copy.blocksUnit(targetBlocksAcross)}
                       </span>
                     </div>
                     <input
@@ -1868,20 +1878,20 @@ export function PixelConverter({
 
                   <div>
                     <div className="flex items-center justify-between font-mono text-xs">
-                      <span className="uppercase text-st-ink">Block palette</span>
+                      <span className="uppercase text-st-ink">{copy.blockPalette}</span>
                       <span className="text-st-accent-text">
-                        {versionBlocks.length} blocks
+                        {copy.blocksUnit(versionBlocks.length)}
                       </span>
                     </div>
                     <div className="mt-2 grid grid-cols-1 gap-2">
                       <select
                         value={edition}
                         onChange={(event) => setEdition(event.target.value as 'java' | 'bedrock')}
-                        aria-label="Minecraft edition"
+                        aria-label={copy.editionAria}
                         className="rounded-lg border border-st-line bg-st-surface text-st-ink focus-visible:border-st-accent focus-visible:outline-none w-full px-2.5 py-1.5 text-xs"
                       >
-                        <option value="java">Java Edition</option>
-                        <option value="bedrock">Bedrock Edition</option>
+                        <option value="java">{copy.javaEdition}</option>
+                        <option value="bedrock" disabled={isMinecraftMapArt}>{copy.bedrockEdition}</option>
                       </select>
                       <select
                         value={blockVersion}
@@ -1890,7 +1900,7 @@ export function PixelConverter({
                             setBlockVersion(event.target.value);
                           }
                         }}
-                        aria-label="Filter blocks by Minecraft version"
+                        aria-label={copy.versionAria}
                         className="rounded-lg border border-st-line bg-st-surface text-st-ink focus-visible:border-st-accent focus-visible:outline-none w-full px-2.5 py-1.5 text-xs"
                       >
                         {MINECRAFT_VERSIONS.map((version) => (
@@ -1911,15 +1921,15 @@ export function PixelConverter({
                     />
                     <span className="leading-5 text-st-ink-2">
                       <span className="block font-mono text-st-ink">
-                        Survival blocks only
+                        {copy.survivalOnlyTitle}
                       </span>
-                      Wool, oak planks, stone &amp; sandstone ({survivalOnly ? versionBlocks.length : 19} easy-to-farm blocks).
+                      {copy.survivalOnlyPreDesc(survivalOnly ? versionBlocks.length : 19)}
                     </span>
                   </label>
                 </div>
 
                 <p className="border-t border-st-line pt-3 font-mono text-[11px] leading-5 text-st-ink-2">
-                  Includes block-by-block editor, survival stacks &amp; native .litematic / .mcstructure / .schematic export.
+                  {copy.preuploadFooter}
                 </p>
               </div>
             )}
@@ -1928,10 +1938,10 @@ export function PixelConverter({
           <div className="mt-4 border border-st-line bg-st-sunken p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
               <span className="uppercase text-st-accent-text">
-                Try a template — click to load instantly
+                {copy.tryTemplate}
               </span>
               <span className="text-st-ink-2">
-                No file needed · runs locally
+                {copy.noFileNeeded}
               </span>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -1953,7 +1963,7 @@ export function PixelConverter({
                     className="h-20 w-full object-cover transition-transform duration-200 group-hover:scale-105"
                   />
                   <span className="block truncate px-2.5 py-2 font-mono text-xs text-st-ink group-hover:text-st-accent-text">
-                    {sample.label}
+                    {copy.samples[sample.id]}
                   </span>
                 </button>
               ))}
@@ -1971,17 +1981,17 @@ export function PixelConverter({
           <div className="rounded-2xl border border-st-line bg-st-surface overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-st-line bg-st-sunken px-4 py-3">
               <p className="font-mono text-xs uppercase text-st-ink-2">
-                preview / {imageSize}
-                {isRestoredImage ? ' / session restored' : ''}
+                {copy.previewPrefix} / {imageSize}
+                {isRestoredImage ? ` / ${copy.sessionRestored}` : ''}
               </p>
               <p
                 className="font-mono text-xs text-st-accent-text"
                 aria-live="polite"
               >
                 {isRendering
-                  ? 'rendering...'
+                  ? copy.rendering
                   : isMinecraftMode && minecraftGrid
-                  ? `${minecraftGrid.columns} x ${minecraftGrid.rows} blocks`
+                  ? copy.blocksDims(minecraftGrid.columns, minecraftGrid.rows)
                   : `${pixelSize}px blocks`}
               </p>
             </div>
@@ -2035,15 +2045,17 @@ export function PixelConverter({
                           X {hoveredCell.column + 1} / Y {hoveredCell.row + 1}
                         </span>{' '}
                         · {hoveredBlock.name} ·{' '}
-                        {completedCells.has(hoveredCell.index) ? 'complete' : 'not built'}
+                        {completedCells.has(hoveredCell.index) ? copy.cellComplete : copy.cellNotBuilt}
                       </>
                     ) : (
-                      'Hover, tap, or use arrow keys to inspect. Click, Enter, or Space marks a block complete.'
+                      copy.gridIdleHint
                     )}
                   </p>
                   <p className="text-st-ink-2">
-                    {completedCells.size.toLocaleString()} /{' '}
-                    {(minecraftGrid.columns * minecraftGrid.rows).toLocaleString()} complete
+                    {copy.progressSummary(
+                      completedCells.size,
+                      minecraftGrid.columns * minecraftGrid.rows,
+                    )}
                   </p>
                 </div>
               )}
@@ -2052,19 +2064,19 @@ export function PixelConverter({
 
           <aside className="rounded-2xl border border-st-line bg-st-surface flex flex-col gap-5 p-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">controls</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">{copy.controlsLabel}</p>
               <p className="mt-2 text-sm leading-6 text-st-ink-2">
                 {isMinecraftMapArt
-                  ? 'Crop the square framing, inspect the Java map palette, then export the 128 × 128 flat footprint.'
+                  ? copy.controlDesc.mapArt
                   : isMinecraftGenerator
-                  ? 'Set the width and block version, repaint any cell that misses, then export the .schematic, blueprint, and material list.'
+                  ? copy.controlDesc.generator
                   : isMinecraftMaker
-                  ? 'Choose the canvas width, then repaint the cells that do not match the build you want.'
+                  ? copy.controlDesc.maker
                   : isMinecraftConverter
-                    ? 'Compare four generated sizes below, then open the maker if a result needs cleanup or the planner if it is ready.'
+                    ? copy.controlDesc.converter
                   : isMinecraftMode
-                  ? 'Choose the build width. Height, block colors, and material counts update automatically, and you can jump to the other Minecraft tools when needed.'
-                  : 'Push the block size for chunkier art, then limit the palette for a stronger retro read.'}
+                  ? copy.controlDesc.planner
+                  : copy.controlDesc.pixel}
               </p>
             </div>
 
@@ -2143,9 +2155,9 @@ export function PixelConverter({
                 ) : (
                   <label className="block">
                     <span className="flex items-center justify-between gap-4 font-mono text-sm text-st-ink">
-                      <span>Build width</span>
+                      <span>{copy.buildWidth}</span>
                       <span className="text-st-accent-text">
-                        {targetBlocksAcross} blocks
+                        {copy.blocksUnit(targetBlocksAcross)}
                       </span>
                     </span>
                     <input
@@ -2170,17 +2182,17 @@ export function PixelConverter({
                 <div className="border border-st-line bg-st-sunken p-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="font-mono text-sm text-st-ink">
-                      Block palette
+                      {copy.blockPalette}
                     </p>
                     <div className="flex gap-2">
                       <select
                         value={edition}
                         onChange={(event) => setEdition(event.target.value as 'java' | 'bedrock')}
-                        aria-label="Minecraft edition"
+                        aria-label={copy.editionAria}
                         className="rounded-lg border border-st-line bg-st-surface text-st-ink focus-visible:border-st-accent focus-visible:outline-none px-2 py-1.5 text-xs"
                       >
-                        <option value="java">Java Edition</option>
-                        <option value="bedrock" disabled={isMinecraftMapArt}>Bedrock Edition</option>
+                        <option value="java">{copy.javaEdition}</option>
+                        <option value="bedrock" disabled={isMinecraftMapArt}>{copy.bedrockEdition}</option>
                       </select>
                       <select
                         value={blockVersion}
@@ -2189,7 +2201,7 @@ export function PixelConverter({
                             setBlockVersion(event.target.value);
                           }
                         }}
-                        aria-label="Filter blocks by Minecraft version"
+                        aria-label={copy.versionAria}
                         className="rounded-lg border border-st-line bg-st-surface text-st-ink focus-visible:border-st-accent focus-visible:outline-none px-2 py-1.5 text-xs"
                       >
                         {MINECRAFT_VERSIONS.map((version) => (
@@ -2202,10 +2214,10 @@ export function PixelConverter({
                   </div>
                   <p className="mt-2 text-xs leading-5 text-st-ink-2">
                     {isMinecraftMapArt
-                      ? 'Java map palette: wool and terracotta colors with a fixed flat-map canvas.'
+                      ? copy.paletteDescMapArt
                       : survivalOnly
-                        ? `${versionBlocks.length} easy survival blocks (wool, oak planks, stone, sandstone).`
-                        : `${versionBlocks.length} wool, terracotta, concrete, and stone colors. Older versions keep every color buildable by shifting to wool and terracotta.`}
+                        ? copy.paletteDescSurvival(versionBlocks.length)
+                        : copy.paletteDescFull(versionBlocks.length)}
                   </p>
                   {!isMinecraftMapArt && (
                     <label className="mt-3 flex cursor-pointer items-center gap-2.5 border-t border-st-line pt-2.5 text-xs text-st-ink-2">
@@ -2217,9 +2229,9 @@ export function PixelConverter({
                       />
                       <span>
                         <strong className="font-mono text-st-ink">
-                          Survival blocks only
+                          {copy.survivalOnlyTitle}
                         </strong>{' '}
-                        (skip concrete, terracotta &amp; deepslate)
+                        {copy.survivalOnlySkipHint}
                       </span>
                     </label>
                   )}
@@ -2246,9 +2258,9 @@ export function PixelConverter({
                   />
                   <span className="text-sm leading-6 text-st-ink-2">
                     <span className="block font-mono text-st-ink">
-                      Show build grid
+                      {copy.showBuildGrid}
                     </span>
-                    Every eighth line is brighter for easier counting.
+                    {copy.showBuildGridHint}
                   </span>
                 </label>
 
@@ -2257,14 +2269,17 @@ export function PixelConverter({
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <span>
                         <span className="block font-mono text-sm text-st-ink">
-                          Build section
+                          {copy.buildSection}
                         </span>
                         <span className="mt-1 block text-xs text-st-ink-2">
-                          Zone {activeSectionIndex + 1} of {sectionCount} · X{' '}
-                          {activeSectionColumn * sectionSize + 1}–
-                          {Math.min((activeSectionColumn + 1) * sectionSize, minecraftGrid.columns)} · Y{' '}
-                          {activeSectionRow * sectionSize + 1}–
-                          {Math.min((activeSectionRow + 1) * sectionSize, minecraftGrid.rows)}
+                          {copy.zoneLabel(
+                            activeSectionIndex + 1,
+                            sectionCount,
+                            activeSectionColumn * sectionSize + 1,
+                            Math.min((activeSectionColumn + 1) * sectionSize, minecraftGrid.columns),
+                            activeSectionRow * sectionSize + 1,
+                            Math.min((activeSectionRow + 1) * sectionSize, minecraftGrid.rows),
+                          )}
                         </span>
                       </span>
                       <div className="flex border border-st-line-strong font-mono text-xs">
@@ -2291,7 +2306,7 @@ export function PixelConverter({
                     <div className="mt-3 grid grid-cols-[44px_1fr_44px] items-center gap-2">
                       <button
                         type="button"
-                        aria-label="Previous build section"
+                        aria-label={copy.prevSectionAria}
                         disabled={activeSectionIndex === 0}
                         onClick={() => setActiveSectionIndex((index) => Math.max(0, index - 1))}
                         className="min-h-10 border border-st-line-strong font-mono text-st-ink hover:border-st-accent disabled:cursor-not-allowed disabled:opacity-35"
@@ -2306,7 +2321,7 @@ export function PixelConverter({
                       </div>
                       <button
                         type="button"
-                        aria-label="Next build section"
+                        aria-label={copy.nextSectionAria}
                         disabled={activeSectionIndex >= sectionCount - 1}
                         onClick={() =>
                           setActiveSectionIndex((index) => Math.min(sectionCount - 1, index + 1))
@@ -2322,9 +2337,9 @@ export function PixelConverter({
                 <div className="flex items-center justify-between gap-3 border border-st-line bg-st-sunken p-3">
                   <span className="text-sm leading-5 text-st-ink-2">
                     <span className="block font-mono text-st-ink">
-                      Build progress
+                      {copy.buildProgress}
                     </span>
-                    Saved locally for this image and grid size.
+                    {copy.buildProgressHint}
                   </span>
                   <button
                     type="button"
@@ -2332,7 +2347,7 @@ export function PixelConverter({
                     disabled={completedCells.size === 0}
                     className="shrink-0 border border-st-line-strong px-3 py-2 font-mono text-xs text-st-ink transition-colors hover:border-st-accent hover:text-st-accent-text disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    Clear
+                    {copy.clear}
                   </button>
                 </div>
               </>
@@ -2406,7 +2421,7 @@ export function PixelConverter({
                 disabled={isRendering}
                 className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover text-sm disabled:cursor-wait disabled:opacity-50"
               >
-                Download PNG
+                {copy.downloadPng}
               </button>
               {isMinecraftMode && (
                 <>
@@ -2416,7 +2431,7 @@ export function PixelConverter({
                     disabled={isRendering}
                     className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover text-sm disabled:cursor-wait disabled:opacity-50"
                   >
-                    Download blueprint PNG
+                    {copy.downloadBlueprintPng}
                   </button>
                   <button
                     type="button"
@@ -2424,20 +2439,20 @@ export function PixelConverter({
                     disabled={isRendering}
                     className="inline-flex min-h-11 items-center justify-center rounded-xl border border-st-line bg-st-surface px-4 py-2.5 text-sm font-semibold text-st-ink transition-colors hover:border-st-accent text-sm disabled:cursor-wait disabled:opacity-50"
                   >
-                    Download materials CSV
+                    {copy.downloadMaterialsCsv}
                   </button>
                   <div className="border border-st-line bg-st-sunken p-3 sm:col-span-2 lg:col-span-1">
                     <p className="font-mono text-sm text-st-ink">
-                      Export .schematic
+                      {copy.exportSchematicTitle}
                     </p>
                     <p className="mt-1 text-xs leading-5 text-st-ink-2">
-                      Paste with WorldEdit, or convert in Litematica.
+                      {copy.exportSchematicHint}
                     </p>
                     <div className="mt-2 grid grid-cols-2 border border-st-line-strong font-mono text-xs">
                       {(
                         [
-                          { id: 'vertical', label: 'Vertical mural' },
-                          { id: 'flat', label: 'Flat map art' },
+                          { id: 'vertical', label: copy.verticalMural },
+                          { id: 'flat', label: copy.flatMapArt },
                         ] as const
                       ).map((option) => (
                         <button
@@ -2462,7 +2477,7 @@ export function PixelConverter({
                       disabled={isRendering}
                       className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover mt-2 w-full text-sm disabled:cursor-wait disabled:opacity-50"
                     >
-                      Download .schematic
+                      {copy.downloadSchematic}
                     </button>
                     <button
                       type="button"
@@ -2470,7 +2485,7 @@ export function PixelConverter({
                       disabled={isRendering}
                       className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover mt-2 w-full text-sm disabled:cursor-wait disabled:opacity-50"
                     >
-                      Download .litematic
+                      {copy.downloadLitematic}
                     </button>
                     {!isMinecraftMapArt && (
                       <button
@@ -2479,7 +2494,7 @@ export function PixelConverter({
                         disabled={isRendering || edition !== 'bedrock'}
                         className="inline-flex min-h-11 items-center justify-center rounded-xl border border-st-line bg-st-surface px-4 py-2.5 text-sm font-semibold text-st-ink transition-colors hover:border-st-accent mt-2 w-full text-sm disabled:cursor-wait disabled:opacity-50"
                       >
-                        Download .mcstructure (Bedrock)
+                        {copy.downloadMcstructure}
                       </button>
                     )}
                   </div>
@@ -2490,18 +2505,17 @@ export function PixelConverter({
                 onClick={() => fileInputRef.current?.click()}
                 className="inline-flex min-h-11 items-center justify-center rounded-xl border border-st-line bg-st-surface px-4 py-2.5 text-sm font-semibold text-st-ink transition-colors hover:border-st-accent text-sm"
               >
-                New image
+                {copy.newImage}
               </button>
             </div>
 
             {isMinecraftMode && (
               <div className="border border-st-line bg-st-sunken p-3">
                 <p className="font-mono text-sm text-st-ink">
-                  Project
+                  {copy.projectTitle}
                 </p>
                 <p className="mt-1 text-xs leading-5 text-st-ink-2">
-                  Save the source image, edits, and build progress to a file,
-                  then reopen it here any time.
+                  {copy.projectHint}
                 </p>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   <button
@@ -2510,14 +2524,14 @@ export function PixelConverter({
                     disabled={isRendering || !minecraftGrid}
                     className="inline-flex min-h-11 items-center justify-center rounded-xl border border-st-line bg-st-surface px-4 py-2.5 text-sm font-semibold text-st-ink transition-colors hover:border-st-accent text-xs disabled:cursor-wait disabled:opacity-50"
                   >
-                    Save project
+                    {copy.saveProject}
                   </button>
                   <button
                     type="button"
                     onClick={() => projectInputRef.current?.click()}
                     className="inline-flex min-h-11 items-center justify-center rounded-xl border border-st-line bg-st-surface px-4 py-2.5 text-sm font-semibold text-st-ink transition-colors hover:border-st-accent text-xs"
                   >
-                    Open project
+                    {copy.openProject}
                   </button>
                 </div>
               </div>
@@ -2595,18 +2609,18 @@ export function PixelConverter({
                 Selected plan: {targetBlocksAcross} blocks — open it in the next
                 tool (your source image carries over in this browser tab).
               </p>
-              <a
+              <Link
                 href={`/minecraft-pixel-art?width=${targetBlocksAcross}`}
                 className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover text-sm"
               >
                 Open in build planner
-              </a>
-              <a
-                href={`/minecraft-pixel-art-generator?width=${targetBlocksAcross}`}
+              </Link>
+              <Link
+                href={`${getLocalizedPath('/minecraft-pixel-art-generator', locale)}?width=${targetBlocksAcross}`}
                 className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover text-sm"
               >
                 Refine blocks in generator
-              </a>
+              </Link>
             </div>
             </>
           )}
@@ -2618,15 +2632,20 @@ export function PixelConverter({
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-                {supportsBlockEditor ? 'block editor' : 'section build mode'}
+                {supportsBlockEditor ? copy.blockEditorLabel : copy.sectionBuildModeLabel}
               </p>
               <h3 className="mt-2 text-xl font-bold text-st-ink">
-                Zone {activeSectionIndex + 1} · X {sectionStartColumn + 1}–{sectionEndColumn} · Y{' '}
-                {sectionStartRow + 1}–{sectionEndRow}
+                {copy.zoneBannerHeading(
+                  activeSectionIndex + 1,
+                  sectionStartColumn + 1,
+                  sectionEndColumn,
+                  sectionStartRow + 1,
+                  sectionEndRow,
+                )}
               </h3>
             </div>
             <p className="font-mono text-sm text-st-accent-text">
-              {activeSectionCompleted} / {activeSectionCells.length} built
+              {copy.zoneBuiltCount(activeSectionCompleted, activeSectionCells.length)}
             </p>
           </div>
 
@@ -2635,10 +2654,10 @@ export function PixelConverter({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="font-mono text-sm text-st-ink">
-                    Editor tools
+                    {copy.editorToolsTitle}
                   </p>
                   <p className="mt-1 text-xs text-st-ink-2">
-                    Paint replaces a block. Pick samples a cell. Restore returns it to the generated color.
+                    {copy.editorToolsHint}
                   </p>
                 </div>
                 <div className="text-right font-mono text-xs">
@@ -2646,7 +2665,7 @@ export function PixelConverter({
                     {minecraftEditorBlocks.find((block) => block.id === selectedBlockId)?.name}
                   </p>
                   <p className="mt-1 text-st-ink-2">
-                    {editedCellCount} edited · saved locally
+                    {copy.editedSavedCount(editedCellCount)}
                   </p>
                 </div>
               </div>
@@ -2664,7 +2683,7 @@ export function PixelConverter({
                           : 'text-st-ink-2 hover:text-st-ink'
                       }`}
                     >
-                      {tool}
+                      {copy.tools[tool]}
                     </button>
                   ))}
                 </div>
@@ -2675,7 +2694,7 @@ export function PixelConverter({
                     disabled={editHistoryIndex <= 0}
                     className="min-h-10 border-b border-r border-st-line-strong px-3 font-mono text-xs text-st-ink disabled:opacity-35"
                   >
-                    Undo
+                    {copy.undo}
                   </button>
                   <button
                     type="button"
@@ -2683,7 +2702,7 @@ export function PixelConverter({
                     disabled={editHistoryIndex >= editHistory.length - 1}
                     className="min-h-10 border-b border-r border-st-line-strong px-3 font-mono text-xs text-st-ink disabled:opacity-35"
                   >
-                    Redo
+                    {copy.redo}
                   </button>
                   <button
                     type="button"
@@ -2691,7 +2710,7 @@ export function PixelConverter({
                     disabled={editedCellCount === 0}
                     className="min-h-10 border-b border-r border-st-line-strong px-3 font-mono text-xs text-st-ink disabled:opacity-35"
                   >
-                    Reset
+                    {copy.reset}
                   </button>
                 </div>
               </div>
@@ -2759,10 +2778,10 @@ export function PixelConverter({
             <aside className="border border-st-line bg-st-sunken p-3">
               <div className="flex items-center justify-between gap-3">
                 <p className="font-mono text-sm text-st-ink">
-                  Zone materials
+                  {copy.zoneMaterials}
                 </p>
                 <span className="font-mono text-xs text-st-ink-2">
-                  {activeSectionCells.length} blocks
+                  {copy.blocksUnit(activeSectionCells.length)}
                 </span>
               </div>
               <div className="mt-3 grid max-h-64 overflow-y-auto border-l border-t border-st-line">
@@ -2790,21 +2809,21 @@ export function PixelConverter({
                   onClick={toggleActiveSection}
                   className="inline-flex min-h-11 items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover text-xs"
                 >
-                  {activeSectionIsComplete ? 'Undo section' : 'Complete section'}
+                  {activeSectionIsComplete ? copy.undoSection : copy.completeSection}
                 </button>
                 <button
                   type="button"
                   onClick={goToNextIncompleteSection}
                   className="inline-flex min-h-11 items-center justify-center rounded-xl border border-st-line bg-st-surface px-4 py-2.5 text-sm font-semibold text-st-ink transition-colors hover:border-st-accent text-xs"
                 >
-                  Next unfinished zone
+                  {copy.nextUnfinishedZone}
                 </button>
                 <button
                   type="button"
                   onClick={downloadActiveSectionBlueprint}
                   className="inline-flex min-h-11 items-center justify-center rounded-xl border border-st-line bg-st-surface px-4 py-2.5 text-sm font-semibold text-st-ink transition-colors hover:border-st-accent text-xs"
                 >
-                  Download this zone
+                  {copy.downloadThisZone}
                 </button>
               </div>
             </aside>
@@ -2816,35 +2835,35 @@ export function PixelConverter({
         <section className="border-t border-st-line bg-st-sunken p-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">material list</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">{copy.materialListEyebrow}</p>
               <h3 className="mt-2 text-xl font-bold text-st-ink">
                 {isMinecraftMapArt
                   ? '1 × 1 map · 128 × 128 pixels'
-                  : `${minecraftGrid.columns} x ${minecraftGrid.rows} grid`}
+                  : copy.gridHeadline(minecraftGrid.columns, minecraftGrid.rows)}
               </h3>
             </div>
             <p className="font-mono text-sm text-st-accent-text">
-              {minecraftBlockTotal.toLocaleString()} blocks
+              {copy.blocksUnit(minecraftBlockTotal)}
             </p>
           </div>
           {mapStats && (
             <div className="mt-3 grid gap-2 border border-st-line bg-st-sunken p-3 font-mono text-xs text-st-ink-2 sm:grid-cols-2 lg:grid-cols-3">
               <span>map size 1 × 1</span>
-              <span>Artwork Pixels {mapStats.artworkWidth} × {mapStats.artworkHeight}</span>
-              <span>Build Footprint {mapStats.footprintWidth} × {mapStats.footprintHeight}</span>
-              <span>Non-Air Blocks {minecraftBlockTotal.toLocaleString()}</span>
+              <span>{copy.artworkPixels} {mapStats.artworkWidth} × {mapStats.artworkHeight}</span>
+              <span>{copy.buildFootprint} {mapStats.footprintWidth} × {mapStats.footprintHeight}</span>
+              <span>{copy.nonAirBlocks} {minecraftBlockTotal.toLocaleString()}</span>
               <span>Total Positions {mapStats.totalPositions.toLocaleString()}</span>
-              <span>unique materials {minecraftMaterials.length}</span>
-              <span>estimated stacks {minecraftEstimatedStacks.toLocaleString()}</span>
+              <span>{copy.uniqueMaterials} {minecraftMaterials.length}</span>
+              <span>{copy.estimatedStacks} {minecraftEstimatedStacks.toLocaleString()}</span>
             </div>
           )}
           {!mapStats && (
             <div className="mt-3 grid gap-2 border border-st-line bg-st-sunken p-3 font-mono text-xs text-st-ink-2 sm:grid-cols-2 lg:grid-cols-5">
-              <span>Artwork Pixels {minecraftGrid.columns} × {minecraftGrid.rows}</span>
-              <span>Build Footprint {minecraftGrid.columns} × {minecraftGrid.rows}</span>
-              <span>Non-Air Blocks {minecraftBlockTotal.toLocaleString()}</span>
-              <span>Unique Materials {minecraftMaterials.length}</span>
-              <span>Estimated Stacks {minecraftEstimatedStacks.toLocaleString()}</span>
+              <span>{copy.artworkPixels} {minecraftGrid.columns} × {minecraftGrid.rows}</span>
+              <span>{copy.buildFootprint} {minecraftGrid.columns} × {minecraftGrid.rows}</span>
+              <span>{copy.nonAirBlocks} {minecraftBlockTotal.toLocaleString()}</span>
+              <span>{copy.uniqueMaterials} {minecraftMaterials.length}</span>
+              <span>{copy.estimatedStacks} {minecraftEstimatedStacks.toLocaleString()}</span>
             </div>
           )}
           <div className="mt-4 grid border-l border-t border-st-line sm:grid-cols-2 lg:grid-cols-4">
@@ -2884,7 +2903,7 @@ export function PixelConverter({
             {isMinecraftMode
               ? isMinecraftMapArt
                 ? 'Square crop and map palette update the 128 × 128 canvas.'
-                : 'Grid dimensions update with build width.'
+                : copy.step01
               : 'Grid preview updates instantly.'}
           </p>
           <p>
@@ -2892,28 +2911,27 @@ export function PixelConverter({
             {isMinecraftMode
               ? isMinecraftMapArt
                 ? 'Native exports use the same 128 × 128 flat footprint.'
-                : 'PNG and material CSV are ready to export.'
+                : copy.step02
               : 'PNG export keeps hard pixel edges.'}
           </p>
           <p>
-            <span className="font-mono text-st-accent-text">03</span> Image
-            processing stays on this device.
+            <span className="font-mono text-st-accent-text">03</span> {copy.step03}
           </p>
         </div>
       ) : (
         <div className="border-t border-st-line bg-st-sunken p-4">
           <div className="grid gap-3 text-sm text-st-ink-2 md:grid-cols-3">
             <p>
-              <span className="font-mono text-st-accent-text">input</span>{' '}
+              <span className="font-mono text-st-accent-text">{copy.inputLabel}</span>{' '}
               JPG, PNG, WebP
             </p>
             <p>
-              <span className="font-mono text-st-accent-text">output</span>{' '}
-              crisp PNG
+              <span className="font-mono text-st-accent-text">{copy.outputLabel}</span>{' '}
+              {isMinecraftMode ? copy.crispPng : 'crisp PNG'}
             </p>
             <p>
-              <span className="font-mono text-st-accent-text">privacy</span>{' '}
-              local image processing
+              <span className="font-mono text-st-accent-text">{copy.privacyLabel}</span>{' '}
+              {copy.localProcessing}
             </p>
           </div>
         </div>
@@ -2937,7 +2955,7 @@ export function PixelConverter({
         type="file"
         accept=".json,application/json"
         className="hidden"
-        aria-label="Open a Pixvael project file"
+        aria-label={copy.openProjectAria}
         onChange={(e) => {
           const file = e.target.files?.[0];
           e.target.value = '';

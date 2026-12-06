@@ -108,4 +108,18 @@ describe('PixelConverter 空状态(上传前)', () => {
     });
     expect(screen.getByText('Choose an image for map art')).toBeInTheDocument();
   });
+
+  it('minecraft generator 在 locale="ja" 时渲染日语内部控件', () => {
+    render(
+      <PixelConverter
+        mode="minecraft"
+        minecraftTool="generator"
+        locale="ja"
+      />,
+    );
+    expect(screen.getByText('/ マイクラ ドット絵メーカー')).toBeInTheDocument();
+    expect(screen.getByText('マイクラ建築用の画像を選択')).toBeInTheDocument();
+    expect(screen.getByLabelText('ブロック幅')).toBeInTheDocument();
+    expect(screen.getByLabelText(/サバイバル向けブロックのみ/)).toBeInTheDocument();
+  });
 });

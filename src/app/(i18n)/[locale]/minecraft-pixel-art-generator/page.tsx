@@ -40,6 +40,7 @@ export default async function LocalizedMinecraftGeneratorPage({
           minecraftTool="generator"
           defaultPixelSize={12}
           defaultPaletteId="full"
+          locale={locale}
         />
       }
     />

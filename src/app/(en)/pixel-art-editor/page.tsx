@@ -81,6 +81,7 @@ export const metadata: Metadata = {
     description:
       'Browser-based pixel art drawing canvas with symmetry mode, starter templates, PICO-8 & Game Boy palettes, and watermark-free PNG export.',
     url: pageUrl,
+    siteName: 'Pixvael',
     images: [{ url: '/hero-portrait-v2.jpg', width: 1024, height: 559 }],
   },
   twitter: { card: 'summary_large_image', images: ['/hero-portrait-v2.jpg'] },

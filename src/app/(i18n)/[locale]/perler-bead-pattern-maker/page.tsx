@@ -33,7 +33,7 @@ export default async function LocalizedPerlerPage({
     <LocalizedToolPage
       locale={locale}
       route="/perler-bead-pattern-maker"
-      tool={<CraftPatternStudio mode="perler" />}
+      tool={<CraftPatternStudio mode="perler" locale={locale} />}
     />
   );
 }

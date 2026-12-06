@@ -13,6 +13,7 @@ export const dynamic = 'force-static';
 const ENGLISH_ROUTES = [
   '',
   '/pixel-art-editor',
+  '/pixel-art-templates',
   '/image-to-pixel-art',
   '/minecraft-pixel-art',
   '/minecraft-pixel-art-generator',
@@ -27,6 +28,7 @@ const ENGLISH_ROUTES = [
   '/crochet-tapestry-pattern-maker',
   '/filet-crochet-pattern-maker',
   '/perler-bead-pattern-maker',
+  '/perler-bead-patterns',
   '/kandi-pattern-maker',
   '/spreadsheet-pixel-art',
   '/tutorials',
@@ -39,11 +41,13 @@ const LAST_UPDATED = '2026-12-06';
 
 const HIGH_PRIORITY_ROUTES = new Set([
   '/pixel-art-editor',
+  '/pixel-art-templates',
   '/minecraft-pixel-art-generator',
   '/minecraft-banner-letters',
   '/pixel-art-converter',
   '/image-to-pixel-art',
   '/perler-bead-pattern-maker',
+  '/perler-bead-patterns',
   '/filet-crochet-pattern-maker',
   '/spreadsheet-pixel-art',
   '/kandi-pattern-maker',

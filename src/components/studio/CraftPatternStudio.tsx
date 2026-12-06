@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   PERLER_BEAD_PALETTE,
@@ -10,6 +11,9 @@ import {
   summarizeMaterials,
   type PatternGrid,
 } from '@/lib/craft-patterns';
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
+import { decodeTemplateToPerlerBoard, isTemplateId } from '@/lib/templates';
+import { CRAFT_STUDIO_COPY } from '@/lib/tool-i18n';
 
 type CraftMode = 'crochet' | 'perler';
 
@@ -145,8 +149,15 @@ function downloadBlob(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
+export function CraftPatternStudio({
+  mode,
+  locale = 'en',
+}: {
+  mode: CraftMode;
+  locale?: Locale;
+}) {
   const isPerler = mode === 'perler';
+  const copy = CRAFT_STUDIO_COPY[locale] ?? CRAFT_STUDIO_COPY.en;
 
   const [sourceBuffer, setSourceBuffer] = useState<SourceImageBuffer>(() =>
     buildSampleBuffer(mode),
@@ -167,9 +178,27 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
   const [editOverlay, setEditOverlay] = useState<{ key: string; cells: Int16Array } | null>(null);
   const [copyStatus, setCopyStatus] = useState<string>('');
   const [showAllRows, setShowAllRows] = useState<boolean>(false);
+  const [loadedTemplateId, setLoadedTemplateId] = useState<string | null>(null);
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // 客户端读取 URL ?template= 参数：按 1:1 无损居中铺入 29×29 拼豆板。
+  useEffect(() => {
+    if (!isPerler) return;
+    const tpl = new URLSearchParams(window.location.search).get('template');
+    if (!tpl || !isTemplateId(tpl)) return;
+    const board = decodeTemplateToPerlerBoard(tpl, 29, 29);
+    if (!board) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount 后仅一次的 URL 参数模板载入
+    setSourceBuffer(board);
+    setSourceName(`template-${tpl}.png`);
+    setPerlerPreset('1x1');
+    setTargetWidth(29);
+    setTargetHeight(29);
+    setEditOverlay(null);
+    setLoadedTemplateId(tpl);
+  }, [isPerler]);
 
   const configKey = `${sourceName}|${sourceBuffer.width}x${sourceBuffer.height}|${targetWidth}|${targetHeight}|${lockAspect}|${perlerPreset}|${maxColors}|${dither}|${stitchRatio}`;
 
@@ -469,14 +498,14 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
   return (
     <section
       id="tool"
-      aria-label={isPerler ? 'Perler bead pattern studio' : 'Crochet tapestry pattern studio'}
+      aria-label={isPerler ? copy.studioAriaPerler : 'Crochet tapestry pattern studio'}
       className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]"
     >
       {/* Controls Column */}
       <div className="flex flex-col gap-5 rounded-2xl border border-st-line bg-st-surface p-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-            1. Source image
+            {isPerler ? copy.step1Source : '1. Source image'}
           </p>
           <input
             ref={fileInputRef}
@@ -493,15 +522,22 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
             onClick={() => fileInputRef.current?.click()}
             className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-st-invert px-4 py-2.5 text-sm font-semibold text-st-on-invert transition-opacity hover:opacity-90"
           >
-            Upload image (JPG / PNG / WebP)
+            {isPerler ? copy.uploadBtn : 'Upload image (JPG / PNG / WebP)'}
           </button>
-          <p className="mt-2 truncate text-xs text-st-ink-3">Active: {sourceName}</p>
+          <p className="mt-2 truncate text-xs text-st-ink-3">
+            {isPerler ? `${copy.activePrefix}: ${sourceName}` : `Active: ${sourceName}`}
+          </p>
+          {isPerler && loadedTemplateId && (
+            <p className="mt-1.5 inline-flex items-center rounded-md border border-st-accent/30 bg-st-accent-tint px-2 py-0.5 text-[11px] font-medium text-st-accent-text">
+              {copy.loadedTemplateBadge}
+            </p>
+          )}
         </div>
 
         {isPerler ? (
           <div>
             <label htmlFor="perler-preset" className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-              2. Pegboard layout
+              {copy.step2Pegboard}
             </label>
             <select
               id="perler-preset"
@@ -519,15 +555,15 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
             >
               {PERLER_PRESETS.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.label}
+                  {copy.presets[p.id]}
                 </option>
               ))}
-              <option value="custom">Custom bead grid</option>
+              <option value="custom">{copy.presets.custom}</option>
             </select>
             {perlerPreset === 'custom' && (
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <label className="text-xs text-st-ink-2">
-                  Width ({targetWidth})
+                  {copy.widthLabel} ({targetWidth})
                   <input
                     type="range"
                     min={16}
@@ -538,7 +574,7 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
                   />
                 </label>
                 <label className="text-xs text-st-ink-2">
-                  Height ({targetHeight})
+                  {copy.heightLabel} ({targetHeight})
                   <input
                     type="range"
                     min={16}
@@ -598,8 +634,10 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
 
         <div>
           <label htmlFor="max-colors" className="flex justify-between text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-            <span>3. {isPerler ? 'Max bead colors' : 'Max yarn colors'}</span>
-            <span className="font-mono text-st-ink">{maxColors} colors</span>
+            <span>{isPerler ? copy.step3MaxBeads : '3. Max yarn colors'}</span>
+            <span className="font-mono text-st-ink">
+              {maxColors} {isPerler ? copy.colorsUnit : 'colors'}
+            </span>
           </label>
           <input
             id="max-colors"
@@ -617,7 +655,7 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
                 checked={dither}
                 onChange={(e) => setDither(e.target.checked)}
               />
-              Floyd-Steinberg dithering
+              {isPerler ? copy.ditherLabel : 'Floyd-Steinberg dithering'}
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -625,7 +663,7 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
                 checked={showGrid}
                 onChange={(e) => setShowGrid(e.target.checked)}
               />
-              {isPerler ? 'Show 29×29 pegboard lines' : 'Show 10-stitch chart grid'}
+              {isPerler ? copy.showPegboardLines : 'Show 10-stitch chart grid'}
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -633,7 +671,7 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
                 checked={showNumbers}
                 onChange={(e) => setShowNumbers(e.target.checked)}
               />
-              Show row &amp; column numbers
+              {isPerler ? copy.showRowColNumbers : 'Show row & column numbers'}
             </label>
           </div>
         </div>
@@ -642,7 +680,7 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
         {grid && (
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-              4. Click chart to touch up cells
+              {isPerler ? copy.step4TouchUp : '4. Click chart to touch up cells'}
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {isPerler && (
@@ -655,7 +693,7 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
                       : 'border-st-line text-st-ink-2'
                   }`}
                 >
-                  Empty
+                  {copy.emptyBrush}
                 </button>
               )}
               {grid.palette.map((c, idx) => (
@@ -688,15 +726,23 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
             onClick={handleExportPng}
             className="min-h-11 rounded-xl bg-st-invert px-4 text-sm font-semibold text-st-on-invert transition-opacity hover:opacity-90"
           >
-            Download printable chart PNG
+            {isPerler ? copy.downloadPng : 'Download printable chart PNG'}
           </button>
           <button
             type="button"
             onClick={handleExportCsv}
             className="min-h-10 rounded-xl border border-st-line bg-st-bg px-4 text-sm font-medium text-st-ink hover:border-st-ink"
           >
-            Download {isPerler ? 'bead count CSV' : 'yarn list CSV'}
+            {isPerler ? copy.downloadCsv : 'Download yarn list CSV'}
           </button>
+          {isPerler && (
+            <Link
+              href={`${getLocalizedPath('/perler-bead-patterns', locale)}`}
+              className="mt-1 text-center text-xs font-medium text-st-accent-text hover:underline"
+            >
+              {copy.browseTemplatesLink}
+            </Link>
+          )}
           {!isPerler && (
             <button
               type="button"
@@ -716,12 +762,14 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
             <span className="font-mono font-semibold text-st-ink">
               {grid
                 ? isPerler
-                  ? `${grid.width} × ${grid.height} beads · ${boardsX}×${boardsY} standard pegboard${boardsX * boardsY > 1 ? 's' : ''}`
+                  ? copy.beadSummary(grid.width, grid.height, boardsX, boardsY)
                   : `${grid.width} stitches × ${grid.height} rows`
-                : 'Preparing chart...'}
+                : isPerler
+                  ? copy.preparing
+                  : 'Preparing chart...'}
             </span>
             <span>
-              Total {isPerler ? 'beads' : 'stitches'}: <strong>{summary.totalFilled.toLocaleString()}</strong>
+              {isPerler ? copy.totalBeads : 'Total stitches'}: <strong>{summary.totalFilled.toLocaleString()}</strong>
             </span>
           </div>
 
@@ -731,27 +779,29 @@ export function CraftPatternStudio({ mode }: { mode: CraftMode }) {
               onClick={handleCanvasClick}
               className="max-w-full cursor-crosshair"
               style={{ imageRendering: 'pixelated' }}
-              aria-label={isPerler ? 'Interactive Perler bead pattern grid' : 'Interactive crochet tapestry stitch chart'}
+              aria-label={isPerler ? copy.canvasAriaPerler : 'Interactive crochet tapestry stitch chart'}
             />
           </div>
           <p className="mt-2 text-xs text-st-ink-3">
-            Tip: Pick a color swatch on the left and click any cell on the chart to clean up single stray {isPerler ? 'beads' : 'stitches'}.
+            {isPerler
+              ? copy.tipPerler
+              : 'Tip: Pick a color swatch on the left and click any cell on the chart to clean up single stray stitches.'}
           </p>
         </div>
 
         {/* Color & Material Count Table */}
         <div className="rounded-2xl border border-st-line bg-st-surface p-5">
           <h2 className="text-lg font-bold text-st-ink">
-            {isPerler ? 'Perler bead shopping list' : 'Yarn color count & estimate'}
+            {isPerler ? copy.shoppingListHeading : 'Yarn color count & estimate'}
           </h2>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-st-line text-xs uppercase tracking-wider text-st-ink-3">
-                  <th className="py-2 pr-3">Color</th>
-                  <th className="py-2 pr-3">Code</th>
-                  <th className="py-2 pr-3">{isPerler ? 'Beads' : 'Stitches'}</th>
-                  <th className="py-2 pr-3">Share</th>
+                  <th className="py-2 pr-3">{isPerler ? copy.colColor : 'Color'}</th>
+                  <th className="py-2 pr-3">{isPerler ? copy.colCode : 'Code'}</th>
+                  <th className="py-2 pr-3">{isPerler ? copy.colBeads : 'Stitches'}</th>
+                  <th className="py-2 pr-3">{isPerler ? copy.colShare : 'Share'}</th>
                   {!isPerler && <th className="py-2">Est. yarn (worsted)</th>}
                 </tr>
               </thead>
