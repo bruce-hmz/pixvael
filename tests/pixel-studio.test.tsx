@@ -83,28 +83,35 @@ describe('isStudioPath', () => {
     expect(isStudioPath('/image-to-pixel-art/')).toBe(true);
     expect(isStudioPath('/')).toBe(true);
     expect(isStudioPath('/tutorials')).toBe(true);
-    expect(isStudioPath('/minecraft-pixel-art')).toBe(false);
+    expect(isStudioPath('/minecraft-pixel-art')).toBe(true);
     expect(isStudioPath(null)).toBe(false);
   });
 });
 
 describe('PixelLanding variants', () => {
-  it('renders the studio converter when a pixel page opts in', async () => {
+  it('renders the studio converter for pixel pages', async () => {
     const { PixelLanding } = await import('../src/components/PixelLanding');
     const { container } = render(
-      <PixelLanding variant="studio" eyebrow="/ test" title="Test page" description="Desc" />,
+      <PixelLanding eyebrow="/ test" title="Test page" description="Desc" />,
     );
     expect(container.querySelector('[data-theme="studio"]')).not.toBeNull();
     expect(screen.getByRole('heading', { level: 1, name: 'Test page' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /upload your image/i })).toBeInTheDocument();
   });
 
-  it('keeps the classic layout by default (Minecraft pages)', async () => {
+  it('renders the studio shell and Minecraft converter for Minecraft pages', async () => {
     const { PixelLanding } = await import('../src/components/PixelLanding');
     const { container } = render(
-      <PixelLanding eyebrow="/ test" title="Test page" description="Desc" />,
+      <PixelLanding
+        mode="minecraft"
+        minecraftTool="generator"
+        eyebrow="/ test"
+        title="Test page"
+        description="Desc"
+      />,
     );
-    expect(container.querySelector('[data-theme="studio"]')).toBeNull();
-    expect(screen.getByText('/ open tool')).toBeInTheDocument();
+    expect(container.querySelector('[data-theme="studio"]')).not.toBeNull();
+    expect(screen.getByRole('heading', { level: 1, name: 'Test page' })).toBeInTheDocument();
+    expect(screen.getAllByText('Choose a build image').length).toBeGreaterThanOrEqual(1);
   });
 });

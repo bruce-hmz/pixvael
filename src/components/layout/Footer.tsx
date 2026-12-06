@@ -1,8 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { isStudioPath } from '@/lib/studio';
 
 const FOOTER_GROUPS = [
   {
@@ -49,7 +45,7 @@ const FOOTER_GROUPS = [
   },
 ];
 
-// 目录站验证徽章/互惠友链：每个目录仅渲染 1 次（去除了原走马灯双份 DOM 重复），
+// 目录站验证徽章/互惠友链：每个目录仅渲染 1 次，
 // 保留全部官方要求的 href、target 与 rel="noopener"（dofollow）属性。
 const FOOTER_BADGES: {
   href: string;
@@ -83,14 +79,10 @@ const FOOTER_BADGES: {
   { href: 'https://kf369.cn/', label: '库房369' },
 ];
 
-function DirectoryBadges({ studio = false }: { studio?: boolean }) {
+function DirectoryBadges() {
   return (
     <div
-      className={
-        studio
-          ? 'border-b border-st-line bg-st-sunken/70 px-4 py-3 sm:px-8'
-          : 'border-t border-[var(--line)]/50 bg-black/35 px-4 py-3'
-      }
+      className="border-b border-st-line bg-st-sunken/70 px-4 py-3 sm:px-8"
       aria-label="Directories Pixvael is listed on"
     >
       <ul className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-3">
@@ -125,10 +117,10 @@ function DirectoryBadges({ studio = false }: { studio?: boolean }) {
   );
 }
 
-function StudioFooter() {
+export function Footer() {
   return (
     <footer className="border-t border-st-line bg-st-surface text-sm text-st-ink-2">
-      <DirectoryBadges studio />
+      <DirectoryBadges />
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -164,65 +156,6 @@ function StudioFooter() {
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-st-line pt-5 text-xs text-st-ink-3">
           <span>Pixvael · Deterministic Canvas Pixelator (No AI)</span>
           <span>100% local processing · Zero uploads</span>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-export function Footer() {
-  const pathname = usePathname();
-  if (isStudioPath(pathname)) return <StudioFooter />;
-
-  return (
-    <footer className="relative z-10 border-t border-[var(--line)] bg-[rgba(5,8,6,0.94)] text-xs text-[var(--paper-muted)]">
-      <div className="mx-auto max-w-[1180px] px-4 py-10">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <Link
-              href="/"
-              className="font-pixel text-xl text-[var(--paper)] hover:text-[var(--pixel-lime)]"
-            >
-              Pixvael
-            </Link>
-            <p className="mt-3 leading-6 text-[var(--paper-muted)]">
-              Free online image to pixel art converter, pixelator, Perler bead
-              pattern maker, and Minecraft pixel art generator. Runs 100% locally
-              in your browser — no upload, no watermark, no signup.
-            </p>
-          </div>
-          {FOOTER_GROUPS.map((group) => (
-            <nav key={group.heading} aria-label={group.heading}>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--pixel-lime)]">
-                {group.heading}
-              </p>
-              <ul className="mt-3 space-y-2">
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="transition-colors hover:text-[var(--pixel-lime)]"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
-      </div>
-      <DirectoryBadges />
-      <div className="border-t border-[var(--line)] bg-black/55">
-        <div className="mx-auto flex min-h-[34px] max-w-[1180px] flex-wrap items-center justify-between gap-3 px-4 py-1.5 font-mono text-[11px]">
-          <div className="flex items-center gap-3">
-            <span className="bg-[rgba(51,255,51,0.18)] px-2 py-0.5 text-[var(--pixel-lime)]">
-              pixvael
-            </span>
-            <span className="hidden sm:inline">~/canvas</span>
-            <span className="text-[var(--pixel-lime)]">● ready · local only</span>
-          </div>
-          <span>Free · No upload · No watermark</span>
         </div>
       </div>
     </footer>

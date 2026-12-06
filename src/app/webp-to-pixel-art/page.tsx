@@ -50,7 +50,6 @@ export const metadata: Metadata = {
 export default function WebpToPixelArtPage() {
   return (
     <PixelLanding
-      variant="studio"
       currentPath="/webp-to-pixel-art"
       eyebrow="/ webp to pixel art"
       breadcrumbs={[{ name: 'Image to Pixel Art', href: '/image-to-pixel-art' }]}

@@ -83,19 +83,19 @@ export default function MinecraftMapArtGeneratorPage() {
       }}
       faqs={faqs}
     >
-      <section className="pixel-panel mt-16 p-6 sm:p-8">
-        <p className="terminal-label">the map art contract</p>
-        <h2 className="mt-4 text-3xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-16 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">the map art contract</p>
+        <h2 className="mt-4 text-3xl font-bold text-st-ink">
           One map, one predictable build footprint
         </h2>
-        <p className="mt-4 max-w-4xl text-lg leading-8 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-lg leading-8 text-st-ink-2">
           This page is for flat Java Map Art: a square 128 × 128 map canvas,
           a Minecraft map palette, and a build footprint that is 128 blocks wide
           at 128 × 128 blocks using the flat map footprint.
           It stays separate from the{' '}
           <a
             href="/minecraft-pixel-art-generator"
-            className="text-[var(--pixel-lime)] underline"
+            className="text-st-accent-text underline"
           >
             free-form Minecraft pixel-art generator
           </a>
@@ -106,26 +106,26 @@ export default function MinecraftMapArtGeneratorPage() {
           the{' '}
           <a
             href="/minecraft-pixel-art-generator"
-            className="text-[var(--pixel-lime)] underline"
+            className="text-st-accent-text underline"
           >
             Minecraft pixel art generator
           </a>
           , and track larger survival builds section by section with the{' '}
           <a
             href="/minecraft-pixel-art"
-            className="text-[var(--pixel-lime)] underline"
+            className="text-st-accent-text underline"
           >
             Minecraft pixel art build planner
           </a>
           .
         </p>
       </section>
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">native outputs</p>
-        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">native outputs</p>
+        <h2 className="mt-4 text-2xl font-bold text-st-ink">
           Build files that match the plan
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
           The shared pipeline keeps the crop, conversion, block editor,
           material list, blueprint, and export on the same source of truth. The
           Java .litematic carries the 128 × 128 flat footprint directly; the

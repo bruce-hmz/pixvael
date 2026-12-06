@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
-import { InfoGrid, PixelLanding } from '@/components/PixelLanding';
+import { PixelLanding } from '@/components/PixelLanding';
+import { StudioInfoGrid } from '@/components/studio/StudioSections';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -82,7 +83,7 @@ export default function MinecraftPixelArtPage() {
         }}
         faqs={faqs}
       >
-        <InfoGrid
+        <StudioInfoGrid
           items={[
             {
               label: 'scale',
@@ -102,12 +103,12 @@ export default function MinecraftPixelArtPage() {
           ]}
         />
 
-        <section className="pixel-panel mt-16 p-6 sm:p-8">
-          <p className="terminal-label">guide</p>
-          <h2 className="mt-4 text-3xl font-black text-[var(--paper)]">
+        <section className="rounded-2xl border border-st-line bg-st-surface mt-16 p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">guide</p>
+          <h2 className="mt-4 text-3xl font-bold text-st-ink">
             How to make Minecraft pixel art
           </h2>
-          <p className="mt-4 max-w-4xl text-lg leading-8 text-[var(--paper-muted)]">
+          <p className="mt-4 max-w-4xl text-lg leading-8 text-st-ink-2">
             Minecraft pixel art is built from a grid of colored blocks. Pixvael
             averages each block of pixels into one color, producing a chunky
             block-by-block look. Narrower grids simplify the build; wider grids
@@ -115,12 +116,12 @@ export default function MinecraftPixelArtPage() {
           </p>
         </section>
 
-        <section className="pixel-panel mt-8 p-6 sm:p-8">
-          <p className="terminal-label">when to use</p>
-          <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+        <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">when to use</p>
+          <h2 className="mt-4 text-2xl font-bold text-st-ink">
             When the build planner beats a one-shot converter
           </h2>
-          <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+          <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
             Most Minecraft pixel art converters stop at one image and one grid
             size. The build planner here splits a large build into sections you
             tackle one at a time, tracks progress as you place blocks, and keeps
@@ -134,14 +135,14 @@ export default function MinecraftPixelArtPage() {
             <code>.schematic</code> files in one pass? Use the{' '}
             <a
               href="/minecraft-pixel-art-generator"
-              className="text-[var(--pixel-lime)] underline"
+              className="text-st-accent-text underline"
             >
               Minecraft pixel art generator
             </a>
             ; for flat 1 × 1 Java map art, use the{' '}
             <a
               href="/minecraft-map-art-generator"
-              className="text-[var(--pixel-lime)] underline"
+              className="text-st-accent-text underline"
             >
               map art generator
             </a>
@@ -149,12 +150,12 @@ export default function MinecraftPixelArtPage() {
           </p>
         </section>
 
-        <section className="pixel-panel mt-8 p-6 sm:p-8">
-          <p className="terminal-label">materials</p>
-          <h2 className="mt-4 text-3xl font-black text-[var(--paper)]">
+        <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">materials</p>
+          <h2 className="mt-4 text-3xl font-bold text-st-ink">
             Minecraft block types and color mapping
           </h2>
-          <p className="mt-4 max-w-4xl text-lg leading-8 text-[var(--paper-muted)]">
+          <p className="mt-4 max-w-4xl text-lg leading-8 text-st-ink-2">
             Every block in your generated art is one color, and that color is
             mapped to a family of common Minecraft blocks — concrete for clean
             saturated hues, stone for grays and neutrals, wood for warm browns,
@@ -163,7 +164,7 @@ export default function MinecraftPixelArtPage() {
             why a converted photo still reads as the original once it is rebuilt
             in blocks.
           </p>
-          <p className="mt-4 max-w-4xl leading-7 text-[var(--paper-muted)]">
+          <p className="mt-4 max-w-4xl leading-7 text-st-ink-2">
             How well a source image maps depends on what is in it. Bold,
             high-contrast photos with a clear subject — a logo, a face, a pet, a
             character on a plain background — snap cleanly into block families
@@ -175,7 +176,7 @@ export default function MinecraftPixelArtPage() {
             specific color, or preprocess the image to raise its contrast before
             converting.
           </p>
-          <p className="mt-4 max-w-4xl leading-7 text-[var(--paper-muted)]">
+          <p className="mt-4 max-w-4xl leading-7 text-st-ink-2">
             The material list reflects this mapping directly: each row is one
             block family and the count is how many cells fell into it. Use it to
             plan what to gather before you start building — concrete and stone
@@ -184,12 +185,12 @@ export default function MinecraftPixelArtPage() {
           </p>
         </section>
 
-        <section className="pixel-panel mt-8 p-6 sm:p-8">
-          <p className="terminal-label">size</p>
-          <h2 className="mt-4 text-3xl font-black text-[var(--paper)]">
+        <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">size</p>
+          <h2 className="mt-4 text-3xl font-bold text-st-ink">
             Choose the right build size: 16 to 128 blocks
           </h2>
-          <p className="mt-4 max-w-4xl text-lg leading-8 text-[var(--paper-muted)]">
+          <p className="mt-4 max-w-4xl text-lg leading-8 text-st-ink-2">
             Build width is the single most important decision for a Minecraft
             pixel art project, because it controls the tradeoff between
             recognizability and effort. Too few blocks and a face collapses into
@@ -197,38 +198,38 @@ export default function MinecraftPixelArtPage() {
             what you can reasonably gather and place. These four ranges cover
             almost every real build.
           </p>
-          <ul className="mt-6 max-w-4xl space-y-3 leading-7 text-[var(--paper-muted)]">
+          <ul className="mt-6 max-w-4xl space-y-3 leading-7 text-st-ink-2">
             <li>
-              <span className="font-mono text-[var(--pixel-lime)]">16–24</span>{' '}
+              <span className="font-mono text-st-accent-text">16–24</span>{' '}
               — icons, logos, emoji, and simple sprites. The silhouette is the
               whole point; expect only a few block families and a material list
               you can gather in minutes.
             </li>
             <li>
-              <span className="font-mono text-[var(--pixel-lime)]">32–48</span>{' '}
+              <span className="font-mono text-st-accent-text">32–48</span>{' '}
               — the default range for portraits, avatars, and most first builds.
               Faces stay readable, eyes and markings survive, and the build
               finishes in a reasonable session.
             </li>
             <li>
-              <span className="font-mono text-[var(--pixel-lime)]">64</span> —
+              <span className="font-mono text-st-accent-text">64</span> —
               detailed portraits, character art, and scenes with multiple
               subjects. Fine features like fur, hair, and background elements
               come through, but the material count climbs into the hundreds.
             </li>
             <li>
-              <span className="font-mono text-[var(--pixel-lime)]">96–128</span>{' '}
+              <span className="font-mono text-st-accent-text">96–128</span>{' '}
               — large murals, server spawn art, and multi-panel wall builds.
               Use the section planner here: a single flat PNG at this scale is
               easy to misread, and splitting it into zones with progress tracking
               is what makes the build finishable.
             </li>
           </ul>
-          <p className="mt-6 max-w-4xl leading-7 text-[var(--paper-muted)]">
+          <p className="mt-6 max-w-4xl leading-7 text-st-ink-2">
             Not sure which width to commit to? Open the{' '}
             <a
               href="/minecraft-pixel-art-generator"
-              className="text-[var(--pixel-lime)] underline"
+              className="text-st-accent-text underline"
             >
               Minecraft pixel art generator
             </a>{' '}
@@ -237,12 +238,12 @@ export default function MinecraftPixelArtPage() {
           </p>
         </section>
 
-        <section className="pixel-panel mt-8 p-6 sm:p-8">
-          <p className="terminal-label">how it works</p>
-          <h2 className="mt-4 text-3xl font-black text-[var(--paper)]">
+        <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">how it works</p>
+          <h2 className="mt-4 text-3xl font-bold text-st-ink">
             How image-to-block mapping works
           </h2>
-          <p className="mt-4 max-w-4xl text-lg leading-8 text-[var(--paper-muted)]">
+          <p className="mt-4 max-w-4xl text-lg leading-8 text-st-ink-2">
             The conversion runs in three steps, all inside your browser. First,
             Pixvael slices the source image into a grid sized to your chosen
             build width — a 48-wide build means each cell covers roughly
@@ -253,7 +254,7 @@ export default function MinecraftPixelArtPage() {
             or sandstone — so every cell maps to a block you can actually place
             in-game.
           </p>
-          <p className="mt-4 max-w-4xl leading-7 text-[var(--paper-muted)]">
+          <p className="mt-4 max-w-4xl leading-7 text-st-ink-2">
             Wider grids mean smaller cells and more faithful color, because each
             cell samples a smaller, more uniform patch of the original. Narrower
             grids average more of the image into each block, which simplifies the

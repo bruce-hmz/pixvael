@@ -60,7 +60,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className="h-full antialiased"
     >
-      <body className="flex min-h-full flex-col">
+      <body data-theme="studio" className="flex min-h-full flex-col">
         {/* 预览部署设 NEXT_PUBLIC_DISABLE_ANALYTICS=1,不往正式 GA 里写数据 */}
         {process.env.NODE_ENV === 'production' &&
           process.env.NEXT_PUBLIC_DISABLE_ANALYTICS !== '1' && (

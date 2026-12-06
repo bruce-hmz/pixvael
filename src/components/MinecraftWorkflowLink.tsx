@@ -34,20 +34,20 @@ export function MinecraftWorkflowLink({
           switch_location: 'landing_workflow',
         });
       }}
-      className={`group grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 border p-3 transition-colors ${
+      className={`group grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 rounded-xl border p-3 transition-colors ${
         active
-          ? 'border-[var(--pixel-gold)] bg-[rgba(255,157,0,0.08)]'
-          : 'border-[var(--line)] bg-black/25 hover:border-[var(--pixel-lime)] hover:bg-black/35'
+          ? 'border-amber-500 bg-amber-50'
+          : 'border-st-line bg-st-sunken hover:border-st-accent hover:bg-st-accent-tint'
       }`}
     >
-      <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--pixel-gold)]">
+      <span className="font-mono text-xs uppercase tracking-[0.18em] text-amber-700">
         {step}
       </span>
-      <span className="font-mono text-sm text-[var(--paper)]">
+      <span className="font-mono text-sm text-st-ink">
         {title}
         {active ? ' · current' : ''}
       </span>
-      <span className="col-start-2 text-xs leading-5 text-[var(--paper-muted)] transition-colors group-hover:text-[var(--paper)]">
+      <span className="col-start-2 text-xs leading-5 text-st-ink-2 transition-colors group-hover:text-st-ink">
         {body}
       </span>
     </Link>

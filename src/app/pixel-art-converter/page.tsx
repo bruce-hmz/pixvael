@@ -50,7 +50,6 @@ export const metadata: Metadata = {
 export default function PixelArtConverterPage() {
   return (
     <PixelLanding
-      variant="studio"
       currentPath="/pixel-art-converter"
       eyebrow="/ pixel art converter"
       breadcrumbs={[{ name: 'Image to Pixel Art', href: '/image-to-pixel-art' }]}

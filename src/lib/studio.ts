@@ -1,5 +1,4 @@
-// 已迁移到新版"工作室"设计的页面。仅剩 4 个 Minecraft 页面保持旧版 CRT 终端风（计划 12/20 GSC 观察期后迁移），
-// Header/Footer 按这里的列表切换成 Studio 样式。
+// 全站已统一为"工作室"（Studio）设计：包含首页、像素工具、手工工具、教程、隐私与全部 Minecraft 页面。
 export const STUDIO_PATHS = new Set([
   '/',
   '/image-to-pixel-art',
@@ -14,6 +13,10 @@ export const STUDIO_PATHS = new Set([
   '/perler-bead-pattern-maker',
   '/kandi-pattern-maker',
   '/spreadsheet-pixel-art',
+  '/minecraft-pixel-art-generator',
+  '/minecraft-pixel-art',
+  '/minecraft-map-art-generator',
+  '/minecraft-banner-letters',
   '/tutorials',
   '/tutorials/how-to-make-pixel-art-in-minecraft',
   '/tutorials/minecraft-image-to-pixel-art-guide',

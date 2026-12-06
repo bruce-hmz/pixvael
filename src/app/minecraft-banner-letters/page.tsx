@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { HowToSteps } from '@/components/HowToSteps';
 import { JsonLd } from '@/components/JsonLd';
 import { MinecraftBannerLetters } from '@/components/MinecraftBannerLetters';
-import { FaqSection } from '@/components/PixelLanding';
+import {
+  StudioFaq,
+  StudioHero,
+  StudioHowTo,
+  StudioPage,
+} from '@/components/studio/StudioSections';
 import { BANNER_GLYPHS, BANNER_PATTERNS } from '@/lib/minecraft-banners';
 import {
   buildBreadcrumbSchema,
@@ -104,59 +108,36 @@ export default function MinecraftBannerLettersPage() {
   const referenceGlyphs = BANNER_GLYPHS.filter((g) => g.char !== ' ');
 
   return (
-    <div className="page-shell">
-      <section className="rail-frame px-4 py-8">
-        <nav
-          aria-label="Breadcrumb"
-          className="font-mono text-xs text-[var(--paper-muted)]"
-        >
-          <Link href="/" className="hover:text-[var(--pixel-lime)]">
-            Home
-          </Link>
-          {' / '}
-          <Link
-            href="/minecraft-pixel-art-generator"
-            className="hover:text-[var(--pixel-lime)]"
-          >
-            Minecraft Pixel Art Generator
-          </Link>
-          {' / '}
-          <span className="text-[var(--paper)]">Banner Letters</span>
-        </nav>
+    <StudioPage>
+      <StudioHero
+        title="Minecraft banner letters"
+        description="Type any word or server sign to preview every letter banner in your own two Minecraft dye colors. Get exact Survival-legal Loom steps (6 patterns or fewer), full wool & dye shopping totals, PNG reference download, and copy-ready Java 1.21+ /give commands."
+        facts={[
+          'A–Z + 0–9 alphabet',
+          '16 Minecraft dyes',
+          '≤ 6 Survival Loom steps',
+          'Java 1.21+ /give',
+        ]}
+        breadcrumbs={[
+          {
+            name: 'Minecraft Pixel Art Generator',
+            href: '/minecraft-pixel-art-generator',
+          },
+          { name: 'Banner Letters', href: '/minecraft-banner-letters' },
+        ]}
+        note="100% browser-local. Standard Loom patterns only — works in Survival Java and Bedrock."
+      />
 
-        <div className="mt-4 max-w-4xl">
-          <p className="terminal-label">/ minecraft banner letters</p>
-          <h1 className="crt-title mt-4 break-words text-[clamp(2.8rem,6vw,5rem)]">
-            Minecraft banner letters
-          </h1>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--paper)] sm:text-lg">
-            Type any word or server sign to preview every letter banner in your
-            own two Minecraft dye colors. Get exact Survival-legal Loom steps
-            (6 patterns or fewer), full wool &amp; dye shopping totals, PNG
-            reference download, and copy-ready Java 1.21+ <code>/give</code>{' '}
-            commands.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <span className="status-chip">A–Z + 0–9 alphabet</span>
-            <span className="status-chip">16 Minecraft dyes</span>
-            <span className="status-chip">≤ 6 Survival Loom steps</span>
-            <span className="status-chip">Java 1.21+ /give</span>
-          </div>
-        </div>
+      <MinecraftBannerLetters />
 
-        <div className="mt-8">
-          <MinecraftBannerLetters />
-        </div>
-      </section>
+      <StudioHowTo howTo={howTo} />
 
-      <HowToSteps howTo={howTo} />
-
-      <section className="pixel-panel mt-16 p-6 sm:p-8">
-        <p className="terminal-label">how banner lettering works</p>
-        <h2 className="mt-4 text-3xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-16 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">how banner lettering works</p>
+        <h2 className="mt-4 text-3xl font-bold text-st-ink">
           There is no built-in letter pattern in Minecraft
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
           Vanilla Minecraft gives the Loom heraldic stripes, halves, diagonals,
           corners, and borders — never an alphabet. Players spell shop signs,
           base labels, guild halls, and storage rooms by combining those basic
@@ -165,9 +146,9 @@ export default function MinecraftBannerLettersPage() {
           final outer border (<em>Bordure</em>) to mask away extra overlap and
           leave crisp padding around each character.
         </p>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
           Because the Survival Loom caps every banner at{' '}
-          <strong className="text-[var(--paper)]">6 pattern layers</strong>, a
+          <strong className="text-st-ink">6 pattern layers</strong>, a
           good banner alphabet has to fit even complex letters like B, G, P, Q,
           R, and digits 0–9 within 6 steps without relying on rare Pattern items
           such as Creeper Charge or Skull Charge. Every recipe on this page uses
@@ -177,21 +158,21 @@ export default function MinecraftBannerLettersPage() {
         </p>
       </section>
 
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">quick loom reference</p>
-        <h2 className="mt-4 text-3xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">quick loom reference</p>
+        <h2 className="mt-4 text-3xl font-bold text-st-ink">
           Complete A–Z &amp; 0–9 Minecraft banner letter recipes
         </h2>
-        <p className="mt-3 max-w-4xl text-sm leading-6 text-[var(--paper-muted)]">
+        <p className="mt-3 max-w-4xl text-sm leading-6 text-st-ink-2">
           Start with a blank banner in your background color. In the table below,{' '}
-          <strong className="text-[var(--paper)]">[FG]</strong> uses your letter
-          dye and <strong className="text-[var(--paper)]">[BG]</strong> uses
+          <strong className="text-st-ink">[FG]</strong> uses your letter
+          dye and <strong className="text-st-ink">[BG]</strong> uses
           your background dye to mask cleanly.
         </p>
         <div className="mt-5 overflow-x-auto">
           <table className="w-full border-collapse text-left font-mono text-xs">
             <thead>
-              <tr className="border-b border-[var(--line-bright)] text-[var(--pixel-lime)]">
+              <tr className="border-b border-st-line-strong text-st-accent-text">
                 <th className="px-3 py-2">Char</th>
                 <th className="px-3 py-2">Steps</th>
                 <th className="px-3 py-2">Loom pattern order (left → right)</th>
@@ -201,12 +182,12 @@ export default function MinecraftBannerLettersPage() {
               {referenceGlyphs.map((glyph) => (
                 <tr
                   key={glyph.char}
-                  className="border-b border-[var(--line)]/60 text-[var(--paper-muted)]"
+                  className="border-b border-st-line text-st-ink-2"
                 >
-                  <td className="px-3 py-2 text-sm font-black text-[var(--paper)]">
+                  <td className="px-3 py-2 text-sm font-bold text-st-ink">
                     {glyph.char}
                   </td>
-                  <td className="px-3 py-2 text-[var(--pixel-lime)]">
+                  <td className="px-3 py-2 text-st-accent-text">
                     {glyph.steps.length}
                   </td>
                   <td className="px-3 py-2 leading-5">
@@ -224,9 +205,9 @@ export default function MinecraftBannerLettersPage() {
         </div>
       </section>
 
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">keep building</p>
-        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">keep building</p>
+        <h2 className="mt-4 text-2xl font-bold text-st-ink">
           More Minecraft &amp; pixel art tools on Pixvael
         </h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -271,15 +252,15 @@ export default function MinecraftBannerLettersPage() {
             <Link
               key={tool.href}
               href={tool.href}
-              className="pixel-panel-raised block p-4 transition-colors hover:border-[var(--pixel-lime)]"
+              className="rounded-2xl border border-st-line bg-st-surface block p-4 transition-colors hover:border-st-accent"
             >
-              <p className="font-mono text-[11px] uppercase text-[var(--pixel-lime)]">
+              <p className="font-mono text-[11px] uppercase text-st-accent-text">
                 {tool.label}
               </p>
-              <h3 className="mt-1.5 text-base font-black text-[var(--paper)]">
+              <h3 className="mt-1.5 text-base font-bold text-st-ink">
                 {tool.title}
               </h3>
-              <p className="mt-1.5 text-xs leading-5 text-[var(--paper-muted)]">
+              <p className="mt-1.5 text-xs leading-5 text-st-ink-2">
                 {tool.body}
               </p>
             </Link>
@@ -287,7 +268,7 @@ export default function MinecraftBannerLettersPage() {
         </div>
       </section>
 
-      <FaqSection faqs={faqs} faqTitle="Questions about Minecraft banner letters" />
+      <StudioFaq faqs={faqs} title="Questions about Minecraft banner letters" />
 
       <JsonLd data={buildFaqSchema(faqs)} />
       <JsonLd
@@ -316,6 +297,6 @@ export default function MinecraftBannerLettersPage() {
           { name: 'Minecraft Banner Letters', url: pageUrl },
         ])}
       />
-    </div>
+    </StudioPage>
   );
 }

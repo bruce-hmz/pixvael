@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { HowToSteps } from '@/components/HowToSteps';
 import { MinecraftWorkflowLink } from '@/components/MinecraftWorkflowLink';
 import { PixelConverter } from '@/components/PixelConverter';
 import { PixelStudio } from '@/components/studio/PixelStudio';
@@ -25,7 +24,7 @@ export type InfoCard = {
 };
 
 type PixelLandingProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   // 上级链(不含 Home):如 Minecraft 族子页传 [{ name: 'Minecraft Pixel Art', href: '/minecraft-pixel-art' }]
@@ -40,13 +39,10 @@ type PixelLandingProps = {
   children?: ReactNode;
   faqs?: FaqItem[];
   howTo?: HowTo;
-  // 'studio' = 2026-11 新版设计(只支持 pixel 模式);页面路径还要加进 lib/studio.ts 的 STUDIO_PATHS
-  variant?: 'classic' | 'studio';
   currentPath?: string;
 };
 
 export function PixelLanding({
-  eyebrow,
   title,
   description,
   breadcrumbs,
@@ -63,205 +59,123 @@ export function PixelLanding({
           ? 'generate'
           : minecraftTool === 'map-art'
             ? 'generate'
-          : 'build',
+            : 'build',
   defaultMinecraftGridWidth,
   facts = ['local canvas', 'PNG export', 'no signup'],
   children,
   faqs,
   howTo,
-  variant = 'classic',
   currentPath,
 }: PixelLandingProps) {
-  if (variant === 'studio' && mode === 'pixel') {
-    return (
-      <StudioPage>
-        <StudioHero
-          title={title}
-          description={description}
-          facts={facts}
-          breadcrumbs={breadcrumbs}
-          note="Images stay on this device; analytics record tool actions, never image contents or file names."
-        />
-        <PixelStudio
-          defaultPixelSize={defaultPixelSize}
-          defaultPaletteId={defaultPaletteId}
-        />
-        {howTo && <StudioHowTo howTo={howTo} />}
-        {children}
-        {faqs && <StudioFaq faqs={faqs} />}
-        <StudioRelatedTools currentPath={currentPath} />
-      </StudioPage>
-    );
-  }
+  const note =
+    mode === 'minecraft'
+      ? 'Images stay on this device; analytics record tool actions, never image contents or file names. Independent; not affiliated with Mojang or Microsoft.'
+      : 'Images stay on this device; analytics record tool actions, never image contents or file names.';
 
   return (
-    <div className="page-shell">
-      <section className="rail-frame grid gap-8 px-4 py-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
-        <div className="contents lg:sticky lg:top-28 lg:block">
-          <div className="order-1">
-            {breadcrumbs && breadcrumbs.length > 0 && (
-              <nav
-                aria-label="Breadcrumb"
-                className="font-mono text-xs text-[var(--paper-muted)]"
-              >
-                <Link href="/" className="hover:text-[var(--pixel-lime)]">
-                  Home
-                </Link>
-                {breadcrumbs.map((crumb) => (
-                  <span key={crumb.href}>
-                    {' / '}
-                    <Link
-                      href={crumb.href}
-                      className="hover:text-[var(--pixel-lime)]"
-                    >
-                      {crumb.name}
-                    </Link>
-                  </span>
-                ))}
-              </nav>
-            )}
-            <p className="terminal-label">{eyebrow}</p>
-            <h1 className="crt-title mt-5 max-w-3xl break-words text-[clamp(3.2rem,7vw,6rem)]">
-              {title}
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--paper)] sm:text-lg">
-              {description}
-            </p>
+    <StudioPage>
+      <StudioHero
+        title={title}
+        description={description}
+        facts={facts}
+        breadcrumbs={breadcrumbs}
+        note={note}
+      />
 
-            <div className="mt-7 flex flex-wrap gap-2">
-              {facts.map((fact) => (
-                <span className="status-chip" key={fact}>
-                  {fact}
-                </span>
-              ))}
-            </div>
-
-            {mode === 'minecraft' && (
+      {mode === 'minecraft' ? (
+        <>
+          <section className="mb-6 rounded-2xl border border-st-line bg-st-surface p-4 sm:p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
+                  workflow
+                </p>
+                <p className="mt-1 max-w-3xl text-sm leading-6 text-st-ink-2">
+                  Generate, edit blocks, and export native build files on one
+                  page — then jump to the sectioned build planner for large
+                  survival murals, or switch to Java Map Art for a flat 128 × 128
+                  map canvas.
+                </p>
+              </div>
               <label
                 htmlFor="pixvael-image-input"
-                className="pixel-button mt-6 cursor-pointer text-sm"
+                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-st-accent-hover"
               >
                 Choose a build image
               </label>
-            )}
-
-            <div className="mt-4 border-l-2 border-[var(--pixel-lime)] pl-3 text-xs leading-5 text-[var(--paper-muted)]">
-              <p>
-                Images stay on this device; analytics record tool actions, never
-                image contents or file names.
-                {mode === 'minecraft' && (
-                  <>
-                    {' '}
-                    Independent; not affiliated with Mojang or Microsoft.
-                  </>
-                )}
-              </p>
             </div>
-          </div>
 
-          {mode === 'minecraft' ? (
-            <div className="pixel-panel order-3 mt-8 p-4 lg:order-none">
-              <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
-                workflow
-              </p>
-              <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
-                Generate, edit blocks, and export native build files on one
-                page — then jump to the sectioned build planner for large
-                survival murals, or switch to Java Map Art for a flat 128 × 128
-                map canvas.
-              </p>
-              <a
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Link
                 href="/minecraft-pixel-art-generator"
-                className={`mt-3 block border p-3 transition-colors ${
+                aria-current={
                   minecraftStep === 'generate' && minecraftTool === 'generator'
-                    ? 'border-[var(--pixel-lime)] bg-[rgba(184,255,61,0.07)]'
-                    : 'border-[var(--line-bright)] bg-black/30 hover:border-[var(--pixel-lime)]'
+                    ? 'step'
+                    : undefined
+                }
+                className={`block rounded-xl border p-3 transition-colors ${
+                  minecraftStep === 'generate' && minecraftTool === 'generator'
+                    ? 'border-st-accent bg-st-accent-tint'
+                    : 'border-st-line bg-st-sunken hover:border-st-accent'
                 }`}
               >
-                <span className="block font-mono text-xs uppercase text-[var(--pixel-lime)]">
+                <span className="block font-mono text-xs uppercase text-st-accent-text">
                   start here
                 </span>
-                <span className="mt-1 block text-sm text-[var(--paper)]">
+                <span className="mt-1 block text-sm font-semibold text-st-ink">
                   Minecraft pixel art generator →
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-[var(--paper-muted)]">
+                <span className="mt-1 block text-xs leading-5 text-st-ink-2">
                   Convert, edit blocks cell by cell, and export .litematic,
                   .mcstructure, or .schematic on one page.
                 </span>
-              </a>
-              <div className="mt-3 grid gap-2">
-                {[
-                  {
-                    href: '/minecraft-pixel-art',
-                    step: 'PLAN',
-                    title: 'Build planner',
-                    body: 'Split large builds into 8×8 or 16×16 zones and track progress.',
-                  },
-                  {
-                    href: '/minecraft-map-art-generator',
-                    step: 'MAP',
-                    title: 'Java Map Art',
-                    body: '1 × 1 map canvas with a flat 128 × 128 native export.',
-                  },
-                  {
-                    href: '/minecraft-banner-letters',
-                    step: 'SIGN',
-                    title: 'Banner Letters',
-                    body: 'Spell A–Z & 0–9 signs with Survival Loom steps and /give.',
-                  },
-                ].map((step) => (
-                  <MinecraftWorkflowLink
-                    key={step.href}
-                    href={step.href}
-                    step={step.step}
-                    title={step.title}
-                    body={step.body}
-                    fromStep={minecraftStep}
-                    toStep={
-                      step.href === '/minecraft-map-art-generator'
-                        ? 'generate'
-                        : 'build'
-                    }
-                    active={
-                      (minecraftTool === 'map-art' &&
-                        step.href === '/minecraft-map-art-generator') ||
-                      (minecraftStep === 'build' &&
-                        step.href === '/minecraft-pixel-art')
-                    }
-                  />
-                ))}
-              </div>
-              <p className="mt-3 text-xs leading-5 text-[var(--paper-muted)]">
-                Your source image carries across these tools in this browser tab.
-              </p>
+              </Link>
+              {[
+                {
+                  href: '/minecraft-pixel-art',
+                  step: 'PLAN',
+                  title: 'Build planner',
+                  body: 'Split large builds into 8×8 or 16×16 zones and track progress.',
+                },
+                {
+                  href: '/minecraft-map-art-generator',
+                  step: 'MAP',
+                  title: 'Java Map Art',
+                  body: '1 × 1 map canvas with a flat 128 × 128 native export.',
+                },
+                {
+                  href: '/minecraft-banner-letters',
+                  step: 'SIGN',
+                  title: 'Banner Letters',
+                  body: 'Spell A–Z & 0–9 signs with Survival Loom steps and /give.',
+                },
+              ].map((step) => (
+                <MinecraftWorkflowLink
+                  key={step.href}
+                  href={step.href}
+                  step={step.step}
+                  title={step.title}
+                  body={step.body}
+                  fromStep={minecraftStep}
+                  toStep={
+                    step.href === '/minecraft-map-art-generator'
+                      ? 'generate'
+                      : 'build'
+                  }
+                  active={
+                    (minecraftTool === 'map-art' &&
+                      step.href === '/minecraft-map-art-generator') ||
+                    (minecraftStep === 'build' &&
+                      step.href === '/minecraft-pixel-art')
+                  }
+                />
+              ))}
             </div>
-          ) : (
-            <div className="pixel-panel order-3 mt-8 p-4 lg:order-none">
-              <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
-                workflow
-              </p>
-              <div className="mt-4 grid gap-3 text-sm text-[var(--paper-muted)]">
-                <p>1. Upload a photo from your device.</p>
-                <p>
-                  {minecraftTool === 'maker'
-                    ? '2. Paint, pick, or restore individual Minecraft blocks.'
-                    : minecraftTool === 'converter'
-                      ? '2. Compare four grid sizes and choose the clearest result.'
-                      : '2. Choose block size, palette, and dithering.'}
-                </p>
-                <p>
-                  {minecraftTool === 'maker'
-                    ? '3. Export the edited PNG, blueprint, and updated material list.'
-                    : minecraftTool === 'converter'
-                      ? '3. Open the selected plan and export its blueprint and materials.'
-                      : '3. Download a sharp pixel-art PNG.'}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
+            <p className="mt-3 text-xs leading-5 text-st-ink-3">
+              Your source image carries across these tools in this browser tab.
+            </p>
+          </section>
 
-        <div className="order-2 lg:contents">
           <PixelConverter
             defaultPixelSize={defaultPixelSize}
             defaultPaletteId={defaultPaletteId}
@@ -269,73 +183,18 @@ export function PixelLanding({
             minecraftTool={minecraftTool}
             defaultMinecraftGridWidth={defaultMinecraftGridWidth}
           />
-        </div>
-      </section>
+        </>
+      ) : (
+        <PixelStudio
+          defaultPixelSize={defaultPixelSize}
+          defaultPaletteId={defaultPaletteId}
+        />
+      )}
 
-      {howTo && <HowToSteps howTo={howTo} />}
-
+      {howTo && <StudioHowTo howTo={howTo} />}
       {children}
-
-      {faqs && <FaqSection faqs={faqs} />}
-    </div>
-  );
-}
-
-export function InfoGrid({ items }: { items: InfoCard[] }) {
-  return (
-    <section className="mt-16">
-      <div className="grid gap-4 md:grid-cols-3">
-        {items.map((item) => (
-          <article className="pixel-panel-raised p-5" key={item.title}>
-            <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
-              {item.label}
-            </p>
-            <h2 className="mt-4 text-xl font-black text-[var(--paper)]">
-              {item.title}
-            </h2>
-            <p className="mt-3 leading-7 text-[var(--paper-muted)]">
-              {item.body}
-            </p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function FaqSection({
-  faqs,
-  faqTitle = 'Quick answers',
-}: {
-  faqs: FaqItem[];
-  faqTitle?: string;
-}) {
-  return (
-    <section className="mt-16">
-      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="terminal-label">faqs</p>
-          <h2 className="mt-3 text-3xl font-black text-[var(--paper)]">
-            {faqTitle}
-          </h2>
-        </div>
-        <p className="max-w-md text-sm leading-6 text-[var(--paper-muted)]">
-          Practical notes about privacy, exporting, and getting cleaner pixel
-          art from real photos.
-        </p>
-      </div>
-      <dl className="grid gap-4 md:grid-cols-3">
-        {faqs.map((faq) => (
-          <div className="pixel-panel-raised p-5" key={faq.question}>
-            <dt className="font-mono text-sm text-[var(--paper)]">
-              {faq.question}
-            </dt>
-            <dd className="mt-3 leading-7 text-[var(--paper-muted)]">
-              {faq.answer}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+      {faqs && <StudioFaq faqs={faqs} />}
+      {mode === 'pixel' && <StudioRelatedTools currentPath={currentPath} />}
+    </StudioPage>
   );
 }

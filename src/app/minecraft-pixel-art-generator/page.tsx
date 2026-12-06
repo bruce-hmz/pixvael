@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { InfoGrid, PixelLanding } from '@/components/PixelLanding';
+import { PixelLanding } from '@/components/PixelLanding';
+import { StudioInfoGrid } from '@/components/studio/StudioSections';
 import { JsonLd } from '@/components/JsonLd';
 import {
   buildBreadcrumbSchema,
@@ -107,12 +108,12 @@ export default function MinecraftPixelArtGeneratorPage() {
       }}
       faqs={faqs}
     >
-      <section className="pixel-panel mt-16 p-6 sm:p-8">
-        <p className="terminal-label">how it generates</p>
-        <h2 className="mt-4 text-3xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-16 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">how it generates</p>
+        <h2 className="mt-4 text-3xl font-bold text-st-ink">
           From image to block map in one pass
         </h2>
-        <p className="mt-4 max-w-4xl text-lg leading-8 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-lg leading-8 text-st-ink-2">
           A Minecraft pixel art generator turns a picture into a build plan.
           Pixvael loads your image, scales it to the width you choose, and maps
           every cell to the nearest color in a palette of more than fifty
@@ -130,12 +131,12 @@ export default function MinecraftPixelArtGeneratorPage() {
         </p>
       </section>
 
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">after generation</p>
-        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">after generation</p>
+        <h2 className="mt-4 text-2xl font-bold text-st-ink">
           Edit blocks, test widths, and plan large builds without switching tools
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
           Generation is only step one. Unlike one-shot converters that lock you
           into an uneditable output, this page lets you switch widths instantly
           between 24, 32, 48, 64, and 128 blocks, toggle the survival-only
@@ -144,7 +145,7 @@ export default function MinecraftPixelArtGeneratorPage() {
           update live. Building a large multi-panel mural by hand? Open the{' '}
           <a
             href="/minecraft-pixel-art"
-            className="text-[var(--pixel-lime)] underline"
+            className="text-st-accent-text underline"
           >
             Minecraft build planner
           </a>{' '}
@@ -152,7 +153,7 @@ export default function MinecraftPixelArtGeneratorPage() {
           progress. Making a framed in-game map? Switch to the{' '}
           <a
             href="/minecraft-map-art-generator"
-            className="text-[var(--pixel-lime)] underline"
+            className="text-st-accent-text underline"
           >
             Minecraft map art generator
           </a>{' '}
@@ -160,18 +161,18 @@ export default function MinecraftPixelArtGeneratorPage() {
         </p>
       </section>
 
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">exports</p>
-        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">exports</p>
+        <h2 className="mt-4 text-2xl font-bold text-st-ink">
           Native build files, blueprint, materials, and project file
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
           The .schematic export carries the build itself into the game, while
           native .litematic and .mcstructure downloads match Java and Bedrock
           workflows. Choose a vertical orientation for murals and wall art,
           or flat orientation for free-form builds laid on the ground. For a
           fixed 128 × 128 Java map canvas, open the{' '}
-          <a href="/minecraft-map-art-generator" className="text-[var(--pixel-lime)] underline">
+          <a href="/minecraft-map-art-generator" className="text-st-accent-text underline">
             Minecraft Map Art generator
           </a>
           . The blueprint PNG keeps
@@ -182,46 +183,46 @@ export default function MinecraftPixelArtGeneratorPage() {
         </p>
       </section>
 
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">build modes &amp; survival planning</p>
-        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">build modes &amp; survival planning</p>
+        <h2 className="mt-4 text-2xl font-bold text-st-ink">
           Wall mural vs flat floor vs 128 × 128 map art
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
           Pick the orientation and edition format that match how you plan to
           place the blocks in your Minecraft world:
         </p>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
-          <div className="pixel-panel-raised p-5">
-            <h3 className="text-base font-black text-[var(--paper)]">
+          <div className="rounded-2xl border border-st-line bg-st-surface p-5">
+            <h3 className="text-base font-bold text-st-ink">
               Vertical Wall Mural (32–64 wide)
             </h3>
-            <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
+            <p className="mt-2 text-sm leading-6 text-st-ink-2">
               Best for survival bases, server spawns, and portraits. Uses wool,
               concrete, and terracotta for crisp vertical color, totaling ~16 to
               64 stacks of blocks. Export vertical <code>.litematic</code> or{' '}
               <code>.mcstructure</code>.
             </p>
           </div>
-          <div className="pixel-panel-raised p-5">
-            <h3 className="text-base font-black text-[var(--paper)]">
+          <div className="rounded-2xl border border-st-line bg-st-surface p-5">
+            <h3 className="text-base font-bold text-st-ink">
               Flat Ground Pixel Art (48–128 wide)
             </h3>
-            <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
+            <p className="mt-2 text-sm leading-6 text-st-ink-2">
               Ideal for large courtyard murals and overhead flyovers. Choose
               flat orientation before exporting so WorldEdit or Litematica
               pastes the layer directly along X/Z ground coordinates.
             </p>
           </div>
-          <div className="pixel-panel-raised p-5">
-            <h3 className="text-base font-black text-[var(--paper)]">
+          <div className="rounded-2xl border border-st-line bg-st-surface p-5">
+            <h3 className="text-base font-bold text-st-ink">
               Java 128 × 128 Map Art
             </h3>
-            <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
+            <p className="mt-2 text-sm leading-6 text-st-ink-2">
               Want an in-game framed map? Switch to the{' '}
               <a
                 href="/minecraft-map-art-generator"
-                className="text-[var(--pixel-lime)] underline"
+                className="text-st-accent-text underline"
               >
                 Minecraft map art generator
               </a>{' '}
@@ -232,12 +233,12 @@ export default function MinecraftPixelArtGeneratorPage() {
         </div>
       </section>
 
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">source images</p>
-        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">source images</p>
+        <h2 className="mt-4 text-2xl font-bold text-st-ink">
           What generates well
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
           What generates well follows the same rules as what builds well. One
           clear subject — a pet, a portrait, a logo, a character — becomes
           readable art, while busy scenes dissolve into noise at any width.
@@ -249,12 +250,12 @@ export default function MinecraftPixelArtGeneratorPage() {
         </p>
       </section>
 
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">basics</p>
-        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">basics</p>
+        <h2 className="mt-4 text-2xl font-bold text-st-ink">
           What is Minecraft pixel art?
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
           Minecraft pixel art recreates a photo, logo, character sprite, or
           illustration inside a Minecraft world by treating each full block as
           a single pixel. Players use it for survival base facades, server
@@ -266,7 +267,7 @@ export default function MinecraftPixelArtGeneratorPage() {
           and shading, and a 96–128 wide mural suits mega-bases or Creative
           pastes via Litematica, WorldEdit, or Bedrock Structure Blocks.
         </p>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+        <p className="mt-4 max-w-4xl text-base leading-7 text-st-ink-2">
           Unlike regular 2D pixel art where any RGB color is allowed, Minecraft
           pixel art is constrained by real block colors. Wool, concrete, and
           terracotta provide flat, matte hues that read cleanly from a distance,
@@ -276,7 +277,7 @@ export default function MinecraftPixelArtGeneratorPage() {
           If your goal is an in-game map item rather than a wall mural, use the{' '}
           <a
             href="/minecraft-map-art-generator"
-            className="text-[var(--pixel-lime)] underline"
+            className="text-st-accent-text underline"
           >
             128 × 128 Java Map Art generator
           </a>{' '}
@@ -285,12 +286,12 @@ export default function MinecraftPixelArtGeneratorPage() {
         </p>
       </section>
 
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">more pixel art &amp; craft tools</p>
-        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">more pixel art &amp; craft tools</p>
+        <h2 className="mt-4 text-2xl font-bold text-st-ink">
           More free pattern and pixel art generators
         </h2>
-        <p className="mt-3 max-w-4xl text-sm leading-6 text-[var(--paper-muted)]">
+        <p className="mt-3 max-w-4xl text-sm leading-6 text-st-ink-2">
           Every Pixvael tool runs 100% locally in your browser with no signup
           and no watermarks. Jump directly to another craft pattern, format
           converter, or Minecraft workflow:
@@ -343,87 +344,87 @@ export default function MinecraftPixelArtGeneratorPage() {
             <a
               key={tool.href}
               href={tool.href}
-              className="pixel-panel-raised block p-4 transition-colors hover:border-[var(--pixel-lime)]"
+              className="rounded-2xl border border-st-line bg-st-surface block p-4 transition-colors hover:border-st-accent"
             >
-              <p className="font-mono text-[11px] uppercase text-[var(--pixel-lime)]">
+              <p className="font-mono text-[11px] uppercase text-st-accent-text">
                 {tool.label}
               </p>
-              <h3 className="mt-1.5 text-base font-black text-[var(--paper)]">
+              <h3 className="mt-1.5 text-base font-bold text-st-ink">
                 {tool.title}
               </h3>
-              <p className="mt-1.5 text-xs leading-5 text-[var(--paper-muted)]">
+              <p className="mt-1.5 text-xs leading-5 text-st-ink-2">
                 {tool.body}
               </p>
             </a>
           ))}
         </div>
-        <p className="mt-4 text-xs leading-6 text-[var(--paper-muted)]">
+        <p className="mt-4 text-xs leading-6 text-st-ink-2">
           Format-specific converters:{' '}
-          <a href="/jpg-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+          <a href="/jpg-to-pixel-art" className="text-st-accent-text underline">
             JPG to pixel art
           </a>
           {' · '}
-          <a href="/png-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+          <a href="/png-to-pixel-art" className="text-st-accent-text underline">
             PNG to pixel art
           </a>
           {' · '}
-          <a href="/webp-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+          <a href="/webp-to-pixel-art" className="text-st-accent-text underline">
             WebP to pixel art
           </a>
           {' · '}
-          <a href="/photo-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+          <a href="/photo-to-pixel-art" className="text-st-accent-text underline">
             Photo to pixel art
           </a>
           {' · '}
-          <a href="/picture-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+          <a href="/picture-to-pixel-art" className="text-st-accent-text underline">
             Picture to pixel art
           </a>
           .
         </p>
       </section>
 
-      <section className="pixel-panel mt-8 p-6 sm:p-8">
-        <p className="terminal-label">learn the craft</p>
-        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+      <section className="rounded-2xl border border-st-line bg-st-surface mt-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">learn the craft</p>
+        <h2 className="mt-4 text-2xl font-bold text-st-ink">
           Minecraft pixel art tutorials
         </h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <a
             href="/tutorials/how-to-make-pixel-art-in-minecraft"
-            className="pixel-panel-raised block p-5 transition-colors hover:border-[var(--pixel-lime)]"
+            className="rounded-2xl border border-st-line bg-st-surface block p-5 transition-colors hover:border-st-accent"
           >
-            <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
+            <p className="font-mono text-xs uppercase text-st-accent-text">
               8 min · beginner
             </p>
-            <h3 className="mt-2 text-lg font-black text-[var(--paper)]">
+            <h3 className="mt-2 text-lg font-bold text-st-ink">
               How to Make Pixel Art in Minecraft
             </h3>
-            <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
+            <p className="mt-2 text-sm leading-6 text-st-ink-2">
               Grid sizes, building by hand from a reference, gathering
               materials, and the mistakes every beginner makes.
             </p>
           </a>
           <a
             href="/tutorials/minecraft-image-to-pixel-art-guide"
-            className="pixel-panel-raised block p-5 transition-colors hover:border-[var(--pixel-lime)]"
+            className="rounded-2xl border border-st-line bg-st-surface block p-5 transition-colors hover:border-st-accent"
           >
-            <p className="font-mono text-xs uppercase text-[var(--pixel-lime)]">
+            <p className="font-mono text-xs uppercase text-st-accent-text">
               15 min · complete guide
             </p>
-            <h3 className="mt-2 text-lg font-black text-[var(--paper)]">
+            <h3 className="mt-2 text-lg font-bold text-st-ink">
               Minecraft Image to Pixel Art: Complete Guide
             </h3>
-            <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
+            <p className="mt-2 text-sm leading-6 text-st-ink-2">
               Image prep, build size, block palettes and versions, editing,
               and every export — the full conversion walkthrough.
             </p>
           </a>
         </div>
-        <p className="mt-4 text-sm leading-6 text-[var(--paper-muted)]">
+        <p className="mt-4 text-sm leading-6 text-st-ink-2">
           More walkthroughs live in the{' '}
           <a
             href="/tutorials"
-            className="text-[var(--pixel-lime)] underline"
+            className="text-st-accent-text underline"
           >
             tutorial directory
           </a>
@@ -431,7 +432,7 @@ export default function MinecraftPixelArtGeneratorPage() {
         </p>
       </section>
 
-      <InfoGrid
+      <StudioInfoGrid
         items={[
           {
             label: 'palette',
