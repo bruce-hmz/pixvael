@@ -101,27 +101,21 @@ export default function MinecraftMapArtGeneratorPage() {
           </a>
           , where you choose the build width and can make vertical murals or
           Bedrock structures. Multi-map layouts are visible as a future path,
-          but the current tool keeps 1 × 1 production quality first. For the
-          rest of the Minecraft flow, start with a quick{' '}
+          but the current tool keeps 1 × 1 production quality first. For
+          flexible wall murals, custom widths, or block-by-block editing, use
+          the{' '}
           <a
-            href="/image-to-minecraft-pixel-art"
+            href="/minecraft-pixel-art-generator"
             className="text-[var(--pixel-lime)] underline"
           >
-            image-to-Minecraft conversion
+            Minecraft pixel art generator
           </a>
-          , compare widths on the{' '}
-          <a
-            href="/minecraft-pixel-art-converter"
-            className="text-[var(--pixel-lime)] underline"
-          >
-            size converter
-          </a>
-          , and track larger builds with the{' '}
+          , and track larger survival builds section by section with the{' '}
           <a
             href="/minecraft-pixel-art"
             className="text-[var(--pixel-lime)] underline"
           >
-            Minecraft pixel art planner
+            Minecraft pixel art build planner
           </a>
           .
         </p>

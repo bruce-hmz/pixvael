@@ -165,10 +165,10 @@ export function PixelLanding({
                 workflow
               </p>
               <p className="mt-2 text-sm leading-6 text-[var(--paper-muted)]">
-                The Minecraft flow is linear. Start with one image, compare the
-                size tradeoff, tighten the blocks if needed, then finish with a
-                sectioned planner. Map Art stays on its own 128 × 128 Java map
-                canvas so its build geometry stays predictable.
+                Generate, edit blocks, and export native build files on one
+                page — then jump to the sectioned build planner for large
+                survival murals, or switch to Java Map Art for a flat 128 × 128
+                map canvas.
               </p>
               <a
                 href="/minecraft-pixel-art-generator"
@@ -185,40 +185,23 @@ export function PixelLanding({
                   Minecraft pixel art generator →
                 </span>
                 <span className="mt-1 block text-xs leading-5 text-[var(--paper-muted)]">
-                  Convert, edit blocks, and export a native build file on one page.
+                  Convert, edit blocks cell by cell, and export .litematic,
+                  .mcstructure, or .schematic on one page.
                 </span>
               </a>
               <div className="mt-3 grid gap-2">
                 {[
                   {
+                    href: '/minecraft-pixel-art',
+                    step: 'PLAN',
+                    title: 'Build planner',
+                    body: 'Split large builds into 8×8 or 16×16 zones and track progress.',
+                  },
+                  {
                     href: '/minecraft-map-art-generator',
                     step: 'MAP',
                     title: 'Java Map Art',
                     body: '1 × 1 map canvas with a flat 128 × 128 native export.',
-                  },
-                  {
-                    href: '/image-to-minecraft-pixel-art',
-                    step: '01',
-                    title: 'Image to Minecraft',
-                    body: 'Fast single-size block map and material list.',
-                  },
-                  {
-                    href: '/minecraft-pixel-art-converter',
-                    step: '02',
-                    title: 'Compare sizes',
-                    body: 'Check 24, 32, 48, and 64 blocks side by side.',
-                  },
-                  {
-                    href: '/minecraft-pixel-art-maker',
-                    step: '03',
-                    title: 'Edit blocks',
-                    body: 'Paint, pick, or restore individual cells.',
-                  },
-                  {
-                    href: '/minecraft-pixel-art',
-                    step: '04',
-                    title: 'Build planner',
-                    body: 'Track sections and progress on larger builds.',
                   },
                 ].map((step) => (
                   <MinecraftWorkflowLink
@@ -229,24 +212,12 @@ export function PixelLanding({
                     body={step.body}
                     fromStep={minecraftStep}
                     toStep={
-                      step.href === '/image-to-minecraft-pixel-art'
-                        ? 'convert'
-                        : step.href === '/minecraft-pixel-art-converter'
-                          ? 'compare'
-                          : step.href === '/minecraft-pixel-art-maker'
-                            ? 'edit'
-                            : step.href === '/minecraft-map-art-generator'
-                              ? 'generate'
-                              : 'build'
+                      step.href === '/minecraft-map-art-generator'
+                        ? 'generate'
+                        : 'build'
                     }
                     active={
-                      (minecraftStep === 'convert' &&
-                        step.href === '/image-to-minecraft-pixel-art') ||
-                      (minecraftStep === 'compare' &&
-                        step.href === '/minecraft-pixel-art-converter') ||
-                      (minecraftStep === 'edit' &&
-                        step.href === '/minecraft-pixel-art-maker') ||
-                      (minecraftStep === 'generate' &&
+                      (minecraftTool === 'map-art' &&
                         step.href === '/minecraft-map-art-generator') ||
                       (minecraftStep === 'build' &&
                         step.href === '/minecraft-pixel-art')

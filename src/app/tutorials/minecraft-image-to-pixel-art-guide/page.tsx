@@ -134,14 +134,14 @@ export default function MinecraftImageToPixelArtGuidePage() {
           material bill, not doubles it.
         </p>
         <p>
-          The cheap way to decide is to try several. The{' '}
-          <TutorialLink href="/minecraft-pixel-art-converter">
-            size converter
+          The cheap way to decide is to try several widths right inside the{' '}
+          <TutorialLink href="/minecraft-pixel-art-generator">
+            Minecraft pixel art generator
           </TutorialLink>{' '}
-          renders 24, 32, 48, and 64 side by side from the same image so
+          — toggle between 24, 32, 48, and 64 blocks wide from the same image so
           you can see exactly where a face stops reading as a face. Convert
-          small, confirm the silhouette, scale up — re-running the
-          conversion is instant and free.
+          small, confirm the silhouette, scale up — re-running the conversion is
+          instant and free.
         </p>
       </TutorialSection>
 
@@ -191,8 +191,9 @@ export default function MinecraftImageToPixelArtGuidePage() {
           Automatic mapping gets you 95% of the way; the last 5% is taste.
           Eyes come out half a block off, an edge needs one dark cell to
           snap into focus, a highlight bleeds into the background. The{' '}
-          <TutorialLink href="/minecraft-pixel-art-maker">
-            maker tool
+          block editor built into the{' '}
+          <TutorialLink href="/minecraft-pixel-art-generator">
+            Minecraft pixel art generator
           </TutorialLink>{' '}
           exists for exactly this: paint replaces a cell with any palette
           block, pick samples an existing cell, restore puts back the

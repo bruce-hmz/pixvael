@@ -150,23 +150,15 @@ export default function ImageToPixelArtPage() {
           >
             WebP
           </a>{' '}
-          pages. Builds destined for a block game start with the{' '}
-          <a
-            href="/image-to-minecraft-pixel-art"
-           
-          >
-            image-to-Minecraft flow
-          </a>
-          , which adds material lists and sectioned blueprints on top of the
-          pixel art. If you already know you want a build-ready Minecraft
-          project with native exports and block editing, use the{' '}
-          <a
-            href="/minecraft-pixel-art-generator"
-           
-          >
+          pages. Builds destined for Minecraft start in the{' '}
+          <a href="/minecraft-pixel-art-generator">
             Minecraft pixel art generator
           </a>
-          .
+          , which adds 52-block mapping, block-by-block editing, survival stack
+          counts, and native <code>.litematic</code> / <code>.mcstructure</code>{' '}
+          exports on top of pixel art. For large survival murals built by hand,
+          use the{' '}
+          <a href="/minecraft-pixel-art">Minecraft build planner</a>.
         </p>
       </StudioProse>
 

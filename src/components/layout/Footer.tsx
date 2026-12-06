@@ -22,11 +22,8 @@ const FOOTER_GROUPS = [
     heading: 'Minecraft Pixel Art',
     links: [
       { href: '/minecraft-pixel-art-generator', label: 'Minecraft Pixel Art Generator' },
-      { href: '/minecraft-map-art-generator', label: 'Minecraft Map Art Generator' },
-      { href: '/image-to-minecraft-pixel-art', label: 'Image to Minecraft Pixel Art' },
       { href: '/minecraft-pixel-art', label: 'Minecraft Build Planner' },
-      { href: '/minecraft-pixel-art-maker', label: 'Minecraft Pixel Art Maker' },
-      { href: '/minecraft-pixel-art-converter', label: 'Minecraft Size Converter' },
+      { href: '/minecraft-map-art-generator', label: 'Minecraft Map Art Generator' },
     ],
   },
   {

@@ -13,7 +13,7 @@ import {
   MINECRAFT_CANONICAL_BLOCKS,
   MINECRAFT_PALETTE,
   MINECRAFT_VERSIONS,
-  blocksForVersion,
+  filterMinecraftBlocks,
   formatMinecraftStacks,
   isMinecraftVersionId,
   type MinecraftBlock,
@@ -79,11 +79,12 @@ const MINECRAFT_GRID_MIN = 16;
 const MINECRAFT_GRID_MAX = 128;
 const MINECRAFT_GRID_STEP = 8;
 const CONVERTER_WIDTHS = [24, 32, 48, 64] as const;
+const MINECRAFT_WIDTH_PRESETS = [24, 32, 48, 64, 96, 128] as const;
 const CONVERTER_SAMPLES = [
-  { id: 'portrait', label: 'Portrait', src: '/hero-portrait-v2.jpg' },
-  { id: 'cat', label: 'Cat', src: '/hero-cat.jpg' },
-  { id: 'hero', label: 'Game hero', src: '/hero-character.jpg' },
-  { id: 'minecraft', label: 'Minecraft scene', src: '/hero-minecraft.jpg' },
+  { id: 'minecraft', label: 'Minecraft scene', src: '/hero-minecraft.jpg', thumb: '/hero-minecraft.webp' },
+  { id: 'hero', label: 'Game hero', src: '/hero-character.jpg', thumb: '/hero-character.webp' },
+  { id: 'cat', label: 'Cat', src: '/hero-cat.jpg', thumb: '/hero-cat.webp' },
+  { id: 'portrait', label: 'Portrait', src: '/hero-portrait-v2.jpg', thumb: '/hero-portrait-v2-640.avif' },
 ] as const;
 
 type Props = {
@@ -140,6 +141,7 @@ function minecraftStateKey(input: {
   minecraftTool: Props['minecraftTool'];
   edition: 'java' | 'bedrock';
   blockVersion: MinecraftVersionId;
+  survivalOnly?: boolean;
   gridWidth: number;
   gridHeight: number;
   crop: CropState;
@@ -152,6 +154,7 @@ function minecraftStateKey(input: {
     input.minecraftTool,
     input.edition,
     input.blockVersion,
+    ...(input.survivalOnly ? ['survival'] : []),
     `${input.gridWidth}x${input.gridHeight}`,
     cropFingerprint(input.crop),
     input.dither ? 'dither' : 'flat',
@@ -244,8 +247,9 @@ export function PixelConverter({
   const [editHistory, setEditHistory] = useState<string[][]>([]);
   const [editHistoryIndex, setEditHistoryIndex] = useState(-1);
   const [converterPreviews, setConverterPreviews] = useState<ConverterPreview[]>([]);
-  // 方块版本筛选(latest=全部 52 块;1.9/1.12/1.17 逐级收紧可用方块)
+  // 方块版本筛选(latest=全部 52 块;1.9/1.12/1.17 逐级收紧可用方块)与生存易收集开关
   const [blockVersion, setBlockVersion] = useState<MinecraftVersionId>('latest');
+  const [survivalOnly, setSurvivalOnly] = useState(false);
   const [schematicOrientation, setSchematicOrientation] =
     useState<SchematicOrientation>('vertical');
   const [edition, setEdition] = useState<'java' | 'bedrock'>('java');
@@ -258,8 +262,8 @@ export function PixelConverter({
   const projectInputRef = useRef<HTMLInputElement>(null);
   // useMemo 稳定数组引用,避免 render 回调身份变化导致防抖重渲染
   const versionBlocks = useMemo(
-    () => blocksForVersion(blockVersion),
-    [blockVersion],
+    () => filterMinecraftBlocks(blockVersion, { survivalOnly }),
+    [blockVersion, survivalOnly],
   );
 
   const trackPixelEvent = useCallback(
@@ -414,6 +418,7 @@ export function PixelConverter({
           minecraftTool,
           edition,
           blockVersion,
+          survivalOnly,
           gridWidth: resultData.width,
           gridHeight: resultData.height,
           crop,
@@ -528,6 +533,7 @@ export function PixelConverter({
           minecraftTool,
           edition,
           blockVersion,
+          survivalOnly,
           gridWidth: nextGrid.columns,
           gridHeight: nextGrid.rows,
           crop,
@@ -631,6 +637,7 @@ export function PixelConverter({
     trackPixelEvent,
     versionBlocks,
     blockVersion,
+    survivalOnly,
     crop,
     edition,
     isMinecraftMapArt,
@@ -779,13 +786,14 @@ export function PixelConverter({
       minecraftTool,
       edition,
       blockVersion,
+      survivalOnly,
       gridWidth: minecraftGrid.columns,
       gridHeight: minecraftGrid.rows,
       crop,
       dither,
     });
     localStorage.setItem(progressKey, JSON.stringify(Array.from(completedCells)));
-  }, [blockVersion, completedCells, crop, dither, edition, isMinecraftMode, minecraftGrid, mode, minecraftTool, sourceId]);
+  }, [blockVersion, completedCells, crop, dither, edition, isMinecraftMode, minecraftGrid, mode, minecraftTool, sourceId, survivalOnly]);
 
   useEffect(() => {
     if (!isMinecraftMode || image || pendingProjectRef.current) return;
@@ -987,6 +995,7 @@ export function PixelConverter({
             minecraftTool,
             edition,
             blockVersion,
+            survivalOnly,
             gridWidth: minecraftGrid.columns,
             gridHeight: minecraftGrid.rows,
             crop,
@@ -1008,7 +1017,7 @@ export function PixelConverter({
       }
       return nextCells;
     });
-  }, [blockVersion, crop, dither, edition, minecraftGrid, minecraftTool, mode, sourceId, trackPixelEvent]);
+  }, [blockVersion, crop, dither, edition, minecraftGrid, minecraftTool, mode, sourceId, survivalOnly, trackPixelEvent]);
 
   const selectMinecraftCell = useCallback(
     (cell: MinecraftCell | null) => {
@@ -1510,6 +1519,7 @@ export function PixelConverter({
       minecraftTool,
       edition,
       blockVersion,
+      survivalOnly,
       gridWidth: minecraftGrid.columns,
       gridHeight: minecraftGrid.rows,
       crop,
@@ -1552,6 +1562,7 @@ export function PixelConverter({
           minecraftTool,
           edition,
           blockVersion,
+          survivalOnly,
           gridWidth: minecraftGrid.columns,
           gridHeight: minecraftGrid.rows,
           crop,
@@ -1630,6 +1641,7 @@ export function PixelConverter({
             minecraftTool,
             edition,
             blockVersion,
+            survivalOnly,
             gridWidth: minecraftGrid.columns,
             gridHeight: minecraftGrid.rows,
             crop,
@@ -1758,62 +1770,194 @@ export function PixelConverter({
 
       {!image ? (
         <div className="m-4">
-          <button
-            type="button"
-            onDragOver={(e) => {
-              e.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className={`checker-field flex min-h-[340px] w-full cursor-pointer flex-col items-center justify-center border-2 border-dashed p-6 text-center transition-colors sm:p-10 ${
-              isDragging
-                ? 'border-[var(--pixel-lime)] bg-[rgba(184,255,61,0.1)]'
-                : 'border-[var(--line-bright)] hover:border-[var(--pixel-lime)]'
-            }`}
+          <div
+            className={
+              isMinecraftMode && !isMinecraftMapArt
+                ? 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_270px]'
+                : ''
+            }
           >
-            <span
-              className="mb-7 grid size-24 grid-cols-4 gap-1"
-              aria-hidden="true"
+            <button
+              type="button"
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragging(true);
+              }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={handleDrop}
+              onClick={() => fileInputRef.current?.click()}
+              className={`checker-field flex min-h-[320px] w-full cursor-pointer flex-col items-center justify-center border-2 border-dashed p-6 text-center transition-colors sm:p-8 ${
+                isDragging
+                  ? 'border-[var(--pixel-lime)] bg-[rgba(184,255,61,0.1)]'
+                  : 'border-[var(--line-bright)] hover:border-[var(--pixel-lime)]'
+              }`}
             >
-              {Array.from({ length: 16 }).map((_, i) => (
-                <span
-                  key={i}
-                  className={
-                    i === 5 || i === 6 || i === 9 || i === 10
-                      ? 'bg-[var(--pixel-lime)]'
-                      : i % 3 === 0
-                        ? 'bg-[var(--pixel-gold)]'
-                        : 'bg-[rgba(246,241,223,0.2)]'
-                  }
-                />
-              ))}
-            </span>
-            <span className="font-pixel text-lg leading-relaxed text-[var(--paper)] sm:text-2xl">
-              {isMinecraftMapArt ? 'Choose an image for map art' : isMinecraftMode ? 'Choose a build image' : 'Upload image'}
-            </span>
-            <span className="mt-4 max-w-md text-sm leading-6 text-[var(--paper-muted)] sm:text-base">
-              {isMinecraftMode
-                ? isMinecraftMapArt
-                  ? 'Drop a clear JPG, PNG, or WebP. Pixvael crops it to a square 128 × 128 Java map canvas locally.'
-                  : 'Drop a clear JPG, PNG, or WebP. Pixvael will map it to Minecraft blocks and build a material list locally.'
-                : 'Drop a JPG, PNG, or WebP here. The conversion runs in your browser, so the source image stays on your machine.'}
-            </span>
-            <span className="pixel-button mt-7 text-sm">Choose file</span>
-          </button>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 border border-[var(--line)] bg-black/30 px-4 py-3 font-mono text-xs">
-            <span className="text-[var(--paper-muted)]">Or try an example:</span>
-            {CONVERTER_SAMPLES.map((sample) => (
-              <button
-                key={sample.id}
-                type="button"
-                onClick={() => handleSample(sample)}
-                className="min-h-9 cursor-pointer border border-[var(--line-bright)] bg-black/40 px-3 py-1.5 text-[var(--paper)] transition-colors hover:border-[var(--pixel-lime)] hover:text-[var(--pixel-lime)]"
+              <span
+                className="mb-6 grid size-20 grid-cols-4 gap-1"
+                aria-hidden="true"
               >
-                {sample.label}
-              </button>
-            ))}
+                {Array.from({ length: 16 }).map((_, i) => (
+                  <span
+                    key={i}
+                    className={
+                      i === 5 || i === 6 || i === 9 || i === 10
+                        ? 'bg-[var(--pixel-lime)]'
+                        : i % 3 === 0
+                          ? 'bg-[var(--pixel-gold)]'
+                          : 'bg-[rgba(246,241,223,0.2)]'
+                    }
+                  />
+                ))}
+              </span>
+              <span className="font-pixel text-lg leading-relaxed text-[var(--paper)] sm:text-2xl">
+                {isMinecraftMapArt ? 'Choose an image for map art' : isMinecraftMode ? 'Choose a build image' : 'Upload image'}
+              </span>
+              <span className="mt-3 max-w-md text-sm leading-6 text-[var(--paper-muted)] sm:text-base">
+                {isMinecraftMode
+                  ? isMinecraftMapArt
+                    ? 'Drop a clear JPG, PNG, or WebP. Pixvael crops it to a square 128 × 128 Java map canvas locally.'
+                    : 'Drop a clear JPG, PNG, or WebP. Pixvael will map it to Minecraft blocks and build a material list locally.'
+                  : 'Drop a JPG, PNG, or WebP here. The conversion runs in your browser, so the source image stays on your machine.'}
+              </span>
+              <span className="pixel-button mt-6 text-sm">Choose file</span>
+            </button>
+
+            {isMinecraftMode && !isMinecraftMapArt && (
+              <div
+                aria-label="Build settings"
+                className="flex flex-col justify-between gap-4 border border-[var(--line)] bg-black/35 p-4"
+              >
+                <div className="space-y-4">
+                  <div>
+                    <div className="flex items-center justify-between font-mono text-xs">
+                      <label htmlFor="preupload-mc-width" className="uppercase text-[var(--paper)]">
+                        Build width
+                      </label>
+                      <span className="text-[var(--pixel-lime)]">
+                        {targetBlocksAcross} blocks
+                      </span>
+                    </div>
+                    <input
+                      id="preupload-mc-width"
+                      type="range"
+                      min={MINECRAFT_GRID_MIN}
+                      max={MINECRAFT_GRID_MAX}
+                      step={MINECRAFT_GRID_STEP}
+                      value={targetBlocksAcross}
+                      onChange={(event) => setTargetBlocksAcross(Number(event.target.value))}
+                      className="range-control mt-2 w-full"
+                    />
+                    <div className="mt-2 grid grid-cols-3 gap-1.5 font-mono text-xs">
+                      {MINECRAFT_WIDTH_PRESETS.map((width) => (
+                        <button
+                          key={width}
+                          type="button"
+                          aria-pressed={targetBlocksAcross === width}
+                          onClick={() => setTargetBlocksAcross(width)}
+                          className={`min-h-8 cursor-pointer border px-2 transition-colors ${
+                            targetBlocksAcross === width
+                              ? 'border-[var(--pixel-lime)] bg-[rgba(184,255,61,0.16)] text-[var(--pixel-lime)]'
+                              : 'border-[var(--line-bright)] bg-black/30 text-[var(--paper-muted)] hover:border-[var(--pixel-lime)] hover:text-[var(--paper)]'
+                          }`}
+                        >
+                          {width}w
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between font-mono text-xs">
+                      <span className="uppercase text-[var(--paper)]">Block palette</span>
+                      <span className="text-[var(--pixel-lime)]">
+                        {versionBlocks.length} blocks
+                      </span>
+                    </div>
+                    <div className="mt-2 grid grid-cols-1 gap-2">
+                      <select
+                        value={edition}
+                        onChange={(event) => setEdition(event.target.value as 'java' | 'bedrock')}
+                        aria-label="Minecraft edition"
+                        className="control-field w-full px-2.5 py-1.5 text-xs"
+                      >
+                        <option value="java">Java Edition</option>
+                        <option value="bedrock">Bedrock Edition</option>
+                      </select>
+                      <select
+                        value={blockVersion}
+                        onChange={(event) => {
+                          if (isMinecraftVersionId(event.target.value)) {
+                            setBlockVersion(event.target.value);
+                          }
+                        }}
+                        aria-label="Filter blocks by Minecraft version"
+                        className="control-field w-full px-2.5 py-1.5 text-xs"
+                      >
+                        {MINECRAFT_VERSIONS.map((version) => (
+                          <option key={version.id} value={version.id}>
+                            {version.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <label className="flex cursor-pointer items-start gap-2.5 border border-[var(--line)] bg-black/30 p-2.5 text-xs">
+                    <input
+                      type="checkbox"
+                      checked={survivalOnly}
+                      onChange={(event) => setSurvivalOnly(event.target.checked)}
+                      className="mt-0.5 h-4 w-4 accent-[var(--pixel-lime)]"
+                    />
+                    <span className="leading-5 text-[var(--paper-muted)]">
+                      <span className="block font-mono text-[var(--paper)]">
+                        Survival blocks only
+                      </span>
+                      Wool, oak planks, stone &amp; sandstone ({survivalOnly ? versionBlocks.length : 19} easy-to-farm blocks).
+                    </span>
+                  </label>
+                </div>
+
+                <p className="border-t border-[var(--line)] pt-3 font-mono text-[11px] leading-5 text-[var(--paper-muted)]">
+                  Includes block-by-block editor, survival stacks &amp; native .litematic / .mcstructure / .schematic export.
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-4 border border-[var(--line)] bg-black/30 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span className="uppercase text-[var(--pixel-lime)]">
+                Try a template — click to load instantly
+              </span>
+              <span className="text-[var(--paper-muted)]">
+                No file needed · runs locally
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {CONVERTER_SAMPLES.map((sample) => (
+                <button
+                  key={sample.id}
+                  type="button"
+                  onClick={() => handleSample(sample)}
+                  className="group cursor-pointer overflow-hidden border border-[var(--line-bright)] bg-black/45 text-left transition-colors hover:border-[var(--pixel-lime)]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 静态本地示例图 */}
+                  <img
+                    src={sample.thumb}
+                    alt=""
+                    aria-hidden="true"
+                    width={160}
+                    height={80}
+                    decoding="async"
+                    className="h-20 w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                  />
+                  <span className="block truncate px-2.5 py-2 font-mono text-xs text-[var(--paper)] group-hover:text-[var(--pixel-lime)]">
+                    {sample.label}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       ) : (
@@ -2059,8 +2203,26 @@ export function PixelConverter({
                   <p className="mt-2 text-xs leading-5 text-[var(--paper-muted)]">
                     {isMinecraftMapArt
                       ? 'Java map palette: wool and terracotta colors with a fixed flat-map canvas.'
-                      : `${versionBlocks.length} wool, terracotta, concrete, and stone colors. Older versions keep every color buildable by shifting to wool and terracotta.`}
+                      : survivalOnly
+                        ? `${versionBlocks.length} easy survival blocks (wool, oak planks, stone, sandstone).`
+                        : `${versionBlocks.length} wool, terracotta, concrete, and stone colors. Older versions keep every color buildable by shifting to wool and terracotta.`}
                   </p>
+                  {!isMinecraftMapArt && (
+                    <label className="mt-3 flex cursor-pointer items-center gap-2.5 border-t border-[var(--line)] pt-2.5 text-xs text-[var(--paper-muted)]">
+                      <input
+                        type="checkbox"
+                        checked={survivalOnly}
+                        onChange={(event) => setSurvivalOnly(event.target.checked)}
+                        className="h-4 w-4 accent-[var(--pixel-lime)]"
+                      />
+                      <span>
+                        <strong className="font-mono text-[var(--paper)]">
+                          Survival blocks only
+                        </strong>{' '}
+                        (skip concrete, terracotta &amp; deepslate)
+                      </span>
+                    </label>
+                  )}
                   <div
                     className="mt-3 flex gap-1"
                     aria-label={currentPalette.name}
@@ -2440,10 +2602,10 @@ export function PixelConverter({
                 Open in build planner
               </a>
               <a
-                href={`/minecraft-pixel-art-maker?width=${targetBlocksAcross}`}
+                href={`/minecraft-pixel-art-generator?width=${targetBlocksAcross}`}
                 className="pixel-button text-sm"
               >
-                Refine blocks in maker
+                Refine blocks in generator
               </a>
             </div>
             </>

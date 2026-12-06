@@ -4,7 +4,9 @@ import {
   blocksForVersion,
   compareMinecraftVersions,
   countMinecraftMaterials,
+  filterMinecraftBlocks,
   formatMinecraftStacks,
+  isEasySurvivalBlock,
   MINECRAFT_BLOCKS,
   paletteForVersion,
 } from '../src/lib/minecraft-blocks.ts';
@@ -83,6 +85,16 @@ test('version filters match block introductions', () => {
   assert.ok(legacy.every((block) => !block.id.endsWith('-concrete')));
   // 未知版本 id 回落 latest
   assert.equal(blocksForVersion('9.9').length, 52);
+});
+
+test('survivalOnly filter limits palette to 19 renewable/easy-to-farm blocks', () => {
+  const easy = filterMinecraftBlocks('latest', { survivalOnly: true });
+  assert.equal(easy.length, 19);
+  assert.ok(easy.every(isEasySurvivalBlock));
+  assert.ok(easy.some((b) => b.id === 'white-wool'));
+  assert.ok(easy.some((b) => b.id === 'oak-planks'));
+  assert.ok(easy.every((b) => !b.id.endsWith('-concrete') && !b.id.endsWith('-terracotta') && b.id !== 'deepslate'));
+  assert.equal(filterMinecraftBlocks('latest', { survivalOnly: false }).length, 52);
 });
 
 test('version palettes reuse the minecraft palette id', () => {

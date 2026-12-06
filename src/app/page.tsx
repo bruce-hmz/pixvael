@@ -120,21 +120,17 @@ const showcaseCases = [
     title: 'Image to Minecraft Pixel Art',
     body: (
       <>
-        <a
-          href="/image-to-minecraft-pixel-art"
-          className="text-[var(--pixel-lime)] underline"
-        >
-          Convert an image to Minecraft pixel art
-        </a>{' '}
-        you can rebuild in a world. The{' '}
+        Convert any photo into real Minecraft blocks you can rebuild in-game.
+        The{' '}
         <a
           href="/minecraft-pixel-art-generator"
           className="text-[var(--pixel-lime)] underline"
         >
-          minecraft pixel art generator
+          Minecraft pixel art generator
         </a>{' '}
-        maps every cell to a real block, edits block by block, and exports
-        .schematic files with material counts.
+        maps every cell to 52 buildable blocks, lets you edit block by block,
+        and exports native .litematic, .mcstructure, and .schematic files with
+        survival stack counts.
       </>
     ),
     image: '/hero-minecraft.webp',
@@ -527,34 +523,19 @@ export default function Home() {
             <ul className="mt-4 grid gap-3">
               {[
                 {
-                  href: '/image-to-minecraft-pixel-art',
-                  name: 'Image to Minecraft Pixel Art',
-                  desc: 'One image in — a block map and material list out.',
+                  href: '/minecraft-pixel-art-generator',
+                  name: 'Minecraft Pixel Art Generator',
+                  desc: 'Convert images to 52 real blocks, edit cell by cell, and export .litematic, .mcstructure, and .schematic files.',
                 },
                 {
                   href: '/minecraft-pixel-art',
-                  name: 'Minecraft Pixel Art',
-                  desc: 'Section-by-section build planner with progress tracking.',
-                },
-                {
-                  href: '/minecraft-pixel-art-generator',
-                  name: 'Minecraft Pixel Art Generator',
-                  desc: 'Generate, edit blocks, export build files with material counts.',
-                },
-                {
-                  href: '/minecraft-pixel-art-converter',
-                  name: 'Minecraft Pixel Art Converter',
-                  desc: 'Compare 24, 32, 48, and 64 block sizes side by side.',
-                },
-                {
-                  href: '/minecraft-pixel-art-maker',
-                  name: 'Minecraft Pixel Art Maker',
-                  desc: 'Paint, pick, and restore individual blocks by hand.',
+                  name: 'Minecraft Pixel Art Build Planner',
+                  desc: 'Split larger builds into sections with saved local progress and material counts.',
                 },
                 {
                   href: '/minecraft-map-art-generator',
                   name: 'Minecraft Map Art Generator',
-                  desc: 'Java map art on a flat 128 × 128 canvas.',
+                  desc: 'Java map art on a flat 128 × 128 canvas with crop controls.',
                 },
               ].map((tool) => (
                 <li key={tool.href}>

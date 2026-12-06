@@ -44,19 +44,34 @@ const faqs = [
     answer:
       'Yes. Every block type shows its exact block count plus Survival stack equivalents (64 blocks per stack), alongside total estimated stacks across the whole build and a downloadable CSV shopping list.',
   },
+  {
+    question: 'How do I import a .schematic or .litematic file into Minecraft Java Edition?',
+    answer:
+      'For Litematica (Fabric/Forge), drop the downloaded .litematic file into your .minecraft/schematics folder, press M in game to open the Litematica menu, load the schematic, and place the hologram. For WorldEdit, place the .schematic file inside plugins/WorldEdit/schematics (or config/worldedit/schematics on single-player) and run //schem load <name> followed by //paste.',
+  },
+  {
+    question: 'How do I import a .mcstructure file on Minecraft Bedrock Edition?',
+    answer:
+      'Export the native .mcstructure file from this page, place it inside a Bedrock behavior pack under structures/<name>.mcstructure (or import via an add-on pack), then give yourself a Structure Block (/give @s structure_block), switch it to Load mode, type your structure name, and load the pixel art directly into your world.',
+  },
+  {
+    question: 'What is the best grid width for a first Minecraft pixel art build?',
+    answer:
+      'Start at 24–32 blocks wide for simple logos, sprites, and quick survival builds (under 16 stacks total). Use 48–64 blocks wide for recognizable portraits and characters, and reserve 96–128 blocks for large server murals or flat 128 × 128 Java Map Art.',
+  },
 ];
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Minecraft Pixel Art Generator — Free Block Art & Litematic Tool',
+    absolute: 'Minecraft Pixel Art Generator — Free Block Editor & .litematic Export',
   },
   description:
-    'Free Minecraft pixel art generator: convert any image to 52 real blocks, view survival stacks, edit block by block, and export native .litematic, .mcstructure, and .schematic files locally.',
+    'Convert any image to Minecraft blocks free: edit block by block, filter survival blocks, count stacks, and export native .litematic, .mcstructure, and .schematic files locally.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'Minecraft Pixel Art Generator — Free Block Art & Litematic Tool',
+    title: 'Minecraft Pixel Art Generator — Free Block Editor & .litematic Export',
     description:
-      'Convert any image to Minecraft blocks free. Edit your pixel art, count survival stacks, and export native Java .litematic, Bedrock .mcstructure, and WorldEdit .schematic files.',
+      'Convert any image to Minecraft pixel art with block-by-block editing, survival stack counts, and native Java .litematic, Bedrock .mcstructure, and WorldEdit .schematic exports.',
     url: pageUrl,
     images: [{ url: '/hero-minecraft.jpg', width: 1024, height: 559 }],
   },
@@ -67,7 +82,7 @@ export default function MinecraftPixelArtGeneratorPage() {
   return (
     <PixelLanding
       eyebrow="/ minecraft pixel art generator"
-      breadcrumbs={[{ name: 'Minecraft Pixel Art', href: '/minecraft-pixel-art' }]}
+      breadcrumbs={[{ name: 'Minecraft Build Planner', href: '/minecraft-pixel-art' }]}
       title="Minecraft pixel art generator"
       description="Convert any image into 52 real Minecraft blocks, edit cell by cell, count survival stacks, and export native .litematic, .mcstructure, and .schematic files — 100% in your browser."
       defaultPixelSize={12}
@@ -75,7 +90,12 @@ export default function MinecraftPixelArtGeneratorPage() {
       mode="minecraft"
       minecraftTool="generator"
       minecraftStep="generate"
-      facts={['52 blocks · 1.9–1.21+', '.litematic · .mcstructure', 'survival stack BOM']}
+      facts={[
+        'block-by-block editor',
+        '.litematic · .mcstructure · .schematic',
+        '52 blocks · survival stacks',
+        'no signup',
+      ]}
       howTo={{
         name: 'How to use the Minecraft pixel art generator',
         steps: [
@@ -113,42 +133,30 @@ export default function MinecraftPixelArtGeneratorPage() {
       <section className="pixel-panel mt-8 p-6 sm:p-8">
         <p className="terminal-label">after generation</p>
         <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
-          The generated grid is step one
+          Edit blocks, test widths, and plan large builds without switching tools
         </h2>
         <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
-          Generation starts a pipeline, and the next stages are one click
-          away. A block came out wrong? The editor on this page paints, picks,
-          and restores individual cells. Torn between 24, 32, 48, and 64
-          wide? The{' '}
-          <a
-            href="/minecraft-pixel-art-converter"
-            className="text-[var(--pixel-lime)] underline"
-          >
-            size converter
-          </a>{' '}
-          shows all four side by side. Building something big? The{' '}
+          Generation is only step one. Unlike one-shot converters that lock you
+          into an uneditable output, this page lets you switch widths instantly
+          between 24, 32, 48, 64, and 128 blocks, toggle the survival-only
+          block filter, and repaint, pick, or restore any individual block with
+          full undo history — while your survival stack counts and exports
+          update live. Building a large multi-panel mural by hand? Open the{' '}
           <a
             href="/minecraft-pixel-art"
             className="text-[var(--pixel-lime)] underline"
           >
-            build planner
+            Minecraft build planner
           </a>{' '}
-          tracks progress section by section, and the dedicated{' '}
+          to split the grid into 8×8 or 16×16 sections with saved browser
+          progress. Making a framed in-game map? Switch to the{' '}
           <a
-            href="/minecraft-pixel-art-maker"
+            href="/minecraft-map-art-generator"
             className="text-[var(--pixel-lime)] underline"
           >
-            maker
+            Minecraft map art generator
           </a>{' '}
-          gives editing a page of its own. Prefer a speed-first framing of
-          the same conversion? The{' '}
-          <a
-            href="/image-to-minecraft-pixel-art"
-            className="text-[var(--pixel-lime)] underline"
-          >
-            image-to-Minecraft page
-          </a>{' '}
-          runs this identical pipeline.
+          for a flat 128 × 128 Java map canvas.
         </p>
       </section>
 
@@ -242,6 +250,133 @@ export default function MinecraftPixelArtGeneratorPage() {
       </section>
 
       <section className="pixel-panel mt-8 p-6 sm:p-8">
+        <p className="terminal-label">basics</p>
+        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+          What is Minecraft pixel art?
+        </h2>
+        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+          Minecraft pixel art recreates a photo, logo, character sprite, or
+          illustration inside a Minecraft world by treating each full block as
+          a single pixel. Players use it for survival base facades, server
+          spawn murals, guild banners, portrait walls, and custom framed map
+          art. Because every block occupies one cubic meter in-game, choosing
+          the right grid width is the biggest lever on build time: a 24–32 wide
+          sprite takes under 16 stacks of wool or concrete and builds cleanly
+          in a single session, a 48–64 wide portrait preserves facial details
+          and shading, and a 96–128 wide mural suits mega-bases or Creative
+          pastes via Litematica, WorldEdit, or Bedrock Structure Blocks.
+        </p>
+        <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--paper-muted)]">
+          Unlike regular 2D pixel art where any RGB color is allowed, Minecraft
+          pixel art is constrained by real block colors. Wool, concrete, and
+          terracotta provide flat, matte hues that read cleanly from a distance,
+          while turning on the <strong>Survival blocks only</strong> filter
+          limits your build to wool, oak planks, stone, and sandstone so you
+          can farm every block early without mining badlands clay or gravel.
+          If your goal is an in-game map item rather than a wall mural, use the{' '}
+          <a
+            href="/minecraft-map-art-generator"
+            className="text-[var(--pixel-lime)] underline"
+          >
+            128 × 128 Java Map Art generator
+          </a>{' '}
+          instead, which locks the canvas to one map footprint and applies
+          Java map shade matching.
+        </p>
+      </section>
+
+      <section className="pixel-panel mt-8 p-6 sm:p-8">
+        <p className="terminal-label">more pixel art &amp; craft tools</p>
+        <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
+          More free pattern and pixel art generators
+        </h2>
+        <p className="mt-3 max-w-4xl text-sm leading-6 text-[var(--paper-muted)]">
+          Every Pixvael tool runs 100% locally in your browser with no signup
+          and no watermarks. Jump directly to another craft pattern, format
+          converter, or Minecraft workflow:
+        </p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              href: '/minecraft-pixel-art',
+              label: 'planner',
+              title: 'Minecraft Build Planner',
+              body: 'Split big murals into 8×8 or 16×16 zones with saved local progress.',
+            },
+            {
+              href: '/minecraft-map-art-generator',
+              label: 'map art',
+              title: 'Minecraft Map Art Generator',
+              body: 'Flat 128 × 128 Java map canvas with square crop and .litematic export.',
+            },
+            {
+              href: '/pixel-art-converter',
+              label: 'general',
+              title: 'Pixel Art Converter',
+              body: 'Turn any image into crisp retro pixel art with Game Boy and PICO-8 palettes.',
+            },
+            {
+              href: '/image-to-pixel-art',
+              label: 'studio',
+              title: 'Image to Pixel Art Studio',
+              body: 'Side-by-side live comparison studio with grid overlays and dithering.',
+            },
+            {
+              href: '/perler-bead-pattern-maker',
+              label: 'beads',
+              title: 'Perler Bead Pattern Maker',
+              body: 'Convert photos to 29×29 pegboard fuse bead charts with bead count CSV.',
+            },
+            {
+              href: '/crochet-tapestry-pattern-maker',
+              label: 'yarn',
+              title: 'Crochet Tapestry Pattern Maker',
+              body: 'Numbered bottom-up RS/WS crochet charts with exact yarn stitch counts.',
+            },
+          ].map((tool) => (
+            <a
+              key={tool.href}
+              href={tool.href}
+              className="pixel-panel-raised block p-4 transition-colors hover:border-[var(--pixel-lime)]"
+            >
+              <p className="font-mono text-[11px] uppercase text-[var(--pixel-lime)]">
+                {tool.label}
+              </p>
+              <h3 className="mt-1.5 text-base font-black text-[var(--paper)]">
+                {tool.title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-5 text-[var(--paper-muted)]">
+                {tool.body}
+              </p>
+            </a>
+          ))}
+        </div>
+        <p className="mt-4 text-xs leading-6 text-[var(--paper-muted)]">
+          Format-specific converters:{' '}
+          <a href="/jpg-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+            JPG to pixel art
+          </a>
+          {' · '}
+          <a href="/png-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+            PNG to pixel art
+          </a>
+          {' · '}
+          <a href="/webp-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+            WebP to pixel art
+          </a>
+          {' · '}
+          <a href="/photo-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+            Photo to pixel art
+          </a>
+          {' · '}
+          <a href="/picture-to-pixel-art" className="text-[var(--pixel-lime)] underline">
+            Picture to pixel art
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className="pixel-panel mt-8 p-6 sm:p-8">
         <p className="terminal-label">learn the craft</p>
         <h2 className="mt-4 text-2xl font-black text-[var(--paper)]">
           Minecraft pixel art tutorials
@@ -329,7 +464,7 @@ export default function MinecraftPixelArtGeneratorPage() {
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: 'Home', url: 'https://pixvael.com' },
-          { name: 'Minecraft Pixel Art', url: 'https://pixvael.com/minecraft-pixel-art' },
+          { name: 'Minecraft Build Planner', url: 'https://pixvael.com/minecraft-pixel-art' },
           { name: 'Minecraft Pixel Art Generator', url: pageUrl },
         ])}
       />

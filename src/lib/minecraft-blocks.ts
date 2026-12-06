@@ -114,6 +114,27 @@ export function blocksForVersion(versionId: string): MinecraftBlock[] {
   );
 }
 
+// 生存前期易大量获取的方块:羊毛(养羊再生)、橡木板(种树)、石头(刷石机)、砂岩(沙漠),
+// 过滤掉需要挖沙砾/粘土/恶地/深层矿洞的混凝土、陶瓦与深板岩。
+export function isEasySurvivalBlock(block: MinecraftBlock): boolean {
+  return (
+    block.id.endsWith('-wool') ||
+    block.id === 'oak-planks' ||
+    block.id === 'stone' ||
+    block.id === 'sandstone'
+  );
+}
+
+export function filterMinecraftBlocks(
+  versionId: string,
+  options: { survivalOnly?: boolean } = {},
+): MinecraftBlock[] {
+  const versionFiltered = blocksForVersion(versionId);
+  return options.survivalOnly
+    ? versionFiltered.filter(isEasySurvivalBlock)
+    : versionFiltered;
+}
+
 export const MINECRAFT_PALETTE: Palette = {
   id: 'minecraft',
   name: 'Minecraft blocks',

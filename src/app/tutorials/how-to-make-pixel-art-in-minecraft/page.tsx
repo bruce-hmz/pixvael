@@ -137,13 +137,13 @@ export default function HowToMakePixelArtInMinecraftPage() {
           A good generator workflow still ends in your judgment: convert at
           a small width first, check that the silhouette reads, then scale
           up. When a few cells come out the wrong color, you do not need to
-          re-convert — the{' '}
-          <TutorialLink href="/minecraft-pixel-art-maker">
-            maker tool
+          re-convert — the built-in block editor inside the{' '}
+          <TutorialLink href="/minecraft-pixel-art-generator">
+            Minecraft pixel art generator
           </TutorialLink>{' '}
           lets you repaint individual blocks, and the{' '}
           <TutorialLink href="/minecraft-pixel-art">
-            build planner
+            Minecraft build planner
           </TutorialLink>{' '}
           splits large grids into sections so you can track what is already
           placed. The full pipeline — including exporting a .schematic file

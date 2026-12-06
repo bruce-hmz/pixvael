@@ -10,13 +10,15 @@ import {
   buildWebSiteSchema,
 } from '../src/lib/structured-data';
 
-test('sitemap includes all 20 canonical routes without trailing slashes or duplicates', () => {
+test('sitemap includes all 17 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
-  assert.equal(urls.length, 20);
+  assert.equal(urls.length, 17);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://pixvael.com'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art-generator'));
+  assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art'));
+  assert.ok(urls.includes('https://pixvael.com/minecraft-map-art-generator'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-converter'));
   assert.ok(urls.includes('https://pixvael.com/perler-bead-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/crochet-tapestry-pattern-maker'));
@@ -26,9 +28,15 @@ test('sitemap includes all 20 canonical routes without trailing slashes or dupli
     '/webp-to-pixel-art',
     '/photo-to-pixel-art',
     '/picture-to-pixel-art',
-    '/image-to-minecraft-pixel-art',
   ]) {
     assert.ok(urls.includes(`https://pixvael.com${route}`), `Missing ${route}`);
+  }
+  for (const redirected of [
+    '/minecraft-pixel-art-maker',
+    '/minecraft-pixel-art-converter',
+    '/image-to-minecraft-pixel-art',
+  ]) {
+    assert.ok(!urls.includes(`https://pixvael.com${redirected}`), `Redirected route must not be in sitemap: ${redirected}`);
   }
   for (const url of urls) {
     assert.ok(!url.endsWith('/'), `Unexpected trailing slash on ${url}`);

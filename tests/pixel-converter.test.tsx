@@ -37,6 +37,18 @@ describe('PixelConverter 空状态(上传前)', () => {
     render(<PixelConverter mode="minecraft" minecraftTool="planner" />);
     expect(screen.getByText('/ minecraft build planner')).toBeInTheDocument();
     expect(screen.getByText('Choose a build image')).toBeInTheDocument();
+    expect(screen.getByLabelText('Build width')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Survival blocks only/i)).toBeInTheDocument();
+  });
+
+  it('minecraft generator 上传前即露出宽度预设、版本色板与生存模式开关', () => {
+    render(<PixelConverter mode="minecraft" minecraftTool="generator" />);
+    expect(screen.getByText('48 blocks')).toBeInTheDocument();
+    expect(screen.getByText('52 blocks')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '64w' }));
+    expect(screen.getByText('64 blocks')).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(/Survival blocks only/i));
+    expect(screen.getByText('19 blocks')).toBeInTheDocument();
   });
 
   it('maker / converter 形态渲染各自的工具标签', () => {

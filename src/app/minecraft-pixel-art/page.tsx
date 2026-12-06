@@ -10,14 +10,16 @@ import {
 const pageUrl = 'https://pixvael.com/minecraft-pixel-art';
 
 export const metadata: Metadata = {
-  title: 'Minecraft Pixel Art — Block Plan Builder',
+  title: {
+    absolute: 'Minecraft Pixel Art Build Planner — Section Grid & Material Tracker',
+  },
   description:
-    'Plan Minecraft pixel art block by block. Set grid size, map blocks, track build progress by section, and export blueprints — free, no signup or upload.',
+    'Plan Minecraft pixel art block by block with 8×8 and 16×16 build sections, saved local progress tracking, coordinate blueprints, and survival material CSV — free, no signup.',
   alternates: { canonical: 'https://pixvael.com/minecraft-pixel-art' },
   openGraph: {
-    title: 'Minecraft Pixel Art — Block Plan Builder',
+    title: 'Minecraft Pixel Art Build Planner — Section Grid & Material Tracker',
     description:
-      'Turn any photo into a Minecraft block plan: build grid, material counts, section progress tracking, and PNG + CSV export — all in your browser.',
+      'Plan large Minecraft pixel art builds by section: coordinate blueprints, material stack counts, saved local progress tracking, and PNG + CSV export.',
     url: 'https://pixvael.com/minecraft-pixel-art',
     images: [{ url: '/hero-minecraft.jpg', width: 1024, height: 559 }],
   },
@@ -53,7 +55,7 @@ const faqs = [
   {
     question: 'What is the easiest build size for a first Minecraft pixel art?',
     answer:
-      '24 to 32 blocks wide is the easiest starting point. It keeps the material list short and the silhouette readable, so a first build finishes quickly. Move up to 48 once you are comfortable, and use the size converter to compare 24, 32, 48, and 64 side by side before committing.',
+      '24 to 32 blocks wide is the easiest starting point. It keeps the material list short and the silhouette readable, so a first build finishes quickly. Move up to 48 once you are comfortable, or preview 24, 32, 48, and 64 widths instantly in the generator before committing.',
   },
 ];
 
@@ -61,9 +63,9 @@ export default function MinecraftPixelArtPage() {
   return (
     <>
       <PixelLanding
-        eyebrow="/ minecraft pixel art"
-        title="Minecraft pixel art"
-        description="Turn any image into a buildable Minecraft blueprint in your browser. Set the grid width, map colors to common blocks, then build by sections with saved local progress."
+        eyebrow="/ minecraft build planner"
+        title="Minecraft pixel art build planner"
+        description="Split large Minecraft pixel art builds into manageable 8×8 or 16×16 zones. Track placed blocks with saved browser progress, export coordinate blueprints, and count every survival material."
         defaultPixelSize={12}
         defaultPaletteId="full"
         mode="minecraft"
@@ -127,35 +129,16 @@ export default function MinecraftPixelArtPage() {
             and building it from a single flat PNG leads to mistakes and
             shortages. Use this planner for anything larger than a 32-wide logo:
             survival base facades, server spawn art, multi-panel walls, event
-            banners. For a single quick conversion, use the{' '}
-            <a
-              href="/image-to-minecraft-pixel-art"
-              className="text-[var(--pixel-lime)] underline"
-            >
-              image-to-Minecraft converter
-            </a>
-            ; to edit blocks after conversion, use the{' '}
-            <a
-              href="/minecraft-pixel-art-maker"
-              className="text-[var(--pixel-lime)] underline"
-            >
-              maker
-            </a>
-            ; to compare four sizes at once, use the{' '}
-            <a
-              href="/minecraft-pixel-art-converter"
-              className="text-[var(--pixel-lime)] underline"
-            >
-              size converter
-            </a>
-            ; to generate and export a native build file in one pass, use the{' '}
+            banners. Need to convert an image, edit individual blocks, and
+            export native <code>.litematic</code>, <code>.mcstructure</code>, or{' '}
+            <code>.schematic</code> files in one pass? Use the{' '}
             <a
               href="/minecraft-pixel-art-generator"
               className="text-[var(--pixel-lime)] underline"
             >
               Minecraft pixel art generator
             </a>
-            ; and for flat 1 × 1 Java map art, use the{' '}
+            ; for flat 1 × 1 Java map art, use the{' '}
             <a
               href="/minecraft-map-art-generator"
               className="text-[var(--pixel-lime)] underline"
@@ -242,17 +225,15 @@ export default function MinecraftPixelArtPage() {
             </li>
           </ul>
           <p className="mt-6 max-w-4xl leading-7 text-[var(--paper-muted)]">
-            Not sure which width to commit to? The{' '}
+            Not sure which width to commit to? Open the{' '}
             <a
-              href="/minecraft-pixel-art-converter"
+              href="/minecraft-pixel-art-generator"
               className="text-[var(--pixel-lime)] underline"
             >
-              size converter
+              Minecraft pixel art generator
             </a>{' '}
-            renders 24, 32, 48, and 64 side by side from the same image, each
-            with its exact dimensions, block count, and material count, so you
-            can see the detail-versus-effort tradeoff before you start placing
-            blocks.
+            to switch instantly between 24, 32, 48, and 64 blocks wide with live
+            stack counts and block editing before you start placing blocks.
           </p>
         </section>
 
