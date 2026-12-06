@@ -10,10 +10,10 @@ import {
   buildWebSiteSchema,
 } from '../src/lib/structured-data';
 
-test('sitemap includes all 18 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
+test('sitemap includes all 21 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
-  assert.equal(urls.length, 18);
+  assert.equal(urls.length, 21);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://pixvael.com'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art-generator'));
@@ -22,7 +22,10 @@ test('sitemap includes all 18 canonical routes without trailing slashes, duplica
   assert.ok(urls.includes('https://pixvael.com/minecraft-map-art-generator'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-converter'));
   assert.ok(urls.includes('https://pixvael.com/perler-bead-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/kandi-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/crochet-tapestry-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/filet-crochet-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/spreadsheet-pixel-art'));
   for (const route of [
     '/jpg-to-pixel-art',
     '/png-to-pixel-art',

@@ -9,7 +9,10 @@ export const STUDIO_PATHS = new Set([
   '/webp-to-pixel-art',
   '/pixel-art-converter',
   '/crochet-tapestry-pattern-maker',
+  '/filet-crochet-pattern-maker',
   '/perler-bead-pattern-maker',
+  '/kandi-pattern-maker',
+  '/spreadsheet-pixel-art',
 ]);
 
 export function isStudioPath(pathname: string | null | undefined) {

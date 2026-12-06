@@ -16,7 +16,10 @@ const ROUTES = [
   '/picture-to-pixel-art',
   '/pixel-art-converter',
   '/crochet-tapestry-pattern-maker',
+  '/filet-crochet-pattern-maker',
   '/perler-bead-pattern-maker',
+  '/kandi-pattern-maker',
+  '/spreadsheet-pixel-art',
   '/tutorials',
   '/tutorials/how-to-make-pixel-art-in-minecraft',
   '/tutorials/minecraft-image-to-pixel-art-guide',
@@ -34,6 +37,9 @@ const HIGH_PRIORITY_ROUTES = new Set([
   '/pixel-art-converter',
   '/image-to-pixel-art',
   '/perler-bead-pattern-maker',
+  '/filet-crochet-pattern-maker',
+  '/spreadsheet-pixel-art',
+  '/kandi-pattern-maker',
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {

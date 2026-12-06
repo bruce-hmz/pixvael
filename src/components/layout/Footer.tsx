@@ -16,6 +16,7 @@ const FOOTER_GROUPS = [
       { href: '/jpg-to-pixel-art', label: 'JPG to Pixel Art' },
       { href: '/png-to-pixel-art', label: 'PNG to Pixel Art' },
       { href: '/webp-to-pixel-art', label: 'WebP to Pixel Art' },
+      { href: '/spreadsheet-pixel-art', label: 'Spreadsheet Pixel Art (.xlsx)' },
     ],
   },
   {
@@ -31,7 +32,9 @@ const FOOTER_GROUPS = [
     heading: 'Craft Patterns & Guides',
     links: [
       { href: '/perler-bead-pattern-maker', label: 'Perler Bead Pattern Maker' },
+      { href: '/kandi-pattern-maker', label: 'Kandi Pattern Maker' },
       { href: '/crochet-tapestry-pattern-maker', label: 'Crochet Tapestry Pattern Maker' },
+      { href: '/filet-crochet-pattern-maker', label: 'Filet Crochet Pattern Maker' },
       { href: '/tutorials', label: 'Minecraft Pixel Art Tutorials' },
       {
         href: '/tutorials/how-to-make-pixel-art-in-minecraft',

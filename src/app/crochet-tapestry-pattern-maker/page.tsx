@@ -111,7 +111,13 @@ export default function CrochetTapestryPatternMakerPage() {
           along without losing your place.
         </p>
         <p className="mt-4">
-          Working on fuse beads or retro sprites instead? Try our{' '}
+          Looking for single-color lace mesh lettering instead of multi-color
+          tapestry? Open our{' '}
+          <Link href="/filet-crochet-pattern-maker">
+            Filet crochet pattern maker
+          </Link>{' '}
+          for 3-dc and 4-dc mesh charts. Working on fuse beads or retro sprites
+          instead? Try our{' '}
           <Link href="/perler-bead-pattern-maker">
             Perler bead pattern maker
           </Link>{' '}

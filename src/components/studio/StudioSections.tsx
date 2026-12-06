@@ -216,9 +216,24 @@ const RELATED_TOOL_CARDS = [
     desc: '29×29 pegboard fuse bead patterns with 32 bead colors, exact counts, and watermark-free export.',
   },
   {
+    href: '/kandi-pattern-maker',
+    title: 'Kandi Pattern Maker',
+    desc: 'Peyote & Multi-Stitch 9×6mm pony bead cuff designer with photo converter, wrist sizing, and cord calculator.',
+  },
+  {
     href: '/crochet-tapestry-pattern-maker',
     title: 'Crochet Tapestry Pattern Maker',
     desc: 'Numbered bottom-up RS/WS crochet charts with automatic yarn reduction and stitch counts.',
+  },
+  {
+    href: '/filet-crochet-pattern-maker',
+    title: 'Filet Crochet Pattern Maker',
+    desc: 'Turn names, text, or silhouettes into 3-dc and 4-dc filet mesh charts with foundation chain math and live row tracking.',
+  },
+  {
+    href: '/spreadsheet-pixel-art',
+    title: 'Spreadsheet Pixel Art Maker',
+    desc: 'Export real Excel & Google Sheets .xlsx pixel art and classroom Color-by-Number conditional formatting workbooks.',
   },
 ];
 

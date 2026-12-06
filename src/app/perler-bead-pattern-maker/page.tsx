@@ -108,7 +108,11 @@ export default function PerlerBeadPatternMakerPage() {
           you can tape and iron sections cleanly.
         </p>
         <p className="mt-4">
-          Looking for yarn crafts or digital sprites? Switch to our{' '}
+          Designing staggered 9×6 mm pony bead cuffs instead of iron-on fuse
+          beads? Use our{' '}
+          <Link href="/kandi-pattern-maker">Kandi pattern maker</Link> with
+          Peyote and Multi-Stitch sizing. Looking for yarn crafts or digital
+          sprites? Switch to our{' '}
           <Link href="/crochet-tapestry-pattern-maker">
             crochet tapestry pattern maker
           </Link>

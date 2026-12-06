@@ -559,7 +559,7 @@ export default function Home() {
               ))}
             </ul>
             <h3 className="mt-8 text-lg font-black text-[var(--paper)]">
-              Craft patterns (no watermark)
+              Craft patterns &amp; spreadsheets (no watermark)
             </h3>
             <ul className="mt-4 grid gap-3">
               {[
@@ -569,9 +569,24 @@ export default function Home() {
                   desc: '29 × 29 interlocking pegboard patterns, 32 fuse bead colors, and watermark-free PNG + CSV counts.',
                 },
                 {
+                  href: '/kandi-pattern-maker',
+                  name: 'Kandi Pattern Maker',
+                  desc: 'Peyote & Multi-Stitch 9 × 6 mm pony bead cuff designer with photo converter, wrist sizing, and PNG/CSV export.',
+                },
+                {
                   href: '/crochet-tapestry-pattern-maker',
                   name: 'Crochet Tapestry Pattern Maker',
                   desc: 'Numbered bottom-up RS/WS tapestry crochet charts with yarn color reduction and stitch counts.',
+                },
+                {
+                  href: '/filet-crochet-pattern-maker',
+                  name: 'Filet Crochet Pattern Maker',
+                  desc: 'Turn names, text, or photos into 3-dc and 4-dc filet mesh charts with foundation chain math and live row tracking.',
+                },
+                {
+                  href: '/spreadsheet-pixel-art',
+                  name: 'Spreadsheet Pixel Art Maker (.xlsx)',
+                  desc: 'Convert photos into Excel & Google Sheets pixel art and classroom Color-by-Number conditional formatting workbooks.',
                 },
               ].map((tool) => (
                 <li key={tool.href}>

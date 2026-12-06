@@ -16,7 +16,10 @@ Image to pixel art converter. Free, private, runs entirely in the browser.
 - /minecraft-map-art-generator : 128×128 flat Java Minecraft map art generator with crop controls and native .litematic / .schematic export
 - /minecraft-pixel-art : Minecraft pixel art build planner with section grids and saved progress tracking
 - /perler-bead-pattern-maker : watermark-free 29×29 Perler bead pattern generator with 32 fuse bead colors & bead count CSV
+- /kandi-pattern-maker : Peyote, Multi-Stitch, and Flat Ladder 9×6mm pony bead cuff designer with photo converter, wrist sizing, and PNG/CSV export
 - /crochet-tapestry-pattern-maker : numbered bottom-up RS/WS crochet tapestry chart generator with yarn counts
+- /filet-crochet-pattern-maker : name, text, and photo to 3-dc/4-dc filet crochet mesh chart maker with foundation chain math and live row tracker
+- /spreadsheet-pixel-art : image to Excel and Google Sheets (.xlsx) pixel art and Color-by-Number conditional formatting workbook generator
 - /tutorials : Minecraft pixel art tutorial directory
 - /tutorials/how-to-make-pixel-art-in-minecraft : beginner build guide, manual and generator methods
 - /tutorials/minecraft-image-to-pixel-art-guide : complete image-to-blocks conversion walkthrough
