@@ -130,6 +130,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
             ]
           : []),
         { href: getLocalizedPath('/filet-crochet-pattern-maker', locale), label: f.links.filetCrochet },
+        { href: getLocalizedPath('/cross-stitch-font-generator', locale), label: f.links.crossStitchFont },
         { href: '/tutorials', label: f.tutorialsLabel },
         ...(locale === 'en'
           ? [

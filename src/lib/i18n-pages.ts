@@ -595,6 +595,49 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'ミユキ デリカビーズ11/0対応の無料ビーズ織りブレスレット図案・DB色番集計ツール。',
     featureList: ['ミユキデリカ11/0実寸比率描画', '文字ブレスレット＆写真変換モード', 'たて糸本数・必要グラム計算＆PNG/CSV出力'],
   },
+  '/cross-stitch-font-generator': {
+    seoTitle: '無料クロスステッチ文字・フォント図案メーカー — 名前・アルファベット作成',
+    seoDescription:
+      'クロスステッチの文字・名前・イニシャル図案をブラウザで無料作成。明朝・筆記体・ブロック・ミニの4書体、アイーダ11/14/16/18/22ct寸法、DMC25番刺繍糸のカセ数計算と透かしなしPNG/CSV出力。',
+    breadcrumbName: 'クロスステッチ文字図案',
+    heroTitle: '無料クロスステッチ文字・フォント図案メーカー',
+    heroDescription:
+      '名前やメッセージ、イニシャルをクロスステッチ図案に即変換。クラシック明朝・筆記体・太字ブロック・ミニタグの4書体と飾り枠を選び、アイーダ布の仕上がり寸法やDMC刺繍糸の必要カセ数まで自動で算出します。',
+    facts: ['4種類の刺繍書体', '11ct〜22ct布寸法＆DMC計算', '10目太線PNG透かしなし'],
+    note: PRIVACY_NOTE.ja,
+    howTo: {
+      name: 'クロスステッチ文字図案の作り方',
+      steps: [
+        { name: '文字・名前・メッセージを入力', text: '1行または複数行で文字や♥・★記号を入力するか、定番サンプラー見本から始めます。' },
+        { name: '書体と飾り枠・文字間隔を調整', text: '明朝・筆記体・ブロック・ミニの4書体を切り替え、文字揃えやハート四隅枠・波枠を選びます。' },
+        { name: 'アイーダ布カウントとDMC色番を選択', text: '11ct〜22ctの布カウントを選ぶと、完成サイズ・余白込みカット寸・DMC8mカセ数が自動更新されます。' },
+        { name: '10×10記号入りPNGまたはDMC CSVを保存', text: '10目太線・座標番号・DMC記号凡例付きの印刷用PNGやCSVリストを透かし無料でダウンロードします。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '古い文字変換サイトや有料PDF不要のモダンなサンプラー設計',
+        paragraphs: [
+          '昔ながらの無料サイトは1行ごとに再読み込みが必要だったり、見やすい記号PDFが有料だったりします。Pixvaelは入力と同時に複数行レイアウト・飾り枠・24色のDMC25番糸記号をリアルタイム反映し、そのまま印刷できる10×10方眼PNGをローカル出力します。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '4書体', title: '明朝・筆記体・太字・ミニを即比較', body: 'サンプラー向けの明朝や流麗な筆記体、小物タグ向けの5目ミニ書体までワンクリックで切り替えられます。' },
+      { label: '布寸法計算', title: 'アイーダ11〜22ct＆余白カット寸', body: '仕上がりサイズ(cm/inch)だけでなく、額装用の四辺+7.6cm余白を含む布カット目安も自動計算します。' },
+      { label: '印刷対応', title: '10目太線・DMC記号＆カセ数CSV', body: 'DMC記号入りの透かしなしPNGと2本取り換算の必要メートル・8mカセ数表を無料で書き出せます。' },
+    ],
+    faqs: [
+      { question: 'どのようなクロスステッチ書体が使えますか？', answer: 'クラシック明朝(7目)、筆記体スクリプト(9目)、太字ブロック(7目)、ミニタグ(5目)の4書体を内蔵しています。' },
+      { question: 'アイーダのカウント数で仕上がりサイズはどれくらい変わりますか？', answer: '例えば横70目の文字は14ctで約12.7cm、18ctで約9.9cmになります。布カウントを切り替えると完成寸法とカット目安が即時再計算されます。' },
+      { question: 'DMC刺繍糸は何カセ用意すれば足りますか？', answer: '1カセ8m(6本撚り)を2本取り換算約24mとして、ステッチ数から必要メートル数と8mカセ本数を色別に自動算出します。' },
+      { question: '図案PNGのダウンロードは無料ですか？', answer: 'はい。登録不要・サーバー送信なし・透かし完全無料で何度でも保存できます。' },
+    ],
+    faqTitle: 'クロスステッチ文字図案のよくある質問',
+    webAppName: 'Pixvael クロスステッチ文字図案メーカー',
+    webAppDescription: '4書体・アイーダ布サイズ計算・DMC糸カセ数集計付きの無料クロスステッチフォント図案ツール。',
+    featureList: ['明朝・筆記体・ブロック・ミニの4書体', '11ct〜22ctアイーダ布寸法＆カット目安計算', 'DMC25番色記号入り10×10印刷PNG＆CSV出力'],
+  },
 };
 
 const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1118,6 +1161,49 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '미유키 델리카 11/0 비즈룸 팔찌 도안, 날실 계산 및 행별 가이드를 제공하는 무료 웹 도구.',
     featureList: ['미유키 델리카 11/0 실측 비율', '이니셜 팔찌·사진 변환·4종 패턴', '날실 계산·행별 가이드 및 PNG/CSV 출력'],
   },
+  '/cross-stitch-font-generator': {
+    seoTitle: '무료 십자수 폰트 도안 생성기 — 알파벳·이름 레터링 메이커',
+    seoDescription:
+      '세리프, 필기체 스크립트, 블록, 미니 태그 4종 글꼴로 십자수 이름·문구 도안을 무료로 만드세요. 아이다 11/14/16/18/22ct 크기와 DMC 실 타래 계산, 워터마크 없는 PNG/CSV 저장 지원.',
+    breadcrumbName: '십자수 폰트 도안 생성기',
+    heroTitle: '무료 십자수 폰트·알파벳 도안 생성기',
+    heroDescription:
+      '이름, 기념일 문구, 이니셜을 브라우저에서 바로 십자수 도안으로 변환하세요. 세리프·필기체·블록·미니 4가지 글꼴과 장식 테두리, 아이다 원단 크기 및 DMC 25번 실 소요량까지 한 번에 계산합니다.',
+    facts: ['4종 십자수 글꼴', '11ct–22ct 원단·DMC 계산', '10×10 기호 PNG 무료'],
+    note: PRIVACY_NOTE.ko,
+    howTo: {
+      name: '십자수 문구 도안 만드는 방법',
+      steps: [
+        { name: '원하는 이름이나 문구 입력', text: '한 줄 또는 여러 줄 문구(♥, ★ 포함)를 입력하거나 빠른 샘플 프리셋을 선택합니다.' },
+        { name: '글꼴 스타일과 테두리 선택', text: '클래식 세리프, 필기체 스크립트, 볼드 블록, 미니 태그 중 고르고 정렬·간격·하트 테두리를 맞춥니다.' },
+        { name: '아이다 원단 카운트와 DMC 색상 설정', text: '11ct~22ct 아이다를 선택하면 완성 크기와 여백 포함 재단 크기, 8m DMC 실 타래 수가 자동 계산됩니다.' },
+        { name: '인쇄용 PNG 또는 DMC CSV 다운로드', text: '10×10 굵은 격자와 DMC 기호 범례가 포함된 워터마크 없는 PNG 및 CSV 목록을 저장합니다.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '복잡한 구식 사이트나 유료 PDF 없이 바로 만드는 십자수 레터링',
+        paragraphs: [
+          '예전 십자수 글자 변환 사이트는 줄바꿈이 안 되거나 인쇄용 도안에 비용을 요구하곤 했습니다. Pixvael은 입력 즉시 여러 줄 정렬, 테두리 장식, 24가지 DMC 실 기호를 실시간 반영해 깔끔한 10×10 도안 PNG를 무료로 제공합니다.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '4종 폰트', title: '세리프·필기체·블록·미니 지원', body: '전통 샘플러용 세리프부터 웨딩·베이비 샘플러용 필기체, 책갈피용 5칸 미니 글꼴까지 모두 무료입니다.' },
+      { label: '원단 계산', title: '11ct–22ct 완성 크기 & 재단 치수', body: '완성 크기(cm/inch)와 액자용 사방 3인치(7.6cm) 여유분을 더한 원단 재단 크기를 자동 산출합니다.' },
+      { label: '도안 저장', title: '10×10 기호 PNG & DMC CSV', body: '10칸 눈금자와 DMC 기호 표가 포함된 인쇄용 PNG와 실 구매용 CSV를 워터마크 없이 내보냅니다.' },
+    ],
+    faqs: [
+      { question: '어떤 십자수 알파벳 글꼴이 제공되나요?', answer: '클래식 세리프(7칸), 필기체 스크립트(9칸), 볼드 블록(7칸), 미니 태그(5칸) 4종이 기본 내장되어 있습니다.' },
+      { question: '아이다 원단 카운트에 따라 도안 크기가 달라지나요?', answer: '네. 예를 들어 가로 70칸 문구는 14ct 아이다에서 약 12.7cm, 18ct에서는 약 9.9cm가 됩니다. 카운트 버튼을 누르면 즉시 재계산됩니다.' },
+      { question: 'DMC 자수실은 몇 타래가 필요한가요?', answer: '표준 8m 6겹 실 1타래를 2겹 기준 약 24m로 환산해 색상별 스티치 수, 예상 미터, 필요 타래 수를 자동 계산합니다.' },
+      { question: '워터마크나 회원가입이 필요한가요?', answer: '전혀 필요하지 않습니다. 100% 브라우저에서 처리되며 PNG·CSV 모두 무료로 저장할 수 있습니다.' },
+    ],
+    faqTitle: '십자수 폰트 도안 생성기 FAQ',
+    webAppName: 'Pixvael 십자수 폰트 도안 생성기',
+    webAppDescription: '4종 글꼴, 아이다 원단 크기 계산, DMC 실 소요량과 10×10 PNG 저장을 지원하는 무료 십자수 레터링 도구.',
+    featureList: ['세리프·필기체·블록·미니 4종 글꼴', '11ct–22ct 아이다 크기 및 재단 치수 계산', 'DMC 기호 포함 10×10 인쇄용 PNG & CSV 내보내기'],
+  },
 };
 
 const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1637,6 +1723,49 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Herramienta gratuita de patrones para telar Miyuki Delica 11/0 con códigos DB, cálculo de urdimbre y guía por filas.',
     featureList: ['Proporción real Miyuki Delica 11/0', 'Generador de nombres y conversión de fotos', 'Lista DB en gramos y PNG imprimible gratis'],
   },
+  '/cross-stitch-font-generator': {
+    seoTitle: 'Generador de Letras en Punto de Cruz Gratis — Abecedarios y Nombres',
+    seoDescription:
+      'Crea gráficos de texto y nombres en punto de cruz gratis con fuentes serif, cursiva, bloque y mini. Calcula medidas en tela Aida 11/14/16/18/22ct, madejas DMC y exporta PNG/CSV sin marca de agua.',
+    breadcrumbName: 'Letras en Punto de Cruz',
+    heroTitle: 'Generador de letras en punto de cruz gratis',
+    heroDescription:
+      'Convierte nombres, frases e iniciales en gráficos de punto de cruz listos para bordar. Compara tipografías serif, cursiva, bloque y mini con cálculo automático de tela Aida y madejas DMC.',
+    facts: ['4 estilos de abecedario', 'Cálculo Aida 11ct–22ct y DMC', 'PNG 10×10 sin marca de agua'],
+    note: PRIVACY_NOTE.es,
+    howTo: {
+      name: 'Cómo crear un gráfico de texto en punto de cruz',
+      steps: [
+        { name: 'Escribe tu nombre, frase o iniciales', text: 'Introduce texto en una o varias líneas (incluidos ♥ y ★) o elige un ejemplo rápido.' },
+        { name: 'Elige la tipografía y el borde decorativo', text: 'Alterna entre Serif Clásica, Cursiva Script, Bloque Grueso y Mini Etiqueta, y ajusta espaciado y marco.' },
+        { name: 'Selecciona la cuenta de tela Aida y colores DMC', text: 'Elige 11ct, 14ct, 16ct, 18ct o 22ct para ver la medida final, corte con margen y madejas DMC de 8m.' },
+        { name: 'Descarga el gráfico PNG 10×10 o CSV DMC', text: 'Exporta gratis un PNG imprimible con cuadrícula 10×10 y símbolos DMC, o copia el esquema en texto.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Abecedarios de punto de cruz modernos sin webs de los 90 ni PDFs de pago',
+        paragraphs: [
+          'Muchas herramientas antiguas solo admiten una línea sin vista previa en vivo o cobran por descargar el PDF. Pixvael actualiza tu muestrario al instante con bordes decorativos, 24 códigos DMC reales y cuadrícula 10×10 lista para imprimir gratis.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '4 fuentes', title: 'Serif, cursiva, bloque y mini', body: 'Alterna al instante entre letras clásicas de muestrario, cursiva elegante, bloques gruesos y etiquetas de 5 puntos.' },
+      { label: 'tela aida', title: 'Medidas exactas de 11ct a 22ct', body: 'Consulta el tamaño bordado en cm y pulgadas más el corte de tela recomendado con margen de 7.6 cm.' },
+      { label: 'imprimible', title: 'Cuadrícula 10×10, símbolos y CSV', body: 'Descarga gráficos PNG con símbolos DMC sin marca de agua y lista CSV de madejas necesarias.' },
+    ],
+    faqs: [
+      { question: '¿Qué tipos de letra en punto de cruz incluye?', answer: 'Incluye cuatro abecedarios completos: Serif Clásica (7 puntos), Cursiva Script (9 puntos), Bloque Grueso (7 puntos) y Mini Etiqueta (5 puntos).' },
+      { question: '¿Cómo cambia el tamaño según la tela Aida?', answer: 'Cuanto mayor es la cuenta (por ejemplo 18ct frente a 14ct), más pequeños quedan los puntos. Pixvael recalcula el tamaño final en cm y pulgadas al instante.' },
+      { question: '¿Cuántas madejas DMC necesito?', answer: 'Calculamos los metros estimados a 2 hebras y el número de madejas estándar de 8 metros (≈24m a 2 hebras) para cada color DMC.' },
+      { question: '¿Es gratis y sin marca de agua?', answer: 'Sí, funciona 100% en tu navegador sin registro ni marcas de agua.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre letras en punto de cruz',
+    webAppName: 'Pixvael Generador de Letras en Punto de Cruz',
+    webAppDescription: 'Generador gratuito de abecedarios y nombres en punto de cruz con cálculo de tela Aida, madejas DMC y exportación PNG/CSV.',
+    featureList: ['4 tipografías de punto de cruz (serif, cursiva, bloque, mini)', 'Cálculo de tela Aida 11ct–22ct y madejas DMC', 'PNG 10×10 imprimible con símbolos y CSV gratis'],
+  },
 };
 
 const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -2153,6 +2282,49 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppName: 'Pixvael Criador de Tear de Miçangas',
     webAppDescription: 'Ferramenta gratuita de gráficos para tear Miyuki Delica 11/0 com códigos DB, urdidura e guia por fileira.',
     featureList: ['Proporção real Miyuki Delica 11/0', 'Pulseiras com nome e conversão de foto', 'Lista DB em gramas e PNG imprimível grátis'],
+  },
+  '/cross-stitch-font-generator': {
+    seoTitle: 'Gerador de Letras em Ponto Cruz Grátis — Alfabetos e Nomes',
+    seoDescription:
+      'Crie gráficos de nomes e frases em ponto cruz grátis com fontes serifa, cursiva, bloco e mini. Calcule medidas no tecido Aida/Étamine 11–22ct, meadas DMC e baixe PNG/CSV sem marca d’água.',
+    breadcrumbName: 'Letras em Ponto Cruz',
+    heroTitle: 'Gerador de letras em ponto cruz grátis',
+    heroDescription:
+      'Transforme nomes, frases e monogramas em gráficos de ponto cruz prontos para bordar no navegador. Compare fontes serifa, cursiva, bloco e mini com cálculo de tecido Aida e meadas DMC.',
+    facts: ['4 estilos de alfabeto', 'Cálculo Aida 11ct–22ct e DMC', 'PNG 10×10 sem marca d’água'],
+    note: PRIVACY_NOTE['pt-BR'],
+    howTo: {
+      name: 'Como criar um gráfico de texto em ponto cruz',
+      steps: [
+        { name: 'Digite seu nome, frase ou monograma', text: 'Insira texto em uma ou várias linhas (com ♥ e ★) ou escolha um exemplo pronto.' },
+        { name: 'Escolha o estilo de fonte e a borda', text: 'Alterne entre Serifa Clássica, Cursiva Script, Bloco Grosso e Mini Tag e ajuste espaçamento e moldura.' },
+        { name: 'Defina a trama do tecido Aida e cores DMC', text: 'Selecione 11ct, 14ct, 16ct, 18ct ou 22ct para ver o tamanho final, corte com margem e meadas DMC de 8m.' },
+        { name: 'Baixe o gráfico PNG 10×10 ou lista DMC CSV', text: 'Exporte gratuitamente um PNG imprimível com grade 10×10 e símbolos DMC ou copie o gráfico em texto.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Alfabeto em ponto cruz moderno sem sites antigos ou PDF pago',
+        paragraphs: [
+          'Geradores antigos obrigam a recarregar uma linha por vez ou cobram pelo PDF legível. O Pixvael atualiza seu gráfico ao vivo com várias linhas, bordas decorativas, 24 códigos DMC reais e grade 10×10 pronta para impressão gratuita.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '4 fontes', title: 'Serifa, cursiva, bloco e mini', body: 'Compare letras clássicas de mostruário, cursiva fluida para enxoval, blocos fortes e tags compactas de 5 pontos.' },
+      { label: 'tecido aida', title: 'Medidas de 11ct a 22ct e corte', body: 'Veja o tamanho bordado em cm e polegadas mais o corte recomendado com margem de 7.6 cm em cada lado.' },
+      { label: 'impressão', title: 'Grade 10×10, símbolos e CSV', body: 'Baixe PNGs com legenda DMC sem marca d’água e planilha CSV de consumo de meadas.' },
+    ],
+    faqs: [
+      { question: 'Quais estilos de letra em ponto cruz estão disponíveis?', answer: 'O Pixvael inclui Serifa Clássica (7 pontos), Cursiva Script (9 pontos), Bloco Grosso (7 pontos) e Mini Tag (5 pontos).' },
+      { question: 'Como a trama Aida/Étamine muda o tamanho do bordado?', answer: 'Tramas mais fechadas como 18ct deixam o texto menor e mais delicado que 14ct. Ao trocar o botão, o tamanho em cm e o corte são recalculados na hora.' },
+      { question: 'Quantas meadas DMC vou precisar?', answer: 'Estimamos os metros gastos com 2 fios e a quantidade de meadas padrão de 8m (≈24m em 2 fios) para cada cor DMC.' },
+      { question: 'Tem marca d’água ou precisa criar conta?', answer: 'Não. Tudo roda localmente no seu navegador, 100% grátis e sem marca d’água.' },
+    ],
+    faqTitle: 'Dúvidas sobre letras em ponto cruz',
+    webAppName: 'Pixvael Gerador de Letras em Ponto Cruz',
+    webAppDescription: 'Gerador gratuito de alfabeto e nomes em ponto cruz com cálculo de tecido Aida, meadas DMC e PNG/CSV.',
+    featureList: ['4 fontes de ponto cruz (serifa, cursiva, bloco, mini)', 'Cálculo de tecido Aida 11ct–22ct e meadas DMC', 'PNG 10×10 imprimível com símbolos e CSV grátis'],
   },
 };
 

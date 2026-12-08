@@ -31,6 +31,7 @@ export const LOCALIZED_ROUTES = [
   '/bead-loom-pattern-maker',
   '/kandi-pattern-maker',
   '/filet-crochet-pattern-maker',
+  '/cross-stitch-font-generator',
   '/spreadsheet-pixel-art',
 ] as const;
 
@@ -185,6 +186,7 @@ export type ShellCopy = {
       beadLoom: string;
       kandi: string;
       filetCrochet: string;
+      crossStitchFont: string;
     };
     bottomLeft: string;
     bottomRight: string;
@@ -240,6 +242,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         beadLoom: 'Bead Loom Pattern Maker',
         kandi: 'Kandi Pattern Maker',
         filetCrochet: 'Filet Crochet Pattern Maker',
+        crossStitchFont: 'Cross Stitch Font Generator',
       },
       bottomLeft: 'Pixvael · Deterministic Canvas Pixelator (No AI)',
       bottomRight: '100% local processing · Zero uploads',
@@ -338,6 +341,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: 'Turn names, text, or silhouettes into 3-dc and 4-dc filet mesh charts with foundation chain math and live row tracking.',
         },
         {
+          href: '/cross-stitch-font-generator',
+          title: 'Cross Stitch Font Generator',
+          desc: 'Create custom cross-stitch lettering with serif, cursive script, block, and mini fonts, Aida sizing, and DMC floss counts.',
+        },
+        {
           href: '/spreadsheet-pixel-art',
           title: 'Spreadsheet Pixel Art Maker',
           desc: 'Export real Excel & Google Sheets .xlsx pixel art and classroom Color-by-Number conditional formatting workbooks.',
@@ -386,6 +394,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         beadLoom: 'ビーズ織り 図案メーカー (デリカ)',
         kandi: 'ペヨーテステッチ Kandi 図案',
         filetCrochet: '方眼編み 編み図メーカー',
+        crossStitchFont: 'クロスステッチ 文字図案',
       },
       bottomLeft: 'Pixvael · 非AI・決定的キャンバス処理',
       bottomRight: '完全ローカル処理・透かしなし',
@@ -440,6 +449,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: 'ビーズ織り図案メーカー（デリカ 11/0）',
           desc: 'ミユキデリカDB色番・たて糸本数・段ごとの拾い数ガイド付きの無料ビーズ織りツール。',
+        },
+        {
+          href: '/cross-stitch-font-generator',
+          title: 'クロスステッチ文字・フォント図案',
+          desc: '明朝・筆記体・ブロック・ミニの4書体で名前や文章の刺繍図案を作成し、DMC糸数とアイーダ寸法を計算。',
         },
         {
           href: '/kandi-pattern-maker',
@@ -500,6 +514,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         beadLoom: '비즈룸 팔찌 도안 (미유키)',
         kandi: '캔디 비즈 팔찌 도안',
         filetCrochet: '방안뜨기 도안 메이커',
+        crossStitchFont: '십자수 폰트 도안 생성기',
       },
       bottomLeft: 'Pixvael · AI 없는 정밀 캔버스 픽셀화',
       bottomRight: '100% 브라우저 처리 · 서버 업로드 없음',
@@ -554,6 +569,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: '비즈룸 팔찌 도안 메이커 (미유키 델리카)',
           desc: '미유키 11/0 DB 색상표, 날실 개수 계산, 행별 비즈 순서 가이드와 PNG 저장 지원.',
+        },
+        {
+          href: '/cross-stitch-font-generator',
+          title: '십자수 폰트·이니셜 도안 생성기',
+          desc: '세리프·필기체·블록·미니 4종 글꼴로 이름 도안을 만들고 아이다 크기와 DMC 실 타래를 계산하세요.',
         },
         {
           href: '/kandi-pattern-maker',
@@ -614,6 +634,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         beadLoom: 'Patrones Telar Miyuki Delica',
         kandi: 'Patrones Kandi (Peyote)',
         filetCrochet: 'Patrones de Crochet Filet',
+        crossStitchFont: 'Letras en Punto de Cruz',
       },
       bottomLeft: 'Pixvael · Pixelador Determinista (Sin IA)',
       bottomRight: 'Procesamiento local · Cero subidas',
@@ -670,6 +691,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: 'Creador de Patrones de Telar (Miyuki Delica)',
           desc: 'Pulseras en telar con códigos DB 11/0, nombres, urdimbre y guía fila por fila.',
+        },
+        {
+          href: '/cross-stitch-font-generator',
+          title: 'Generador de Letras en Punto de Cruz',
+          desc: 'Crea abecedarios serif, cursiva, bloque y mini con tamaño en tela Aida y cálculo de hilos DMC.',
         },
         {
           href: '/kandi-pattern-maker',
@@ -730,6 +756,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         beadLoom: 'Gráficos Tear Miyuki Delica',
         kandi: 'Gráficos Kandi (Peyote)',
         filetCrochet: 'Gerador de Crochê Filé',
+        crossStitchFont: 'Letras em Ponto Cruz',
       },
       bottomLeft: 'Pixvael · Pixelador Determinístico (Sem IA)',
       bottomRight: 'Processamento local · Zero uploads',
@@ -786,6 +813,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: 'Criador de Gráficos de Tear (Miyuki Delica)',
           desc: 'Pulseiras no tear com códigos DB 11/0, palavras, fios de urdidura e guia por fileira.',
+        },
+        {
+          href: '/cross-stitch-font-generator',
+          title: 'Gerador de Letras em Ponto Cruz',
+          desc: 'Crie nomes e frases em fonte serifa, cursiva, bloco ou mini com medida Aida e meadas DMC.',
         },
         {
           href: '/kandi-pattern-maker',

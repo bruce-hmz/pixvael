@@ -10,20 +10,22 @@ import {
   buildWebSiteSchema,
 } from '../src/lib/structured-data';
 
-test('sitemap includes all 73 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
+test('sitemap includes all 78 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
-  assert.equal(urls.length, 73);
+  assert.equal(urls.length, 78);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://pixvael.com'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-editor'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-templates'));
   assert.ok(urls.includes('https://pixvael.com/perler-bead-patterns'));
   assert.ok(urls.includes('https://pixvael.com/bead-loom-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/cross-stitch-font-generator'));
   assert.ok(urls.includes('https://pixvael.com/ja'));
   assert.ok(urls.includes('https://pixvael.com/ja/pixel-art-editor'));
   assert.ok(urls.includes('https://pixvael.com/ja/pixel-art-templates'));
   assert.ok(urls.includes('https://pixvael.com/ja/bead-loom-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/ja/cross-stitch-font-generator'));
   assert.ok(urls.includes('https://pixvael.com/ko/perler-bead-patterns'));
   assert.ok(urls.includes('https://pixvael.com/ko/bead-loom-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/ko/minecraft-banner-letters'));
