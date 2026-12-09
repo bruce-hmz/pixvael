@@ -28,3 +28,10 @@
 1. 是否授权挂"badge swap"免费档徽章（7 站：aitoolzdir / startupfa.st / tooldirs / deeplaunch / dofollow.tools / marketingdb / dang.ai）。挂站脚可解锁这 7 站，但需保持常驻否则降 nofollow——这需要改 pixvael 前端+部署授权。
 2. 若授权注册型目录（17 站 NEEDS_LOGIN）需站方确认可用邮箱账号策略。
 3. Week 2（13 站，9 主页 + 4 /minecraft-pixel-art-generator）建议：a) 先由站方拍板 badge 授权；b) 未授权则继续挖新池（fds 1001 域名表还有 ~900 未试，命中率约 15% SUBMITTED）。
+
+## 附录：badge-swap 授权执行（2026-12-09，Bruce 决定：1 授权 2 注册跳过）
+
+- 徽章部署：pixvael.com 页脚 DirectoryBadges 区挂 4 站官方徽章（aitoolzdir 文本链、tooldirs/deeplaunch/dofollow.tools badge_light.svg），wrangler 部署验证上线。
+- 提交结果：aitoolzdir.com SUBMITTED（POST /api/tool/submit/free → "Submitted! We'll review your tool and email you when it's live"，免费 48h DR71 dofollow，回链保持常驻）。
+- tooldirs / dofollow.tools / deeplaunch 免费档最终步全部撞账号墙（/login、"User not authenticated."），按 Bruce"注册跳过"决定停止，3 个徽章已撤下重新部署（线上复核仅剩 aitoolzdir 回链）。
+- 计入更新：Week 1 累计 8 SUBMITTED（+aitoolzdir）。注册型 17+4=21 站维持 NEEDS_LOGIN，待站方账号策略再开。

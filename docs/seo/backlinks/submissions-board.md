@@ -4,9 +4,9 @@ Rows in ledger: 423 · crawlable dofollow: 7
 
 | status | rows |
 |---|---|
-| `SUBMITTED` | 149 |
+| `SUBMITTED` | 150 |
 | `SKIPPED` | 76 |
-| `NEEDS_LOGIN` | 48 |
+| `NEEDS_LOGIN` | 51 |
 | `SITE_ERROR` | 36 |
 | `NOT_A_DIRECTORY` | 20 |
 | `SKIP_DUP` | 20 |
@@ -14,9 +14,9 @@ Rows in ledger: 423 · crawlable dofollow: 7
 | `PAID_ONLY` | 16 |
 | `DEAD` | 9 |
 | `LIVE_NOFOLLOW` | 9 |
-| `NEEDS_BADGE` | 7 |
 | `LIVE` | 7 |
 | `SUBMITTED_UNCONFIRMED` | 4 |
+| `NEEDS_BADGE` | 3 |
 | `BLOCKED_UNANSWERABLE` | 2 |
 | `NEEDS_HUMAN_EMAIL` | 2 |
 | `PENDING` | 1 |
@@ -135,7 +135,7 @@ Rows in ledger: 423 · crawlable dofollow: 7
 | aitoolslist.io | `SKIPPED` | 7 | W1-20261209 | submit page has no tool form; only leadconnectorhq newsletter lead-magnet widget ("Get My Free AI Frameworks") |  |
 | aitoolslist.top | `SITE_ERROR` | 5 | R5-badge | "Form filled (Website Name + URL) and Submit clicked; backend POST https://iyhzpwwltsgwfxbiypfx.supabase.co/rest/v1/subm |  |
 | aitoolsoasis.com | `SUBMITTED` | 5 | PORTFOLIO-600 | Success h3 'تم استلام اقتراحك' (Your suggestion has been received). Arabic form: tool name, URL, suggested category 'Des | team reviews within 48h per page |
-| aitoolzdir.com | `NEEDS_BADGE` | 7 | W1-20261209 | free listing requires placing backlink <a href="https://www.aitoolzdir.com">AI Toolz Dir</a> on site before submitting;  |  |
+| aitoolzdir.com | `SUBMITTED` | 7 | BADGE-W1 | free listing (badge <a href="https://www.aitoolzdir.com">AI Toolz Dir</a> deployed in pixvael.com footer, live verified) |  |
 | aitoptools.com | `PAID_ONLY` | 1 | R1 | after AI draft generation, only launch options are 'Instant Listing $59' and '100+ Directory Distribution $249' — no fre |  |
 | aivalley.ai | `SUBMITTED_UNCONFIRMED` | 2 | R2 | CF7 POST /wp-json/contact-form-7/v1/contact-forms/2086/feedback sent twice, both returned on-page error verbatim: 'There |  |
 | aiverse.mindutil.com | `SKIPPED` | 4 | R4-F | POST /submit-tool -> 303 redirect 'This submission could not be accepted.' twice (qq.com then gmail email), no reason gi |  |
@@ -202,7 +202,7 @@ Rows in ledger: 423 · crawlable dofollow: 7
 | dang.ai | `NEEDS_BADGE` | 7 | W1-20261209 | free path "Requires a crawlable backlink to dang.ai, 1 category, up to 4 weeks review" + email sign-in; Basic $49 / Pro  |  |
 | daohang-c5k.pages.dev | `SKIPPED` | 1 | R1-screen | mirror of noisedh.cn, nofollow |  |
 | dealmyapp.com | `NOT_A_DIRECTORY` | 1 | R1-screen | indie app buy/sell marketplace |  |
-| deeplaunch.io | `NEEDS_BADGE` | 7 | W1-20261209 | FAQ: "After badge verification, choose an available date. 5 free slots per day" — free tier gated on badge; same submit  |  |
+| deeplaunch.io | `NEEDS_LOGIN` | 7 | BADGE-W1 | badge deployed live on pixvael.com footer; form refilled (categories/pricing=Free/platforms=Web/logo) + Verify badge & c |  |
 | delv.tools | `SITE_ERROR` | 3 | R3-D | Form fully filled (name/url/desc/category AI Image & Design/subcategory Photo Editing/pricing Free/email) but 3 attempts |  |
 | demobook.co | `SKIPPED` | 3 | R3-D | Form requires 'YouTube or X video link' (required). Page verbatim: 'Your video must be hosted on YouTube or X (Twitter)' |  |
 | dev.summhub.com | `SUBMITTED` | 6 | AGY-20261121 | api: POST /api/submit -> 200; on-page receipt: "已收到。审核通过后会出现在首页时间线与对应分类中；留了邮箱的话，结果会发到你邮箱。" | Category 图片处理, 盈利方式 免费, platform 网页 |
@@ -212,7 +212,7 @@ Rows in ledger: 423 · crawlable dofollow: 7
 | discoverthetools.com | `SUBMITTED` | 4 | R4-E | Success page: 'Submission received — Thanks for sharing your tool. Pixvael Minecraft Map Art Generator was added to the  |  |
 | dledex.com | `SKIPPED` | 5 | PORTFOLIO-600 | Submit form is 'Submit a Daily Game' (link to the game; categories Word/Logic/Geography/Trivia/Video Games/Art & Color.. | category mismatch: game-only directory |
 | dnsgurus.com | `SKIP_DUP` | 5 | PORTFOLIO-600 | Auto DNS page HTTP 200 but all pixvael.com anchors are internal nav links (/dns/, /url-inspect/, /subdomains/); no exter | verify false-positive checked manually; not counted |
-| dofollow.tools | `NEEDS_BADGE` | 7 | W1-20261209 | step 1 fully filled (cleared stale MakeRapVideo draft from localStorage), logo uploaded; plan gate: Free Listing require |  |
+| dofollow.tools | `NEEDS_LOGIN` | 7 | BADGE-W1 | badge deployed live on pixvael.com footer; form refilled (pricing=Free, logo uploaded) + Submit for Free (Limited) → /lo |  |
 | doforai.tools | `SITE_ERROR` | 5 | R5-badge | BADGE NOW LIVE sitewide (footer marquee, exact official snippet <a href=https://doforai.tools><img .../badge/feature-bad |  |
 | draqee.com | `NEEDS_CAPTCHA` | 3 | R3-A | Form filled (name/tool/url/desc/category=Art & Design Tools/pricing=Free/email) but Submit Tool stays disabled behind Go |  |
 | dropyourai.com | `PAID_ONLY` | 7 | W1-20261209 | submit route lands on /pricing; plans Standard $99 / Featured $149 / Launch $249 one-time via Stripe, no free tier offer |  |
@@ -409,7 +409,7 @@ Rows in ledger: 423 · crawlable dofollow: 7
 | tipseason.com | `SITE_ERROR` | 5 | PORTFOLIO-600 | Form fully populated (email, name, descriptions, Category=General Tools via real-event option click, pricing Free, use c | 2 attempts used; sibling precedent says JS-set+dispatch works but per playbook stop at 2 |
 | toolbrain.net | `SUBMITTED_UNCONFIRMED` | 3 | R3-A | Form submitted (category=Other 'Gaming / Image Tools', honeypot _website empty); browser navigated to submit-tool/?name= |  |
 | tooldirectory.ai | `PAID_ONLY` | 7 | W1-20261209 | submit button "File submission $9.99"; paid add-ons default-checked (Premium Tool Submission Subscription) |  |
-| tooldirs.com | `NEEDS_BADGE` | 7 | W1-20261209 | step 2 plan gate: Free Listing requires "Add dofollow backlink to our site in your website footer" (badge embed); paid $ |  |
+| tooldirs.com | `NEEDS_LOGIN` | 7 | BADGE-W1 | badge deployed live on pixvael.com footer; form refilled + Verify and Submit → bounced to /login (Google/GitHub/email-co |  |
 | toolfountain.com | `SKIPPED` | 3 | R3-A | Page: 'Online submissions are being prepared. We can still review your software by email. Send its name, official websit |  |
 | toolgrep.com | `SKIPPED` | 5 | PORTFOLIO-600 | No public submit form: /submit is 404, /p/pixvael.com not indexed (404); inclusion is crawler-driven and 'your listings' | auto-crawler directory; retry /p/pixvael.com in a later round in case crawler picks it up |
 | toolhund.com | `SUBMITTED` | B | PORTFOLIO-2026-11-20-B | Community track 'Submit for free' clicked → POST /_serverFn/0eadcfa8… returned 200, then redirect to toolhund.com/ (serv | no on-page success text (server redirect); Community=Free track, reviewed within 14 days |
