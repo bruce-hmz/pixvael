@@ -39,6 +39,34 @@ const FOOTER_BADGES: {
   { href: 'https://tooltrove.net', label: 'ToolTrove' },
   { href: 'https://www.cloudsai.cn/', label: 'Clouds AI时代' },
   { href: 'https://kf369.cn/', label: '库房369' },
+  {
+    href: 'https://www.aitoolzdir.com',
+    label: 'AI Toolz Dir',
+  },
+  {
+    href: 'https://tooldirs.com',
+    label: 'ToolDirs',
+    img: 'https://tooldirs.com/badge/badge_light.svg',
+    imgAlt: 'Featured on ToolDirs',
+    imgW: 200,
+    imgH: 54,
+  },
+  {
+    href: 'https://deeplaunch.io',
+    label: 'DeepLaunch.io',
+    img: 'https://deeplaunch.io/badge/badge_light.svg',
+    imgAlt: 'Featured on DeepLaunch.io',
+    imgW: 200,
+    imgH: 54,
+  },
+  {
+    href: 'https://dofollow.tools',
+    label: 'Dofollow.Tools',
+    img: 'https://dofollow.tools/badge/badge_light.svg',
+    imgAlt: 'Featured on Dofollow.Tools',
+    imgW: 200,
+    imgH: 54,
+  },
 ];
 
 function DirectoryBadges() {
