@@ -29,6 +29,7 @@ export const LOCALIZED_ROUTES = [
   '/perler-bead-pattern-maker',
   '/perler-bead-patterns',
   '/bead-loom-pattern-maker',
+  '/diamond-painting-pattern-maker',
   '/kandi-pattern-maker',
   '/filet-crochet-pattern-maker',
   '/cross-stitch-font-generator',
@@ -187,6 +188,7 @@ export type ShellCopy = {
       kandi: string;
       filetCrochet: string;
       crossStitchFont: string;
+      diamondPainting: string;
     };
     bottomLeft: string;
     bottomRight: string;
@@ -243,6 +245,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: 'Kandi Pattern Maker',
         filetCrochet: 'Filet Crochet Pattern Maker',
         crossStitchFont: 'Cross Stitch Font Generator',
+        diamondPainting: 'Diamond Painting Pattern Maker',
       },
       bottomLeft: 'Pixvael · Deterministic Canvas Pixelator (No AI)',
       bottomRight: '100% local processing · Zero uploads',
@@ -326,6 +329,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: 'Design Miyuki Delica 11/0 loom bracelets with DB color codes, word bands, warp math, and row guides.',
         },
         {
+          href: '/diamond-painting-pattern-maker',
+          title: 'Diamond Painting Pattern Maker',
+          desc: 'Convert photos into 2.5mm square or 2.8mm round DMC drill charts with 200-drill bag counts and PNG/CSV export.',
+        },
+        {
           href: '/kandi-pattern-maker',
           title: 'Kandi Pattern Maker',
           desc: 'Peyote & Multi-Stitch 9×6mm pony bead cuff designer with photo converter, wrist sizing, and cord calculator.',
@@ -395,6 +403,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: 'ペヨーテステッチ Kandi 図案',
         filetCrochet: '方眼編み 編み図メーカー',
         crossStitchFont: 'クロスステッチ 文字図案',
+        diamondPainting: 'ダイヤモンドアート 図案メーカー',
       },
       bottomLeft: 'Pixvael · 非AI・決定的キャンバス処理',
       bottomRight: '完全ローカル処理・透かしなし',
@@ -449,6 +458,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: 'ビーズ織り図案メーカー（デリカ 11/0）',
           desc: 'ミユキデリカDB色番・たて糸本数・段ごとの拾い数ガイド付きの無料ビーズ織りツール。',
+        },
+        {
+          href: '/diamond-painting-pattern-maker',
+          title: 'ダイヤモンドアート図案メーカー',
+          desc: '写真や図案を四角2.5mm・丸2.8mmのDMCビーズ図案に変換し200粒袋数を自動計算。',
         },
         {
           href: '/cross-stitch-font-generator',
@@ -515,6 +529,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: '캔디 비즈 팔찌 도안',
         filetCrochet: '방안뜨기 도안 메이커',
         crossStitchFont: '십자수 폰트 도안 생성기',
+        diamondPainting: '보석십자수 도안 생성기',
       },
       bottomLeft: 'Pixvael · AI 없는 정밀 캔버스 픽셀화',
       bottomRight: '100% 브라우저 처리 · 서버 업로드 없음',
@@ -569,6 +584,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: '비즈룸 팔찌 도안 메이커 (미유키 델리카)',
           desc: '미유키 11/0 DB 색상표, 날실 개수 계산, 행별 비즈 순서 가이드와 PNG 저장 지원.',
+        },
+        {
+          href: '/diamond-painting-pattern-maker',
+          title: '보석십자수 도안 생성기',
+          desc: '사각 2.5mm·원형 2.8mm DMC 비즈 도안 변환 및 200개 봉지 수 자동 계산.',
         },
         {
           href: '/cross-stitch-font-generator',
@@ -635,6 +655,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: 'Patrones Kandi (Peyote)',
         filetCrochet: 'Patrones de Crochet Filet',
         crossStitchFont: 'Letras en Punto de Cruz',
+        diamondPainting: 'Patrones Pintura con Diamantes',
       },
       bottomLeft: 'Pixvael · Pixelador Determinista (Sin IA)',
       bottomRight: 'Procesamiento local · Cero subidas',
@@ -698,6 +719,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: 'Crea abecedarios serif, cursiva, bloque y mini con tamaño en tela Aida y cálculo de hilos DMC.',
         },
         {
+          href: '/diamond-painting-pattern-maker',
+          title: 'Creador de Patrones de Pintura con Diamantes',
+          desc: 'Convierte fotos en gráficos DMC cuadrados (2.5mm) o redondos (2.8mm) con bolsas de 200u.',
+        },
+        {
           href: '/kandi-pattern-maker',
           title: 'Creador de Patrones Kandi',
           desc: 'Pulseras Peyote y Multi-Stitch con cuentas de 9×6 mm y calculadora de muñeca.',
@@ -757,6 +783,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: 'Gráficos Kandi (Peyote)',
         filetCrochet: 'Gerador de Crochê Filé',
         crossStitchFont: 'Letras em Ponto Cruz',
+        diamondPainting: 'Gráficos Pintura Diamante',
       },
       bottomLeft: 'Pixvael · Pixelador Determinístico (Sem IA)',
       bottomRight: 'Processamento local · Zero uploads',
@@ -818,6 +845,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/cross-stitch-font-generator',
           title: 'Gerador de Letras em Ponto Cruz',
           desc: 'Crie nomes e frases em fonte serifa, cursiva, bloco ou mini com medida Aida e meadas DMC.',
+        },
+        {
+          href: '/diamond-painting-pattern-maker',
+          title: 'Criador de Gráficos de Pintura Diamante',
+          desc: 'Converta fotos em gráficos DMC quadrados (2.5mm) ou redondos (2.8mm) com saquinhos de 200u.',
         },
         {
           href: '/kandi-pattern-maker',

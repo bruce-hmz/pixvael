@@ -31,6 +31,7 @@ const ENGLISH_ROUTES = [
   '/perler-bead-pattern-maker',
   '/perler-bead-patterns',
   '/bead-loom-pattern-maker',
+  '/diamond-painting-pattern-maker',
   '/kandi-pattern-maker',
   '/spreadsheet-pixel-art',
   '/tutorials',
@@ -39,7 +40,7 @@ const ENGLISH_ROUTES = [
   '/privacy',
 ];
 
-const LAST_UPDATED = '2026-12-09';
+const LAST_UPDATED = '2026-12-12';
 
 const HIGH_PRIORITY_ROUTES = new Set([
   '/pixel-art-editor',
@@ -53,6 +54,7 @@ const HIGH_PRIORITY_ROUTES = new Set([
   '/bead-loom-pattern-maker',
   '/filet-crochet-pattern-maker',
   '/cross-stitch-font-generator',
+  '/diamond-painting-pattern-maker',
   '/spreadsheet-pixel-art',
   '/kandi-pattern-maker',
 ]);

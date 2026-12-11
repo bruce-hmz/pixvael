@@ -638,6 +638,49 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '4書体・アイーダ布サイズ計算・DMC糸カセ数集計付きの無料クロスステッチフォント図案ツール。',
     featureList: ['明朝・筆記体・ブロック・ミニの4書体', '11ct〜22ctアイーダ布寸法＆カット目安計算', 'DMC25番色記号入り10×10印刷PNG＆CSV出力'],
   },
+  '/diamond-painting-pattern-maker': {
+    seoTitle: '無料ダイヤモンドアート図案メーカー — 写真からDMCビーズ設計図を作成',
+    seoDescription:
+      '写真やサンプルからダイヤモンドアート図案をブラウザで無料作成。四角2.5mm・丸2.8mmビーズ対応、48色DMC記号チャート、200粒小袋数(+15%予備)計算、透かしなしPNG・CSV出力。',
+    breadcrumbName: 'ダイヤモンドアート図案',
+    heroTitle: '無料ダイヤモンドアート図案メーカー',
+    heroDescription:
+      '写真や内蔵テンプレートをDMC記号入りのダイヤモンドアート図案に変換。四角ビーズ(2.5mm)・丸ビーズ(2.8mm)の切り替えや200粒小袋(+15%予備)の自動計算、10×10方眼PNGの透かし無料保存がすべてブラウザ完結で行えます。',
+    facts: ['48色DMC記号対応', '四角2.5mm・丸2.8mm', '200粒袋数計算＆透かしなし'],
+    note: PRIVACY_NOTE.ja,
+    howTo: {
+      name: 'ダイヤモンドアート図案の作り方',
+      steps: [
+        { name: 'サンプル選択または写真をアップロード', text: '4種類のスターター図案から始めるか、JPG・PNG・WebP写真をサーバー送信なしで読み込みます。' },
+        { name: '四角2.5mm／丸2.8mmとサイズを設定', text: '15×15cm〜30×40cmの定番サイズや自由なビーズ数を選ぶと、実寸(cm/inch)と総粒数が即算出されます。' },
+        { name: 'DMC色数・ディザリング・単色強調を調整', text: '最大DMC色数(6〜36色)やディザリングを切り替え、マスをクリックして個別修正や1色ずつの貼り進めに活用します。' },
+        { name: '10×10記号入りPNGとDMC集計CSVを保存', text: '座標目盛り・DMC凡例付きの印刷用PNGと、予備15%込み200粒小袋リストCSVを透かし無料で保存します。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'ビーズピッチ(2.5mm / 2.8mm)とDMC記号まで揃う専用設計',
+        paragraphs: [
+          '単なるドット絵変換と違い、ダイヤモンドアートは四角ビーズ(2.5mm)と丸ビーズ(2.8mm)で同じcmサイズでも必要粒数が変わります。Pixvaelは48色の実在DMCコードと高コントラスト記号、さらに予備15%込みの200粒小袋数まで1画面で自動集計します。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'DMC記号', title: '48色の実在DMC番号＆記号凡例', body: '各マスに視認性の高いDMC記号を表示し、選択色だけをハイライトして1色ずつ貼り進められます。' },
+      { label: '四角＆丸', title: '2.5mm四角・2.8mm丸の実寸計算', body: '15×15〜30×40cmプリセットやカスタム寸法に合わせてcm/inch実寸と制作目安時間を即算出します。' },
+      { label: 'キット集計', title: '200粒袋数CSV＆10×10方眼PNG', body: '10目太線とDMC凡例入りの透かしなしPNGと、予備15%込みのビーズ注文用CSVを無料出力します。' },
+    ],
+    faqs: [
+      { question: '四角ビーズ(2.5mm)と丸ビーズ(2.8mm)の違いは？', answer: '四角ビーズは2.5mm角で隙間なく敷き詰められ(10cmあたり40粒)、丸ビーズは2.8mmピッチ(10cmあたり約35.7粒)で貼りやすいのが特徴です。' },
+      { question: 'DMC色番と記号はいくつ対応していますか？', answer: '310(黒)やB5200(白)を含む実在48色のDMCダイヤモンドビーズ色番と専用記号を内蔵しています。' },
+      { question: '200粒小袋の計算はどう行われますか？', answer: '各DMC色の使用粒数に+15%の予備分を加え、200粒入り小袋の必要パック数を切り上げで算出します。' },
+      { question: '図案PNGやCSVは完全無料・透かしなしですか？', answer: 'はい。登録不要・完全ローカル処理で透かしなしのPNGとCSVを何度でも保存できます。' },
+    ],
+    faqTitle: 'ダイヤモンドアート図案メーカーのよくある質問',
+    webAppName: 'Pixvael ダイヤモンドアート図案メーカー',
+    webAppDescription: '四角2.5mm・丸2.8mm対応の無料ダイヤモンドアートDMC図案変換＆200粒袋数計算ツール。',
+    featureList: ['48色DMCコード＆高コントラスト記号', '四角2.5mm・丸2.8mmキャンバス寸法計算', '予備15%込み200粒袋CSV＆10×10印刷PNG出力'],
+  },
 };
 
 const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1204,6 +1247,49 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '4종 글꼴, 아이다 원단 크기 계산, DMC 실 소요량과 10×10 PNG 저장을 지원하는 무료 십자수 레터링 도구.',
     featureList: ['세리프·필기체·블록·미니 4종 글꼴', '11ct–22ct 아이다 크기 및 재단 치수 계산', 'DMC 기호 포함 10×10 인쇄용 PNG & CSV 내보내기'],
   },
+  '/diamond-painting-pattern-maker': {
+    seoTitle: '무료 보석십자수 도안 생성기 — 사진·DMC 비즈 도안 변환',
+    seoDescription:
+      '사진이나 기본 도안을 무료로 보석십자수 도안으로 변환하세요. 사각(2.5mm)·원형(2.8mm) 비즈 크기, 48색 DMC 기호 차트, 200개입 봉지(+15% 여유분) 계산 및 워터마크 없는 PNG·CSV 저장.',
+    breadcrumbName: '보석십자수 도안 생성기',
+    heroTitle: '무료 보석십자수 도안 생성기',
+    heroDescription:
+      '사진이나 기본 템플릿을 DMC 기호가 포함된 보석십자수 도안으로 즉시 변환하세요. 사각 비즈(2.5mm)·원형 비즈(2.8mm) 전환, 200개입 봉지 수 자동 계산, 10×10 인쇄용 PNG 저장을 브라우저에서 무료로 이용할 수 있습니다.',
+    facts: ['48색 DMC 기호 지원', '사각 2.5mm·원형 2.8mm', '200입 봉지 계산·워터마크 없음'],
+    note: PRIVACY_NOTE.ko,
+    howTo: {
+      name: '보석십자수 도안 만드는 방법',
+      steps: [
+        { name: '기본 도안 선택 또는 사진 업로드', text: '4가지 기본 보석십자수 도안으로 시작하거나 JPG·PNG·WebP 사진을 서버 전송 없이 불러옵니다.' },
+        { name: '사각(2.5mm)·원형(2.8mm) 비즈 및 크기 설정', text: '15×15cm~30×40cm 프리셋이나 원하는 칸 수를 선택하면 실제 완성 크기(cm/inch)가 자동 계산됩니다.' },
+        { name: 'DMC 색상 수·디더링·단일 색상 강조 조절', text: '최대 DMC 색상 수(6~36색)를 조절하고 캔버스를 클릭해 수정하거나 선택한 DMC 색상만 강조해 편하게 작업하세요.' },
+        { name: '10×10 DMC 기호 PNG 및 비즈 목록 CSV 저장', text: '좌표 눈금과 DMC 범례가 포함된 인쇄용 PNG와 +15% 여유분 기준 200입 봉지 CSV를 무료로 다운로드합니다.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '비즈 간격(2.5mm / 2.8mm)과 DMC 기호까지 반영한 전용 도안기',
+        paragraphs: [
+          '일반 도트 변환기와 달리 보석십자수는 사각 비즈(2.5mm)와 원형 비즈(2.8mm)에 따라 같은 cm 크기에서도 비즈 개수가 달라집니다. Pixvael은 48종 실제 DMC 코드와 선명한 기호, +15% 여유분 포함 200개입 봉지 수량까지 한 번에 계산합니다.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'DMC 기호', title: '48종 실제 DMC 코드 및 기호 범례', body: '모든 칸에 고대비 DMC 기호를 표시하고 선택한 한 색상만 강조해 빠르게 비즈를 붙일 수 있습니다.' },
+      { label: '사각·원형', title: '2.5mm 사각·2.8mm 원형 정밀 치수', body: '15×15~30×40cm 프리셋 또는 사용자 지정 칸 수에 맞춰 실제 cm/inch 크기와 예상 작업 시간을 계산합니다.' },
+      { label: '준비 완료', title: '200입 봉지 CSV & 10×10 PNG', body: '10칸 굵은 격자와 DMC 범례가 담긴 워터마크 없는 PNG 및 +15% 여유분 주문용 CSV를 무료 내보내기합니다.' },
+    ],
+    faqs: [
+      { question: '사각 비즈(2.5mm)와 원형 비즈(2.8mm)의 차이는 무엇인가요?', answer: '사각 비즈는 2.5mm 규격으로 빈틈없이 채워지고(10cm당 40개), 원형 비즈는 2.8mm 간격(10cm당 약 35.7개)으로 초보자도 빠르게 붙이기 좋습니다.' },
+      { question: '몇 가지 DMC 색상과 기호가 지원되나요?', answer: '310 블랙, B5200 화이트를 포함한 실제 48종 DMC 보석십자수 색상과 고유 기호가 기본 내장되어 있습니다.' },
+      { question: '200개입 봉지 수량은 어떻게 계산되나요?', answer: '색상별 필요 비즈 수에 +15% 여유분을 더한 뒤 200개 단위 봉지 수를 올림 계산합니다.' },
+      { question: '워터마크나 가입 제한이 있나요?', answer: '없습니다. 브라우저에서 100% 로컬로 실행되며 PNG와 CSV 모두 무료·무제한 저장 가능합니다.' },
+    ],
+    faqTitle: '보석십자수 도안 생성기 자주 묻는 질문',
+    webAppName: 'Pixvael 보석십자수 도안 생성기',
+    webAppDescription: '사각 2.5mm·원형 2.8mm DMC 비즈 도안 변환 및 200입 봉지 계산기를 제공하는 무료 보석십자수 도구.',
+    featureList: ['48종 DMC 비즈 코드 및 고대비 기호', '2.5mm 사각·2.8mm 원형 비즈 규격 계산', '+15% 여유분 200입 봉지 CSV 및 10×10 인쇄용 PNG'],
+  },
 };
 
 const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1766,6 +1852,49 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Generador gratuito de abecedarios y nombres en punto de cruz con cálculo de tela Aida, madejas DMC y exportación PNG/CSV.',
     featureList: ['4 tipografías de punto de cruz (serif, cursiva, bloque, mini)', 'Cálculo de tela Aida 11ct–22ct y madejas DMC', 'PNG 10×10 imprimible con símbolos y CSV gratis'],
   },
+  '/diamond-painting-pattern-maker': {
+    seoTitle: 'Creador de Patrones de Pintura con Diamantes Gratis — Foto a DMC',
+    seoDescription:
+      'Convierte fotos o plantillas en gráficos de pintura con diamantes DMC gratis. Diamantes cuadrados (2.5mm) y redondos (2.8mm), bolsas de 200u (+15% extra) y exportación PNG/CSV sin marca de agua.',
+    breadcrumbName: 'Pintura con Diamantes',
+    heroTitle: 'Creador de Patrones de Pintura con Diamantes',
+    heroDescription:
+      'Convierte fotos o diseños iniciales en gráficos imprimibles con símbolos DMC. Elige diamantes cuadrados (2.5mm) o redondos (2.8mm), calcula bolsas de 200 unidades con +15% extra y descarga PNG 10×10 y CSV sin marca de agua.',
+    facts: ['48 códigos y símbolos DMC', 'Cuadrado 2.5mm y Redondo 2.8mm', 'Bolsas 200u · sin marca de agua'],
+    note: PRIVACY_NOTE.es,
+    howTo: {
+      name: 'Cómo crear un patrón de pintura con diamantes DMC',
+      steps: [
+        { name: 'Elige una plantilla inicial o sube tu foto', text: 'Empieza con 4 diseños integrados o carga un archivo JPG, PNG o WebP directo en tu navegador sin subirlo a servidores.' },
+        { name: 'Selecciona diamante cuadrado (2.5mm) o redondo (2.8mm)', text: 'Usa tamaños estándar de 15×15 cm a 30×40 cm o columnas personalizadas para calcular medidas reales y total de diamantes.' },
+        { name: 'Ajusta colores DMC, tramado y resaltado individual', text: 'Define entre 6 y 36 colores DMC, edita celdas con un clic o resalta un solo código DMC mientras colocas cada bolsa.' },
+        { name: 'Descarga el gráfico PNG 10×10 y la lista DMC en CSV', text: 'Exporta un gráfico imprimible con reglas numeradas y leyenda DMC más el inventario CSV con +15% de repuesto.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Diseñado para diamantes DMC reales, no simples píxeles',
+        paragraphs: [
+          'Un buen gráfico de diamond painting necesita respetar el paso físico del diamante (2.5 mm cuadrado frente a 2.8 mm redondo), símbolos legibles dentro de cada celda, cuadrícula 10×10 y un margen del +15% por código DMC. Pixvael lo calcula todo en local.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'códigos dmc', title: '48 colores DMC y símbolos claros', body: 'Convierte fotos a códigos DMC reales y activa el modo de resaltado por color para trabajar bolsa por bolsa.' },
+      { label: '2.5 / 2.8 mm', title: 'Medidas reales en cuadrado y redondo', body: 'Calcula centímetros, pulgadas y horas estimadas automáticamente según el formato de diamante elegido.' },
+      { label: 'listo para imprimir', title: 'PNG 10×10 y CSV de bolsas 200u', body: 'Descarga gráficos sin marca de agua con leyenda DMC completa y hoja CSV con +15% de diamantes extra.' },
+    ],
+    faqs: [
+      { question: '¿Cuál es la diferencia entre diamante cuadrado (2.5mm) y redondo (2.8mm)?', answer: 'El diamante cuadrado mide 2.5×2.5 mm y cubre el lienzo borde con borde (40 por 10 cm). El redondo tiene paso de 2.8 mm (~35.7 por 10 cm) y se coloca más rápido.' },
+      { question: '¿Cuántos colores y símbolos DMC incluye?', answer: 'Incluye 48 colores DMC estándar de pintura con diamantes, cada uno con su código y símbolo único de alto contraste.' },
+      { question: '¿Cómo calcula las bolsas de 200 diamantes?', answer: 'Suma un +15% de diamantes extra sobre el conteo exacto de cada color DMC y lo divide en bolsas estándar de 200 unidades.' },
+      { question: '¿Es gratis y sin marca de agua?', answer: 'Sí. Todo se procesa en tu navegador sin registro, sin subidas y sin marcas de agua.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre pintura con diamantes',
+    webAppName: 'Pixvael Creador de Patrones de Pintura con Diamantes',
+    webAppDescription: 'Generador gratuito de gráficos de pintura con diamantes DMC cuadrados y redondos con cálculo de bolsas y exportación PNG/CSV.',
+    featureList: ['48 códigos y símbolos DMC reales', 'Diamante cuadrado 2.5mm y redondo 2.8mm', 'PNG 10×10 imprimible y lista CSV con +15% extra'],
+  },
 };
 
 const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -2325,6 +2454,49 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppName: 'Pixvael Gerador de Letras em Ponto Cruz',
     webAppDescription: 'Gerador gratuito de alfabeto e nomes em ponto cruz com cálculo de tecido Aida, meadas DMC e PNG/CSV.',
     featureList: ['4 fontes de ponto cruz (serifa, cursiva, bloco, mini)', 'Cálculo de tecido Aida 11ct–22ct e meadas DMC', 'PNG 10×10 imprimível com símbolos e CSV grátis'],
+  },
+  '/diamond-painting-pattern-maker': {
+    seoTitle: 'Criador de Gráficos de Pintura Diamante Grátis — Foto para DMC',
+    seoDescription:
+      'Converta fotos ou modelos em gráficos de pintura diamante DMC grátis no navegador. Strass quadrado (2.5mm) e redondo (2.8mm), saquinhos de 200u (+15% extra) e PNG/CSV sem marca d’água.',
+    breadcrumbName: 'Pintura Diamante',
+    heroTitle: 'Criador de Gráficos de Pintura Diamante',
+    heroDescription:
+      'Transforme fotos ou modelos prontos em gráficos imprimíveis com símbolos DMC. Alterne entre strass quadrado (2.5mm) e redondo (2.8mm), calcule saquinhos de 200 unidades com +15% extra e baixe PNG 10×10 e CSV sem marca d’água.',
+    facts: ['48 códigos e símbolos DMC', 'Quadrado 2.5mm e Redondo 2.8mm', 'Saquinhos 200u · sem marca d’água'],
+    note: PRIVACY_NOTE['pt-BR'],
+    howTo: {
+      name: 'Como criar um gráfico de pintura diamante DMC',
+      steps: [
+        { name: 'Escolha um modelo pronto ou envie sua foto', text: 'Comece com 4 artes integradas ou carregue JPG, PNG ou WebP direto no navegador sem enviar nada a servidores.' },
+        { name: 'Selecione strass quadrado (2.5mm) ou redondo (2.8mm)', text: 'Escolha tamanhos de 15×15 cm a 30×40 cm ou colunas personalizadas para ver medidas reais e total de pedrinhas.' },
+        { name: 'Ajuste cores DMC, pontilhamento e destaque de cor', text: 'Defina de 6 a 36 cores DMC, edite células com um clique ou destaque apenas o código DMC que está aplicando.' },
+        { name: 'Baixe o gráfico PNG 10×10 e a lista DMC em CSV', text: 'Exporte o gráfico imprimível com réguas e legenda DMC mais a planilha CSV com +15% de pedrinhas extras.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Feito para pintura diamante DMC de verdade, não pixels genéricos',
+        paragraphs: [
+          'Um gráfico real de pintura diamante precisa considerar o passo físico do strass (2.5 mm quadrado vs. 2.8 mm redondo), símbolos nítidos em cada quadradinho, grade 10×10 e margem de +15% por saquinho DMC. O Pixvael calcula tudo localmente.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'códigos dmc', title: '48 cores DMC e símbolos nítidos', body: 'Mapeie fotos para códigos DMC reais e use o destaque de cor única para colar um saquinho por vez.' },
+      { label: '2.5 / 2.8 mm', title: 'Medidas reais em quadrado e redondo', body: 'Veja dimensões em cm, polegadas e tempo estimado atualizados na hora conforme o tipo de strass.' },
+      { label: 'pronto para imprimir', title: 'PNG 10×10 e CSV de saquinhos 200u', body: 'Baixe gráficos sem marca d’água com legenda DMC e lista CSV já com +15% de pedrinhas extras.' },
+    ],
+    faqs: [
+      { question: 'Qual a diferença entre strass quadrado (2.5mm) e redondo (2.8mm)?', answer: 'O strass quadrado tem 2.5×2.5 mm e cobre a tela sem espaços (40 por 10 cm). O redondo tem passo de 2.8 mm (~35.7 por 10 cm) e é mais rápido de aplicar.' },
+      { question: 'Quantas cores e símbolos DMC estão incluídos?', answer: 'São 48 códigos DMC reais de pintura diamante, cada um com símbolo exclusivo de alto contraste.' },
+      { question: 'Como funciona o cálculo de saquinhos de 200 pedrinhas?', answer: 'Adicionamos +15% de reserva sobre a contagem exata de cada cor DMC e dividimos por pacotes padrão de 200 unidades.' },
+      { question: 'É grátis e sem marca d’água?', answer: 'Sim. Tudo roda localmente no seu navegador, sem cadastro e sem marca d’água.' },
+    ],
+    faqTitle: 'Perguntas frequentes sobre pintura diamante',
+    webAppName: 'Pixvael Criador de Gráficos de Pintura Diamante',
+    webAppDescription: 'Gerador gratuito de gráficos de pintura diamante DMC quadrado e redondo com cálculo de saquinhos e PNG/CSV.',
+    featureList: ['48 códigos e símbolos DMC reais', 'Strass quadrado 2.5mm e redondo 2.8mm', 'PNG 10×10 imprimível e CSV com +15% extra'],
   },
 };
 
