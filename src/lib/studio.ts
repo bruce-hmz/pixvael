@@ -19,6 +19,7 @@ export const STUDIO_PATHS = new Set([
   '/perler-bead-patterns',
   '/bead-loom-pattern-maker',
   '/diamond-painting-pattern-maker',
+  '/knitting-graph-paper',
   '/kandi-pattern-maker',
   '/spreadsheet-pixel-art',
   '/minecraft-pixel-art-generator',

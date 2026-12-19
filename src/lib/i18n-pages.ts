@@ -681,6 +681,49 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '四角2.5mm・丸2.8mm対応の無料ダイヤモンドアートDMC図案変換＆200粒袋数計算ツール。',
     featureList: ['48色DMCコード＆高コントラスト記号', '四角2.5mm・丸2.8mmキャンバス寸法計算', '予備15%込み200粒袋CSV＆10×10印刷PNG出力'],
   },
+  '/knitting-graph-paper': {
+    seoTitle: '編み物用方眼紙メーカー（無料印刷）— ゲージ比率・実寸SVG/PNG作成',
+    seoDescription:
+      '目数・段数のゲージに合わせて長方形比率（4:5・5:7・並太・中細）の編み物用方眼紙を無料生成。A4/A3/Letter対応、平編み(表/裏)・輪編み番号、実寸ベクターSVG・300 DPI PNG・CSV出力。',
+    breadcrumbName: '編み物用方眼紙',
+    heroTitle: '無料 編み物用方眼紙メーカー',
+    heroDescription:
+      'メリヤス編みの実際のゲージ（10cm角または4インチ角の目数・段数）に合わせた長方形の編み図用方眼紙を自動生成。A4・A3・US Letter印刷、平編み(表/裏)と輪編みの段数番号、配色テスト、実寸SVG・300 DPI PNG保存がブラウザ完結で無料です。',
+    facts: ['実寸ゲージ長方形グリッド', '100% mm SVG & 300 DPI PNG', '完全無料・登録不要'],
+    note: 'ブラウザ内で完結し、サーバー送信・透かしは一切ありません。印刷時の縮尺確認用1インチ／5cmスケールバー付き。',
+    howTo: {
+      name: '編み物用方眼紙を実寸で作成・印刷する手順',
+      steps: [
+        { name: 'ゲージ（目数と段数）を入力', text: '10cm角または4インチ角を選び、糸の太さプリセット（極細〜超極太）または実測の目数・段数を入力します。' },
+        { name: '用紙サイズ・向き・縮尺を選択', text: 'A4・A3・US Letter・Tabloidの縦横を選び、100%実寸大モードまたは指定目数フィットモードに切り替えます。' },
+        { name: '番号付けと補助線を調整', text: '平編み（奇数段右・偶数段左）、輪編み、5目/10目太線、中央破線、薄いV目ガイドを自在に組み合わせます。' },
+        { name: 'SVG / 300 DPI PNG / CSVを無料保存', text: '必要に応じてマスに色を置いて比率を確認し、実寸SVGや高解像度PNG・ゲージ仕様CSVをダウンロードします。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '正方形ではなく長方形方眼紙が編み図設計に必須な理由',
+        paragraphs: [
+          'メリヤス編みは横に広く縦に短い比率（例：22目×28段/10cmなら1マス約4.55×3.57mm）になるため、通常の正方形方眼紙に描いたハートや編み込み模様は実際に編むと横に間延びしてしまいます。Pixvaelはゲージから正確なmm比率を自動計算します。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'ゲージ比率', title: '10cm角・4インチ角から実寸計算', body: '極細〜超極太の定番プリセットと0.5目単位のカスタム入力で、正確なmm寸法と目:段比率を即時表示します。' },
+      { label: '編み図仕様', title: '平編み(表/裏)・輪編みの段数番号', body: '下から上へ数える伝統的な編み図番号、5目/10目太線、中央折り返し線、メリヤスV目ガイドに対応。' },
+      { label: '印刷精度', title: '実寸ベクターSVG＆300 DPI PNG', body: '1インチ＆5cm確認スケール付きのSVG・PNGを透かし無料で出力し、色分け試し描きも可能です。' },
+    ],
+    faqs: [
+      { question: 'なぜ編み物用方眼紙は正方形ではなく長方形なのですか？', answer: '実際の編み目は横幅が縦より広いため（4:5や5:7前後）、正方形方眼で描くと編み上がり時に模様が縦に潰れて見えます。ゲージ比率に合わせることで完成イメージ通りに設計できます。' },
+      { question: '100%実寸で印刷する方法は？', answer: 'ダウンロードしたSVGまたは300 DPI PNGを印刷ダイアログで「実際のサイズ（100%）」に設定し、「用紙に合わせる」をオフにして印刷後、下部の1インチ(25.4mm)／5cmバーを定規で確認してください。' },
+      { question: '平編みと輪編みの番号配置の違いは？', answer: '平編みは下から奇数段（表）を右、偶数段（裏）を左に配置します。輪編みは常に右から左へ読むため、すべての段番号を右側に揃えます。' },
+      { question: 'SVG・PNG・CSVのダウンロードは完全無料ですか？', answer: 'はい。会員登録やサーバー送信は不要で、透かしなしのファイルを無制限に保存できます。' },
+    ],
+    faqTitle: '編み物用方眼紙メーカーのよくある質問',
+    webAppName: 'Pixvael 編み物用方眼紙メーカー',
+    webAppDescription: '目数・段数ゲージに合わせた実寸長方形グリッドをSVG・300 DPI PNG・CSVで無料生成する編み物用方眼紙ツール。',
+    featureList: ['10cm角・4インチ角ゲージ実寸比率', 'A4・A3・Letter・Tabloid印刷＆平編み/輪編み番号', '配色試し描き・100% mm SVG・300 DPI PNG出力'],
+  },
 };
 
 const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1290,6 +1333,49 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '사각 2.5mm·원형 2.8mm DMC 비즈 도안 변환 및 200입 봉지 계산기를 제공하는 무료 보석십자수 도구.',
     featureList: ['48종 DMC 비즈 코드 및 고대비 기호', '2.5mm 사각·2.8mm 원형 비즈 규격 계산', '+15% 여유분 200입 봉지 CSV 및 10×10 인쇄용 PNG'],
   },
+  '/knitting-graph-paper': {
+    seoTitle: '뜨개질 모눈종이 생성기 (무료 인쇄) — 게이지 비율 직사각형 SVG/PNG',
+    seoDescription:
+      '코·단 게이지에 맞춘 직사각형 뜨개질 모눈종이를 무료로 생성하세요. A4/A3/Letter, 평면뜨기(겉/안)·원형뜨기 번호, 배색 미리보기, 실측 벡터 SVG 및 300 DPI PNG·CSV 지원.',
+    breadcrumbName: '뜨개질 모눈종이',
+    heroTitle: '무료 뜨개질 모눈종이 생성기',
+    heroDescription:
+      '실제 게이지(10cm 또는 4인치당 코·단 수) 비율에 맞춘 직사각형 뜨개질 모눈종이를 브라우저에서 바로 만드세요. A4·A3·Letter 실측 인쇄, 평면/원형 단 번호, 배색 스케치, 100% mm SVG 및 300 DPI PNG 저장을 무료로 지원합니다.',
+    facts: ['게이지 실측 직사각형 격자', '100% mm SVG & 300 DPI PNG', '무료·회원가입 없음'],
+    note: '모든 처리는 브라우저에서 로컬로 실행되며 업로드나 워터마크가 없습니다. 하단 1인치/5cm 기준 막대로 인쇄 배율을 확인하세요.',
+    howTo: {
+      name: '뜨개질 모눈종이 실측 생성 및 인쇄 방법',
+      steps: [
+        { name: '코·단 게이지 입력', text: '10cm 또는 4인치 기준을 고르고 실 굵기 프리셋(레이스~슈퍼 벌키)이나 직접 측정한 코·단 수를 입력합니다.' },
+        { name: '용지 크기·방향·배율 설정', text: 'Letter·A4·A3·Tabloid와 가로/세로를 고른 뒤 100% 실제 크기 또는 지정 코·단 맞춤 모드를 선택합니다.' },
+        { name: '차트 번호와 보조 기준선 설정', text: '평면뜨기(겉/안), 원형뜨기 번호와 5/10칸 굵은 격자, 중심선, V코 가이드를 켜고 끕니다.' },
+        { name: 'SVG / 300 DPI PNG / CSV 저장', text: '칸을 클릭해 배색 비율을 테스트한 뒤 실측 벡터 SVG, 인쇄용 PNG, 게이지 명세 CSV를 다운로드합니다.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '정사각형 대신 직사각형 모눈종이를 써야 하는 이유',
+        paragraphs: [
+          '메리야스뜨기 한 코는 높이보다 너비가 더 넓습니다(예: 10cm에 22코×28단이면 한 코 약 4.55×3.57mm). 일반 정사각형 모눈종이에 무늬를 그리면 실제 편물에서 옆으로 퍼지므로, 게이지 비율에 맞춘 직사각형 차트를 써야 정확한 비율을 얻을 수 있습니다.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '정밀 게이지', title: '10cm·4인치 실측 비율 계산', body: '실 굵기별 기본 게이지와 0.5코 단위 입력을 지원하며 mm 셀 크기와 코:단 비율을 즉시 계산합니다.' },
+      { label: '차트 규격', title: '평면(겉/안)·원형 번호 체계', body: '아래에서 위로 올라가는 표준 뜨개질 번호, 5/10칸 굵은 선, 중심 기준선 및 V코 가이드를 제공합니다.' },
+      { label: '실측 인쇄', title: '벡터 SVG·300 DPI PNG·스케치', body: '1인치/5cm 확인 바가 포함된 고해상도 인쇄 파일과 배색 미리보기 팔레트를 무료로 사용할 수 있습니다.' },
+    ],
+    faqs: [
+      { question: '왜 뜨개질 모눈종이는 직사각형이어야 하나요?', answer: '뜨개 코는 가로가 세로보다 넓어 보통 4:5 또는 5:7 비율을 띱니다. 정사각형 격자에 그리면 완성된 하트나 페어아일 무늬가 가로로 늘어나 보입니다.' },
+      { question: '100% 실제 크기로 인쇄하려면 어떻게 해야 하나요?', answer: '저장한 SVG나 300 DPI PNG를 인쇄할 때 "용지에 맞춤"을 끄고 100% 실제 크기로 출력한 뒤 하단 1인치(25.4mm)·5cm 자로 길이를 확인하세요.' },
+      { question: '평면뜨기와 원형뜨기 번호 배치는 어떻게 다른가요?', answer: '평면뜨기는 홀수(겉) 단 번호가 오른쪽, 짝수(안) 단 번호가 왼쪽에 표시되며 원형뜨기는 모든 단 번호가 오른쪽에 정렬됩니다.' },
+      { question: '워터마크 없이 무료로 저장되나요?', answer: '네. 회원가입이나 서버 업로드 없이 SVG·PNG·CSV 모두 워터마크 없는 무료 다운로드로 제공됩니다.' },
+    ],
+    faqTitle: '뜨개질 모눈종이 생성기 자주 묻는 질문',
+    webAppName: 'Pixvael 뜨개질 모눈종이 생성기',
+    webAppDescription: '코·단 게이지 실측 직사각형 모눈종이를 벡터 SVG, 300 DPI PNG, CSV로 생성하는 무료 뜨개질 도구.',
+    featureList: ['10cm·4인치 게이지 실측 직사각형 계산', 'A4·A3·Letter 인쇄 및 평면/원형 번호 체계', '배색 스케치·100% mm SVG·300 DPI PNG 저장'],
+  },
 };
 
 const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1895,6 +1981,49 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Generador gratuito de gráficos de pintura con diamantes DMC cuadrados y redondos con cálculo de bolsas y exportación PNG/CSV.',
     featureList: ['48 códigos y símbolos DMC reales', 'Diamante cuadrado 2.5mm y redondo 2.8mm', 'PNG 10×10 imprimible y lista CSV con +15% extra'],
   },
+  '/knitting-graph-paper': {
+    seoTitle: 'Papel Cuadriculado para Tejido Gratis — Cuadrícula Real SVG/PNG',
+    seoDescription:
+      'Genera papel cuadriculado rectangular para tejido según tu muestra exacta de puntos y vueltas (4:5, DK, Worsted). Exporta SVG vectorial real, PNG 300 DPI y CSV con numeración LD/LR.',
+    breadcrumbName: 'Papel Cuadriculado para Tejido',
+    heroTitle: 'Generador de papel cuadriculado para tejido',
+    heroDescription:
+      'Crea hojas cuadriculadas rectangulares ajustadas a tu muestra real (10 cm o 4 pulgadas), nunca cuadrados deformados. Compatible con A4, A3 y Letter, numeración plana LD/LR o circular, boceto de colores y exportación SVG/PNG 300 DPI.',
+    facts: ['Celdas rectangulares reales', 'SVG mm real y PNG 300 DPI', 'Gratis · sin registro'],
+    note: '100% local en tu navegador con barras de calibración de 1 pulgada (25.4 mm) y 5 cm para imprimir al tamaño exacto.',
+    howTo: {
+      name: 'Cómo generar papel cuadriculado para tejer a escala 100%',
+      steps: [
+        { name: 'Introduce tu muestra (puntos y vueltas)', text: 'Elige por 10 cm o por 4 pulgadas, selecciona un grosor de lana o escribe tus medidas exactas.' },
+        { name: 'Configura papel, orientación y escala', text: 'Escoge US Letter, A4, A3 o Tabloid en vertical u horizontal, en modo 100% real o ajustado al gráfico.' },
+        { name: 'Añade numeración y líneas guía', text: 'Activa numeración plana LD/LR, en circular, divisiones de 5 o 10 puntos, ejes centrales y guía en V.' },
+        { name: 'Descarga SVG, PNG 300 DPI o CSV', text: 'Prueba motivos directamente en la cuadrícula y descarga tu plantilla vectorial sin marca de agua.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Por qué el papel de punto debe ser rectangular y no cuadrado',
+        paragraphs: [
+          'En punto jersey cada punto es más ancho que alto (por ejemplo, 22 puntos × 28 vueltas en 10 cm equivalen a 4.55 × 3.57 mm por celda). Si dibujas sobre cuadros 1:1, los corazones, trenzas y cenefas Fair Isle se deformarán al tejer.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'muestra real', title: 'Proporciones exactas 10 cm y 4"', body: 'Preajustes desde Lace hasta Super Bulky o valores personalizados con cálculo instantáneo en milímetros.' },
+      { label: 'numeración', title: 'Plano LD/LR y en circular', body: 'Ejes de abajo hacia arriba, líneas gruesas cada 5/10 puntos, líneas centrales y guía visual en V.' },
+      { label: 'impresión real', title: 'SVG vectorial y PNG 300 DPI', body: 'Dibuja colores para probar el diseño y descarga archivos listos para imprimir al 100% con reglas de control.' },
+    ],
+    faqs: [
+      { question: '¿Por qué el papel para tejido es rectangular?', answer: 'Porque los puntos tejidos son más anchos que altos (aprox. 4:5 o 5:7). Usar cuadros 1:1 estira horizontalmente tus diseños al tejer.' },
+      { question: '¿Cómo imprimo al 100% de tamaño real?', answer: 'Abre el SVG o PNG de 300 DPI, desactiva "Ajustar a página" e imprime al 100%. Comprueba el tamaño con la barra de 1 pulgada (25.4 mm) o 5 cm.' },
+      { question: '¿Qué cambia entre numeración plana y circular?', answer: 'En plano las filas impares (LD) van a la derecha y las pares (LR) a la izquierda; en circular todas las filas van a la derecha.' },
+      { question: '¿Es completamente gratis y sin marca de agua?', answer: 'Sí. Todo se genera localmente en tu navegador sin subir archivos ni marcas de agua.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre papel cuadriculado para tejido',
+    webAppName: 'Pixvael Generador de Papel Cuadriculado para Tejido',
+    webAppDescription: 'Herramienta gratuita para crear cuadrículas rectangulares de tejido a escala real con exportación SVG, PNG 300 DPI y CSV.',
+    featureList: ['Proporción real de puntos y vueltas (10 cm / 4")', 'Letter, A4, A3 y Tabloid con numeración LD/LR', 'Boceto de colores, SVG vectorial mm y PNG 300 DPI'],
+  },
 };
 
 const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -2497,6 +2626,49 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppName: 'Pixvael Criador de Gráficos de Pintura Diamante',
     webAppDescription: 'Gerador gratuito de gráficos de pintura diamante DMC quadrado e redondo com cálculo de saquinhos e PNG/CSV.',
     featureList: ['48 códigos e símbolos DMC reais', 'Strass quadrado 2.5mm e redondo 2.8mm', 'PNG 10×10 imprimível e CSV com +15% extra'],
+  },
+  '/knitting-graph-paper': {
+    seoTitle: 'Papel Quadriculado para Tricô Grátis — Grade Real SVG/PNG',
+    seoDescription:
+      'Gere papel quadriculado retangular para tricô na proporção exata da sua amostra (4:5, DK, Worsted). Exporte SVG vetorial real, PNG 300 DPI e CSV com numeração LD/LA.',
+    breadcrumbName: 'Papel Quadriculado para Tricô',
+    heroTitle: 'Gerador de papel quadriculado para tricô',
+    heroDescription:
+      'Crie folhas quadriculadas retangulares ajustadas à sua amostra real de pontos e carreiras (10 cm ou 4"), sem distorcer os desenhos. Suporta A4, A3 e Letter, numeração plana LD/LA ou circular, rascunho de cores e SVG/PNG 300 DPI.',
+    facts: ['Células retangulares reais', 'SVG mm real e PNG 300 DPI', 'Grátis · sem cadastro'],
+    note: '100% local no navegador com réguas de calibração de 1 polegada (25,4 mm) e 5 cm para impressão em tamanho real.',
+    howTo: {
+      name: 'Como imprimir papel quadriculado de tricô em escala 100%',
+      steps: [
+        { name: 'Informe sua amostra (pontos e carreiras)', text: 'Escolha por 10 cm ou 4 polegadas, use um preset de fio ou digite as medidas exatas da sua amostra.' },
+        { name: 'Escolha papel, orientação e escala', text: 'Selecione US Letter, A4, A3 ou Tabloid em retrato ou paisagem, em tamanho real 100% ou ajustado à grade.' },
+        { name: 'Configure numeração e guias', text: 'Ative numeração plana LD/LA, circular, linhas fortes a cada 5/10 pontos, centro e guia sutil em V.' },
+        { name: 'Baixe SVG, PNG 300 DPI ou CSV', text: 'Teste motivos clicando nas células e baixe o arquivo vetorial sem marca d’água.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Por que o papel para tricô precisa ser retangular e não quadrado',
+        paragraphs: [
+          'No ponto meia, cada ponto é mais largo do que alto (por exemplo, 22 pontos × 28 carreiras em 10 cm geram células de 4,55 × 3,57 mm). Desenhar em quadrados 1:1 achata corações, tranças e desenhos jacquard ao tricotar.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'amostra real', title: 'Proporção exata em 10 cm e 4"', body: 'Presets de Lace a Super Bulky ou valores personalizados com dimensões imediatas em milímetros.' },
+      { label: 'numeração', title: 'Plano LD/LA e tricô circular', body: 'Contagem de baixo para cima, grades fortes a cada 5/10 pontos, linhas centrais e guia visual em V.' },
+      { label: 'escala real', title: 'SVG vetorial e PNG 300 DPI', body: 'Pinte células para testar a proporção e baixe folhas prontas para imprimir a 100% com régua de controle.' },
+    ],
+    faqs: [
+      { question: 'Por que o papel de tricô é retangular?', answer: 'Porque os pontos de tricô são mais largos do que altos (em média 4:5 ou 5:7). Grades quadradas distorcem o desenho final na peça.' },
+      { question: 'Como imprimir em 100% do tamanho real?', answer: 'Abra o SVG ou PNG 300 DPI, desative "Ajustar à página" e imprima em 100%. Confira com a régua de 1 polegada (25,4 mm) ou 5 cm.' },
+      { question: 'Qual a diferença entre numeração plana e circular?', answer: 'No tricô plano as carreiras ímpares (LD) ficam à direita e as pares (LA) à esquerda; no circular todas ficam à direita.' },
+      { question: 'É grátis e sem marca d’água?', answer: 'Sim. Tudo roda localmente no navegador, sem cadastro e sem marca d’água.' },
+    ],
+    faqTitle: 'Perguntas frequentes sobre papel quadriculado para tricô',
+    webAppName: 'Pixvael Gerador de Papel Quadriculado para Tricô',
+    webAppDescription: 'Ferramenta gratuita para gerar papel quadriculado retangular de tricô com SVG vetorial, PNG 300 DPI e CSV.',
+    featureList: ['Proporção real de pontos e carreiras (10 cm / 4")', 'Letter, A4, A3 e Tabloid com numeração LD/LA', 'Rascunho colorido, SVG vetorial mm e PNG 300 DPI'],
   },
 };
 

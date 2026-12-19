@@ -10,10 +10,10 @@ import {
   buildWebSiteSchema,
 } from '../src/lib/structured-data';
 
-test('sitemap includes all 83 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
+test('sitemap includes all 88 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
-  assert.equal(urls.length, 83);
+  assert.equal(urls.length, 88);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://pixvael.com'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-editor'));
@@ -22,6 +22,7 @@ test('sitemap includes all 83 canonical routes without trailing slashes, duplica
   assert.ok(urls.includes('https://pixvael.com/bead-loom-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/cross-stitch-font-generator'));
   assert.ok(urls.includes('https://pixvael.com/diamond-painting-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/knitting-graph-paper'));
   assert.ok(urls.includes('https://pixvael.com/ja'));
   assert.ok(urls.includes('https://pixvael.com/ja/pixel-art-editor'));
   assert.ok(urls.includes('https://pixvael.com/ja/pixel-art-templates'));
@@ -31,6 +32,10 @@ test('sitemap includes all 83 canonical routes without trailing slashes, duplica
   assert.ok(urls.includes('https://pixvael.com/ko/diamond-painting-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/es/diamond-painting-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/pt-BR/diamond-painting-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/ja/knitting-graph-paper'));
+  assert.ok(urls.includes('https://pixvael.com/ko/knitting-graph-paper'));
+  assert.ok(urls.includes('https://pixvael.com/es/knitting-graph-paper'));
+  assert.ok(urls.includes('https://pixvael.com/pt-BR/knitting-graph-paper'));
   assert.ok(urls.includes('https://pixvael.com/ko/perler-bead-patterns'));
   assert.ok(urls.includes('https://pixvael.com/ko/bead-loom-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/ko/minecraft-banner-letters'));
