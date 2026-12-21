@@ -43,7 +43,7 @@ export default async function LocalizedHomePage({
       route=""
       isHome
       topLinks={
-        <div className="mb-6 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
             href={getLocalizedPath('/pixel-art-editor', locale)}
             className="inline-flex min-h-11 items-center justify-center rounded-xl border border-st-line bg-st-surface px-4 py-2.5 text-sm font-semibold text-st-ink transition-colors hover:border-st-accent"

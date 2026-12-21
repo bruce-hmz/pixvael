@@ -66,9 +66,9 @@ export function LocalizedToolPage({
         note={spec.note}
       />
 
-      {topLinks}
-
+      {!isHome && topLinks}
       {tool}
+      {isHome && topLinks}
 
       <StudioHowTo howTo={spec.howTo} />
 

@@ -7,7 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PIXVAEL_EVENTS, trackEvent } from '@/lib/analytics';
-import { downloadCanvasPng } from '@/lib/exporters';
+import { encodePng, triggerDownload } from '@/lib/exporters';
 import type { Locale } from '@/lib/i18n';
 import { PALETTES, getPalette, type Palette } from '@/lib/palettes';
 import { pixelize } from '@/lib/pixelize';
@@ -54,6 +54,9 @@ type PixelStudioCopy = {
   showGridDesc: string;
   exportSize: string;
   downloadPng: string;
+  preparing: string;
+  openPng: string;
+  failedPng: string;
   paletteSectionTitle: string;
   paletteSectionDesc: string;
   compareSliderAria: string;
@@ -92,6 +95,9 @@ const PIXEL_STUDIO_COPY: Record<Locale, PixelStudioCopy> = {
     showGridDesc: 'Preview only. Handy for bead and cross-stitch plans.',
     exportSize: 'Export size',
     downloadPng: 'Download PNG',
+    preparing: 'Preparing PNG…',
+    openPng: 'PNG ready · Open to save manually',
+    failedPng: 'Could not export PNG. Try again.',
     paletteSectionTitle: 'Your picture in every palette',
     paletteSectionDesc: 'Live previews of the image above. Pick one and the converter switches to it.',
     compareSliderAria: 'Drag to compare the original and the pixel art',
@@ -128,6 +134,9 @@ const PIXEL_STUDIO_COPY: Record<Locale, PixelStudioCopy> = {
     showGridDesc: 'アイロンビーズ・クロスステッチ図案の確認に便利です。',
     exportSize: '書き出しサイズ',
     downloadPng: 'PNGをダウンロード',
+    preparing: 'PNGを作成中…',
+    openPng: 'PNG作成完了 · 開いて手動で保存',
+    failedPng: 'PNGを出力できません。再試行してください。',
     paletteSectionTitle: 'パレット別の仕上がりプレビュー',
     paletteSectionDesc: 'クリックすると上の変換設定がそのパレットに切り替わります。',
     compareSliderAria: 'スライダーを動かして元画像とドット絵を比較',
@@ -164,6 +173,9 @@ const PIXEL_STUDIO_COPY: Record<Locale, PixelStudioCopy> = {
     showGridDesc: '펄러비즈·십자수 도안 칸을 확인할 때 유용합니다.',
     exportSize: '내보내기 크기',
     downloadPng: 'PNG 다운로드',
+    preparing: 'PNG 준비 중…',
+    openPng: 'PNG 준비 완료 · 열어서 직접 저장',
+    failedPng: 'PNG 내보내기에 실패했습니다. 다시 시도하세요.',
     paletteSectionTitle: '팔레트별 실시간 미리보기',
     paletteSectionDesc: '원하는 팔레트를 클릭하면 위 변환기에 바로 적용됩니다.',
     compareSliderAria: '슬라이더를 끌어 원본과 도트 아트를 비교하세요',
@@ -200,6 +212,9 @@ const PIXEL_STUDIO_COPY: Record<Locale, PixelStudioCopy> = {
     showGridDesc: 'Solo vista previa. Útil para Hama Beads y punto de cruz.',
     exportSize: 'Tamaño PNG',
     downloadPng: 'Descargar PNG',
+    preparing: 'Preparando PNG…',
+    openPng: 'PNG listo · Abrir para guardar manualmente',
+    failedPng: 'Error al exportar el PNG. Vuelve a intentarlo.',
     paletteSectionTitle: 'Tu imagen en cada paleta',
     paletteSectionDesc: 'Vistas previas en vivo. Pulsa una para aplicarla arriba.',
     compareSliderAria: 'Arrastra para comparar original y pixel art',
@@ -236,6 +251,9 @@ const PIXEL_STUDIO_COPY: Record<Locale, PixelStudioCopy> = {
     showGridDesc: 'Apenas visualização. Útil para Perler Beads e ponto cruz.',
     exportSize: 'Escala PNG',
     downloadPng: 'Baixar PNG',
+    preparing: 'Preparando PNG…',
+    openPng: 'PNG pronto · Abrir para salvar manualmente',
+    failedPng: 'Falha ao exportar PNG. Tente novamente.',
     paletteSectionTitle: 'Sua imagem em cada paleta',
     paletteSectionDesc: 'Prévias ao vivo. Clique em uma para aplicar no conversor.',
     compareSliderAria: 'Arraste para comparar a imagem original e a pixel art',
@@ -276,7 +294,14 @@ type Source = {
   label: string;
 };
 
-type GridResult = { canvas: HTMLCanvasElement; sourceId: string };
+type GridResult = { canvas: HTMLCanvasElement; source: Source; pixelSize: number; paletteId: string; dither: boolean };
+
+type PngExport = {
+  grid: HTMLCanvasElement;
+  size: ExportSize;
+  status: 'pending' | 'error' | 'ready';
+  url?: string;
+};
 
 type PixelStudioProps = {
   defaultPixelSize?: number;
@@ -393,7 +418,7 @@ function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className={`gap-0.5 rounded-[10px] bg-st-sunken p-[3px] ${stretch ? 'grid grid-cols-3' : 'flex'}`}
+      className={`gap-0.5 rounded-[10px] bg-st-sunken p-[3px] ${stretch ? 'grid grid-cols-3' : 'flex flex-wrap'}`}
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -403,7 +428,7 @@ function Segmented<T extends string>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(option.value)}
-            className={`min-h-9 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors ${
+            className={`min-h-9 rounded-lg px-2 text-sm font-medium sm:px-3 transition-colors ${
               active
                 ? 'bg-st-surface text-st-ink shadow-[0_1px_2px_rgba(23,23,26,0.14)] dark:bg-[#3a3a40]'
                 : 'text-st-ink-2 hover:text-st-ink'
@@ -484,7 +509,9 @@ export function PixelStudio({
   const trackedGridRef = useRef('');
   const paletteCanvasRefs = useRef(new Map<string, HTMLCanvasElement>());
 
-  const currentGrid = grid && source && grid.sourceId === source.id ? grid.canvas : null;
+  const currentGrid = grid && source && grid.source === source ? grid.canvas : null;
+  const exportReady = grid && grid.source === source && grid.pixelSize === pixelSize &&
+    grid.paletteId === paletteId && grid.dither === dither && !isRendering;
   const cols = currentGrid?.width ?? 0;
   const rows = currentGrid?.height ?? 0;
 
@@ -616,7 +643,7 @@ export function PixelStudio({
       canvas.width = result.width;
       canvas.height = result.height;
       canvas.getContext('2d')?.putImageData(result, 0, 0);
-      setGrid({ canvas, sourceId: source.id });
+      setGrid({ canvas, source, pixelSize, paletteId, dither });
       setIsRendering(false);
       if (source.kind === 'upload' && trackedGridRef.current !== source.id) {
         trackedGridRef.current = source.id;
@@ -764,17 +791,45 @@ export function PixelStudio({
     [loadFile],
   );
 
-  const handleDownload = useCallback(() => {
-    if (!currentGrid || !source) return;
-    const scale = exportScale(exportSize, pixelSize, cols, rows);
-    const out = document.createElement('canvas');
-    out.width = cols * scale;
-    out.height = rows * scale;
-    const ctx = out.getContext('2d');
-    if (!ctx) return;
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(currentGrid, 0, 0, out.width, out.height);
-    downloadCanvasPng(out, 'pixvael-pixel-art.png');
+  const [png, setPng] = useState<PngExport | null>(null);
+  // Discard the result permanently when its settings change, even if the user switches back.
+  if (png && (!exportReady || png.grid !== currentGrid || png.size !== exportSize)) {
+    setPng(null);
+  }
+  const exportToken = useRef(0);
+  const pngUrl = png?.url;
+  useEffect(() => () => {
+    exportToken.current++;
+    if (pngUrl) URL.revokeObjectURL(pngUrl);
+  }, [currentGrid, exportSize, exportReady, pngUrl]);
+
+  async function downloadPng() {
+    if (!currentGrid || !source || !exportReady || png?.status === 'pending') return;
+    const request = { grid: currentGrid, size: exportSize };
+    const token = ++exportToken.current;
+    let url = pngUrl;
+    try {
+      if (!url) {
+        setPng({ ...request, status: 'pending' });
+        const out = document.createElement('canvas');
+        out.width = cols * scale;
+        out.height = rows * scale;
+        const ctx = out.getContext('2d');
+        if (!ctx) throw new Error('PNG canvas context unavailable');
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(currentGrid, 0, 0, out.width, out.height);
+        const blob = await encodePng(out);
+        if (token !== exportToken.current) return;
+        url = URL.createObjectURL(blob);
+      }
+      setPng({ ...request, status: 'ready', url });
+      triggerDownload(url, 'pixvael-pixel-art.png');
+    } catch (error) {
+      if (token !== exportToken.current) return;
+      console.error('PNG export failed', error);
+      setPng({ ...request, status: 'error', url });
+      return;
+    }
     trackEvent(PIXVAEL_EVENTS.imageDownloaded, {
       product_mode: 'pixel',
       export_type: 'png',
@@ -785,7 +840,7 @@ export function PixelStudio({
       grid_rows: rows,
       source_kind: source.kind,
     });
-  }, [cols, currentGrid, exportSize, paletteId, pixelSize, rows, source]);
+  }
 
   const scale = exportScale(exportSize, pixelSize, cols, rows);
   const statusText = !source
@@ -812,9 +867,26 @@ export function PixelStudio({
       <div className="overflow-clip rounded-2xl border border-st-line bg-st-surface shadow-[0_1px_2px_rgba(23,23,26,0.04),0_10px_30px_rgba(23,23,26,0.06)]">
         <div className="flex flex-col lg:flex-row">
           <div className="flex min-w-0 flex-1 flex-col border-st-line lg:border-r">
-            <div className="flex items-center gap-3 border-b border-st-line px-3 py-2.5 sm:px-4">
+            <div className="flex w-full items-center justify-center gap-3 border-b border-st-line p-3">
+              <span className="order-last hidden text-[13px] text-st-ink-3 sm:inline">
+                {copy.orDropFile}
+              </span>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[10px] bg-st-invert px-4 text-sm font-semibold text-st-on-invert transition-opacity hover:opacity-90 sm:flex-none"
+              >
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 16V4" />
+                  <path d="M7 9l5-5 5 5" />
+                  <path d="M4 20h16" />
+                </svg>
+                {copy.uploadButton}
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-st-line px-3 py-2.5 sm:px-4">
               <Segmented label={copy.previewModeAria} options={viewOptions} value={view} onChange={setView} />
-              <p className="ml-auto whitespace-nowrap font-mono text-[13px] text-st-ink-3" aria-live="polite">
+              <p className="ml-auto font-mono text-[13px] text-st-ink-3" aria-live="polite">
                 {statusText}
                 {showBlocksSuffix && <span className="hidden sm:inline">{copy.blocksSuffix}</span>}
               </p>
@@ -920,23 +992,6 @@ export function PixelStudio({
                   );
                 })}
               </div>
-              <div className="flex w-full items-center gap-3 sm:ml-auto sm:w-auto">
-                <span className="hidden text-[13px] text-st-ink-3 2xl:inline">
-                  {copy.orDropFile}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[10px] bg-st-invert px-4 text-sm font-semibold text-st-on-invert transition-opacity hover:opacity-90 sm:flex-none"
-                >
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 16V4" />
-                    <path d="M7 9l5-5 5 5" />
-                    <path d="M4 20h16" />
-                  </svg>
-                  {copy.uploadButton}
-                </button>
-              </div>
               {source?.kind === 'upload' && (
                 <p className="w-full truncate text-[13px] text-st-ink-3">
                   {copy.convertingPrefix}
@@ -949,96 +1004,95 @@ export function PixelStudio({
 
           <aside
             aria-label={copy.settingsAria}
-            className="flex w-full shrink-0 flex-col gap-7 border-t border-st-line p-4 sm:p-5 lg:w-[340px] lg:border-t-0"
+            className="contents lg:flex lg:w-[340px] lg:shrink-0 lg:flex-col"
           >
-            <div className="flex flex-col gap-2.5">
-              <div className="flex items-baseline justify-between">
-                <label htmlFor="st-block-size" className="text-sm font-semibold">
-                  {copy.blockSize}
-                </label>
-                <span className="font-mono text-[13px] text-st-accent-text">{pixelSize} px</span>
+            <div className="flex flex-col gap-7 border-t border-st-line p-4 sm:p-5 lg:border-t-0">
+              <div className="flex flex-col gap-2.5">
+                <div className="flex items-baseline justify-between">
+                  <label htmlFor="st-block-size" className="text-sm font-semibold">
+                    {copy.blockSize}
+                  </label>
+                  <span className="font-mono text-[13px] text-st-accent-text">{pixelSize} px</span>
+                </div>
+                <input
+                  id="st-block-size"
+                  type="range"
+                  min={2}
+                  max={32}
+                  step={1}
+                  value={pixelSize}
+                  onChange={(event) => setPixelSize(Number(event.target.value))}
+                  className="st-range h-6 w-full"
+                />
+                <div className="grid grid-cols-6 gap-1.5">
+                  {BLOCK_PRESETS.map((size) => {
+                    const active = pixelSize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        aria-pressed={active}
+                        aria-label={`${size}${copy.blockSizePresetSuffix}`}
+                        onClick={() => setPixelSize(size)}
+                        className={`min-h-10 rounded-lg border font-mono text-[13px] transition-colors ${
+                          active
+                            ? 'border-st-accent bg-st-accent-tint text-st-accent-text'
+                            : 'border-st-line text-st-ink hover:border-st-line-strong'
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <input
-                id="st-block-size"
-                type="range"
-                min={2}
-                max={32}
-                step={1}
-                value={pixelSize}
-                onChange={(event) => setPixelSize(Number(event.target.value))}
-                className="st-range h-6 w-full"
-              />
-              <div className="grid grid-cols-6 gap-1.5">
-                {BLOCK_PRESETS.map((size) => {
-                  const active = pixelSize === size;
+
+              <fieldset className="flex flex-col gap-2.5">
+                <legend className="mb-2.5 flex w-full items-baseline justify-between text-sm font-semibold">
+                  {copy.palette}
+                </legend>
+                {PALETTES.map((palette) => {
+                  const active = palette.id === paletteId;
+                  const displayName = copy.paletteNames[palette.id] ?? palette.name;
                   return (
                     <button
-                      key={size}
+                      key={palette.id}
                       type="button"
                       aria-pressed={active}
-                      aria-label={`${size}${copy.blockSizePresetSuffix}`}
-                      onClick={() => setPixelSize(size)}
-                      className={`min-h-10 rounded-lg border font-mono text-[13px] transition-colors ${
+                      onClick={() => setPaletteId(palette.id)}
+                      className={`flex min-h-11 items-center gap-3 rounded-[10px] border-[1.5px] p-2 text-left transition-colors ${
                         active
-                          ? 'border-st-accent bg-st-accent-tint text-st-accent-text'
-                          : 'border-st-line text-st-ink hover:border-st-line-strong'
+                          ? 'border-st-accent bg-st-accent-tint/60'
+                          : 'border-st-line hover:border-st-line-strong'
                       }`}
                     >
-                      {size}
+                      <span className="flex h-5 w-24 shrink-0 overflow-hidden rounded" aria-hidden="true">
+                        {swatchColors(palette).map((color, index) => (
+                          <span key={`${color}-${index}`} className="flex-1" style={{ background: color }} />
+                        ))}
+                      </span>
+                      <span className="flex-1 text-sm font-semibold text-st-ink">{displayName}</span>
+                      <span className="font-mono text-xs text-st-ink-3">{paletteCount(palette, copy)}</span>
                     </button>
                   );
                 })}
+              </fieldset>
+
+              <div className="flex flex-col gap-1">
+                <span className="mb-1 text-sm font-semibold">{copy.effects}</span>
+                <Toggle
+                  checked={dither}
+                  onChange={setDither}
+                  title={copy.dithering}
+                  description={copy.ditheringDesc}
+                />
+                <Toggle
+                  checked={showGrid}
+                  onChange={setShowGrid}
+                  title={copy.showGrid}
+                  description={copy.showGridDesc}
+                />
               </div>
-            </div>
-
-            <fieldset className="flex flex-col gap-2.5">
-              <legend className="mb-2.5 flex w-full items-baseline justify-between text-sm font-semibold">
-                {copy.palette}
-              </legend>
-              {PALETTES.map((palette) => {
-                const active = palette.id === paletteId;
-                const displayName = copy.paletteNames[palette.id] ?? palette.name;
-                return (
-                  <button
-                    key={palette.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setPaletteId(palette.id)}
-                    className={`flex min-h-11 items-center gap-3 rounded-[10px] border-[1.5px] p-2 text-left transition-colors ${
-                      active
-                        ? 'border-st-accent bg-st-accent-tint/60'
-                        : 'border-st-line hover:border-st-line-strong'
-                    }`}
-                  >
-                    <span className="flex h-5 w-24 shrink-0 overflow-hidden rounded" aria-hidden="true">
-                      {swatchColors(palette).map((color, index) => (
-                        <span key={`${color}-${index}`} className="flex-1" style={{ background: color }} />
-                      ))}
-                    </span>
-                    <span className="flex-1 text-sm font-semibold text-st-ink">{displayName}</span>
-                    <span className="font-mono text-xs text-st-ink-3">{paletteCount(palette, copy)}</span>
-                  </button>
-                );
-              })}
-            </fieldset>
-
-            <div className="flex flex-col gap-1">
-              <span className="mb-1 text-sm font-semibold">{copy.effects}</span>
-              <Toggle
-                checked={dither}
-                onChange={setDither}
-                title={copy.dithering}
-                description={copy.ditheringDesc}
-              />
-              <Toggle
-                checked={showGrid}
-                onChange={setShowGrid}
-                title={copy.showGrid}
-                description={copy.showGridDesc}
-              />
-            </div>
-
-            <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-auto flex flex-col gap-3 border-t border-st-line bg-st-surface p-4 sm:-mx-5 sm:-mb-5 sm:p-5">
               <div className="flex flex-col gap-2">
                 <span className="text-sm font-semibold">{copy.exportSize}</span>
                 <Segmented
@@ -1049,11 +1103,13 @@ export function PixelStudio({
                   stretch
                 />
               </div>
+            </div>
+            <div className="sticky bottom-0 z-10 mt-auto flex shrink-0 flex-col gap-2 border-t border-st-line bg-st-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:p-5">
               <div className="st-px-wrap">
                 <button
                   type="button"
-                  onClick={handleDownload}
-                  disabled={!currentGrid || isRendering}
+                  onClick={downloadPng}
+                  disabled={!exportReady || png?.status === 'pending'}
                   className="st-px flex h-[52px] w-full items-center justify-center gap-2.5 bg-st-accent text-base font-semibold text-white transition-colors hover:bg-st-accent-hover disabled:cursor-wait disabled:opacity-60"
                 >
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1061,10 +1117,16 @@ export function PixelStudio({
                     <path d="M7 11l5 5 5-5" />
                     <path d="M4 20h16" />
                   </svg>
-                  {copy.downloadPng}
+                  {png?.status === 'pending' ? copy.preparing : copy.downloadPng}
                 </button>
               </div>
-              <p className="text-center font-mono text-xs text-st-ink-3">
+              {png?.status === 'error' && <p role="alert" className="text-center text-sm">{copy.failedPng}</p>}
+              {pngUrl && (
+                <a href={pngUrl} target="_blank" rel="noopener noreferrer" className="text-center text-sm text-st-accent-text underline">
+                  {copy.openPng}
+                </a>
+              )}
+              <p role="status" className="text-center font-mono text-xs text-st-ink-3">
                 {cols > 0 ? `${cols * scale} × ${rows * scale} px PNG · ${activePaletteName}` : 'PNG'}
               </p>
             </div>

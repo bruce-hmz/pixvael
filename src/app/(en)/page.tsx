@@ -153,12 +153,14 @@ export default function Home() {
     <StudioPage>
       <StudioHero
         title="Image to Pixel Art Converter"
-        description="Turn any image, photo, or picture into crisp pixel art in seconds — without AI distortion. Use our free online image pixelator and pixel generator with custom grid size, retro palettes, and Floyd-Steinberg dithering, or switch to the Minecraft pixel art generator for build-ready block plans. Runs 100% locally in your browser with no signup, no upload, and no watermark."
+        description="Choose a photo, adjust the pixel size and palette, then save a free, watermark-free PNG."
         facts={['Free', 'Image stays local', 'No signup']}
         note="Basic analytics may record tool actions, never image contents or file names."
       />
 
-      <div className="mb-6 flex flex-wrap items-center gap-3">
+      <PixelStudio defaultPixelSize={12} defaultPaletteId="full" />
+
+      <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link
           href="/pixel-art-editor"
           className="inline-flex min-h-11 items-center justify-center rounded-xl border border-st-line bg-st-surface px-4 py-2.5 text-sm font-semibold text-st-ink transition-colors hover:border-st-accent"
@@ -175,8 +177,6 @@ export default function Home() {
           Minecraft generator
         </TrackedModeLink>
       </div>
-
-      <PixelStudio defaultPixelSize={12} defaultPaletteId="full" />
 
       <section className="mt-16 overflow-hidden rounded-2xl border border-st-line bg-st-surface">
         <div className="grid divide-y divide-st-line md:grid-cols-3 md:divide-x md:divide-y-0">

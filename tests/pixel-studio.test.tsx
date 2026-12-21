@@ -3,7 +3,7 @@
 // (jsdom 没有 canvas 和 Worker),只验证控件、状态切换和锚点。
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { PixelStudio } from '../src/components/studio/PixelStudio';
 import { isStudioPath } from '../src/lib/studio';
 
@@ -16,6 +16,8 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe('PixelStudio', () => {
@@ -31,6 +33,54 @@ describe('PixelStudio', () => {
     expect(screen.getByRole('button', { name: 'Portrait' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /download png/i })).toBeDisabled();
     expect(screen.getByText('Loading sample…')).toBeInTheDocument();
+  });
+
+  it('discards old PNGs and pending exports when switching sizes and back', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('Image', class {
+      naturalWidth = 24;
+      naturalHeight = 12;
+      onload?: () => void;
+      set src(value: string) { if (value) this.onload?.(); }
+    });
+    vi.stubGlobal('Worker', class {
+      onmessage?: (event: { data: { result: { width: number; height: number } } }) => void;
+      postMessage() { this.onmessage?.({ data: { result: { width: 2, height: 1 } } }); }
+      terminate() {}
+    });
+    vi.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValue({
+      drawImage: vi.fn(),
+      putImageData: vi.fn(),
+      getImageData: () => ({ data: new Uint8ClampedArray(24 * 12 * 4) }),
+    } as unknown as CanvasRenderingContext2D);
+    const callbacks: BlobCallback[] = [];
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((callback) => { callbacks.push(callback); });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const revoke = vi.fn();
+    vi.stubGlobal('URL', class extends URL {
+      static createObjectURL() { return 'blob:preview'; }
+      static revokeObjectURL = revoke;
+    });
+    render(<PixelStudio />);
+    act(() => { vi.advanceTimersByTime(70); });
+    const download = screen.getByRole('button', { name: 'Download PNG' });
+    const switchBack = () => {
+      fireEvent.click(screen.getByRole('button', { name: '2×' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Full size' }));
+    };
+    fireEvent.click(download);
+    expect(download).toBeDisabled();
+    switchBack();
+    expect(download).toBeEnabled();
+    fireEvent.click(download);
+    await act(async () => callbacks[1](new Blob(['PNG'])));
+    await act(async () => callbacks[0](null));
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/Open to save manually/)).toHaveAttribute('href', 'blob:preview');
+    switchBack();
+    expect(revoke).toHaveBeenCalledWith('blob:preview');
+    expect(screen.queryByText(/Open to save manually/)).toBeNull();
+    expect(download).toBeEnabled();
   });
 
   it('starts in compare view with the default palette selected', () => {

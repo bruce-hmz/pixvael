@@ -1972,7 +1972,7 @@ export function PixelConverter({
         </div>
       ) : (
         <div
-          className={`grid gap-4 p-4 ${
+          className={`grid grid-cols-1 gap-4 p-4 ${
             isMinecraftMode
               ? ''
               : 'lg:grid-cols-[minmax(0,1fr)_340px]'
@@ -2062,7 +2062,7 @@ export function PixelConverter({
             </div>
           </div>
 
-          <aside className="rounded-2xl border border-st-line bg-st-surface flex flex-col gap-5 p-4">
+          <aside className="min-w-0 rounded-2xl border border-st-line bg-st-surface flex flex-col gap-5 p-4 [overflow-wrap:anywhere]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">{copy.controlsLabel}</p>
               <p className="mt-2 text-sm leading-6 text-st-ink-2">
@@ -2180,16 +2180,16 @@ export function PixelConverter({
                 )}
 
                 <div className="border border-st-line bg-st-sunken p-3">
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="font-mono text-sm text-st-ink">
                       {copy.blockPalette}
                     </p>
-                    <div className="flex gap-2">
+                    <div className="flex max-w-full flex-wrap gap-2">
                       <select
                         value={edition}
                         onChange={(event) => setEdition(event.target.value as 'java' | 'bedrock')}
                         aria-label={copy.editionAria}
-                        className="rounded-lg border border-st-line bg-st-surface text-st-ink focus-visible:border-st-accent focus-visible:outline-none px-2 py-1.5 text-xs"
+                        className="max-w-full rounded-lg border border-st-line bg-st-surface text-st-ink focus-visible:border-st-accent focus-visible:outline-none px-2 py-1.5 text-xs"
                       >
                         <option value="java">{copy.javaEdition}</option>
                         <option value="bedrock" disabled={isMinecraftMapArt}>{copy.bedrockEdition}</option>
@@ -2202,7 +2202,7 @@ export function PixelConverter({
                           }
                         }}
                         aria-label={copy.versionAria}
-                        className="rounded-lg border border-st-line bg-st-surface text-st-ink focus-visible:border-st-accent focus-visible:outline-none px-2 py-1.5 text-xs"
+                        className="max-w-full rounded-lg border border-st-line bg-st-surface text-st-ink focus-visible:border-st-accent focus-visible:outline-none px-2 py-1.5 text-xs"
                       >
                         {MINECRAFT_VERSIONS.map((version) => (
                           <option key={version.id} value={version.id}>

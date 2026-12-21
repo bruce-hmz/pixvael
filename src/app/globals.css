@@ -104,7 +104,6 @@ body {
   background: var(--st-paper);
   color: var(--st-ink);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
-  min-width: 320px;
   overflow-x: hidden;
   padding-bottom: 0;
 }

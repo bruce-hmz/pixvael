@@ -5,7 +5,7 @@ import type { MinecraftBlock, MinecraftMaterial } from '@/lib/minecraft-blocks';
 import { rgbValue, type MinecraftCell, type MinecraftGrid } from '@/lib/minecraft-canvas';
 import { mapDisplayColor } from '@/lib/minecraft-map-art';
 
-function triggerDownload(href: string, filename: string) {
+export function triggerDownload(href: string, filename: string) {
   const link = document.createElement('a');
   link.download = filename;
   link.href = href;
@@ -13,6 +13,15 @@ function triggerDownload(href: string, filename: string) {
   document.body.appendChild(link);
   link.click();
   setTimeout(() => link.remove(), 1000);
+}
+
+export function encodePng(canvas: HTMLCanvasElement): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob?.size) resolve(blob);
+      else reject(new Error('PNG encoding returned an empty image'));
+    }, 'image/png');
+  });
 }
 
 export function downloadCanvasPng(canvas: HTMLCanvasElement, filename: string) {

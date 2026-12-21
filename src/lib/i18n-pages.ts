@@ -45,7 +45,7 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     breadcrumbName: '画像ドット絵変換',
     heroTitle: '画像ドット絵変換・無料メーカー',
     heroDescription:
-      '手持ちの写真・イラスト・スクショを数秒でくっきりしたドット絵に変換。AIによるぼやけや歪みなしで、ドットサイズ調整・PICO-8 / ゲームボーイ風パレット・ディザリング・マイクラ設計図までブラウザ内で完結します。',
+      '写真を選んでドットの大きさと色を調整し、透かしなしのPNGで無料保存。',
     facts: ['完全無料・登録なし', 'サーバー送信ゼロ', '透かしなしPNG保存'],
     note: PRIVACY_NOTE.ja,
     howTo: {
@@ -734,7 +734,7 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     breadcrumbName: '이미지 도트 변환기',
     heroTitle: '이미지 도트 변환기 · 픽셀 아트 스튜디오',
     heroDescription:
-      '원하는 사진, 캐릭터, 로고를 몇 초 만에 선명한 도트 아트로 변환하세요. AI 왜곡 없이 블록 크기, PICO-8/게임보이 팔레트, 디더링을 실시간 비교하고 워터마크 없는 고화질 PNG를 바로 다운로드할 수 있습니다.',
+      '사진을 선택하고 픽셀 크기와 색상을 조절한 뒤 워터마크 없는 PNG로 무료 저장하세요.',
     facts: ['완전 무료·가입 없음', '서버 전송 0%', '워터마크 없는 PNG'],
     note: PRIVACY_NOTE.ko,
     howTo: {
@@ -1386,7 +1386,7 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     breadcrumbName: 'Imagen a Pixel Art',
     heroTitle: 'Convertir Imagen a Pixel Art Gratis',
     heroDescription:
-      'Transforma fotos, retratos, logos o dibujos en pixel art nítido en segundos — sin distorsiones de IA. Ajusta el tamaño de bloque, elige paletas retro y activa el tramado directamente en tu navegador, sin subir archivos ni marcas de agua.',
+      'Elige una foto, ajusta los píxeles y la paleta y guarda un PNG sin marca de agua.',
     facts: ['Gratis y sin registro', '100% local en navegador', 'PNG sin marca de agua'],
     note: PRIVACY_NOTE.es,
     howTo: {
@@ -2034,7 +2034,7 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     breadcrumbName: 'Imagem para Pixel Art',
     heroTitle: 'Conversor de Imagem para Pixel Art Grátis',
     heroDescription:
-      'Transforme fotos, retratos, logos ou desenhos em pixel art em segundos — sem distorções de IA. Ajuste o tamanho do pixel, aplique paletas retrô e dithering ao vivo no navegador, sem uploads e sem marca d’água.',
+      'Escolha uma foto, ajuste o tamanho dos pixels e a paleta e salve um PNG sem marca d’água.',
     facts: ['Grátis e sem cadastro', '100% local no navegador', 'PNG sem marca d’água'],
     note: PRIVACY_NOTE['pt-BR'],
     howTo: {
