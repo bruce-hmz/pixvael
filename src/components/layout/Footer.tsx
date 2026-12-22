@@ -157,6 +157,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
             ]
           : []),
         { href: getLocalizedPath('/filet-crochet-pattern-maker', locale), label: f.links.filetCrochet },
+        { href: getLocalizedPath('/c2c-crochet-pattern-maker', locale), label: f.links.c2cCrochet },
         { href: getLocalizedPath('/cross-stitch-font-generator', locale), label: f.links.crossStitchFont },
         { href: getLocalizedPath('/diamond-painting-pattern-maker', locale), label: f.links.diamondPainting },
         { href: getLocalizedPath('/knitting-graph-paper', locale), label: f.links.knittingGraphPaper },

@@ -27,6 +27,7 @@ const ENGLISH_ROUTES = [
   '/pixel-art-converter',
   '/crochet-tapestry-pattern-maker',
   '/filet-crochet-pattern-maker',
+  '/c2c-crochet-pattern-maker',
   '/cross-stitch-font-generator',
   '/perler-bead-pattern-maker',
   '/perler-bead-patterns',
@@ -41,7 +42,7 @@ const ENGLISH_ROUTES = [
   '/privacy',
 ];
 
-const LAST_UPDATED = '2026-12-19';
+const LAST_UPDATED = '2026-12-23';
 
 const HIGH_PRIORITY_ROUTES = new Set([
   '/pixel-art-editor',
@@ -54,6 +55,7 @@ const HIGH_PRIORITY_ROUTES = new Set([
   '/perler-bead-patterns',
   '/bead-loom-pattern-maker',
   '/filet-crochet-pattern-maker',
+  '/c2c-crochet-pattern-maker',
   '/cross-stitch-font-generator',
   '/diamond-painting-pattern-maker',
   '/knitting-graph-paper',

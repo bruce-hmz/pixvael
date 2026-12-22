@@ -724,6 +724,49 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '目数・段数ゲージに合わせた実寸長方形グリッドをSVG・300 DPI PNG・CSVで無料生成する編み物用方眼紙ツール。',
     featureList: ['10cm角・4インチ角ゲージ実寸比率', 'A4・A3・Letter・Tabloid印刷＆平編み/輪編み番号', '配色試し描き・100% mm SVG・300 DPI PNG出力'],
   },
+  '/c2c-crochet-pattern-maker': {
+    seoTitle: 'C2C（ダイアゴナル）かぎ針編み図メーカー — 写真変換＆斜め段文章パターン',
+    seoDescription:
+      '写真やイラストからC2C（Corner-to-Corner）斜め編み図をブラウザで無料作成。右下R1からの増し目・減らし目文章パターン（US/UK）、標準・ミニC2C毛糸量計算、PNG・TXT・CSV出力対応。',
+    breadcrumbName: 'C2C編み図メーカー',
+    heroTitle: '無料 C2C（ダイアゴナル）かぎ針編み図メーカー',
+    heroDescription:
+      '写真やドット絵をCorner-to-Corner（C2C）かぎ針編み図に変換。右下角（1段目）から斜めに進む文章パターン、段数トラッカー、標準・ミニC2Cの毛糸玉数計算、透かしなしPNG保存がすべて無料です。',
+    facts: ['斜めR1〜Rn自動生成', '標準＆ミニC2C対応', '完全無料・登録不要'],
+    note: 'ブラウザ内で完結し、画像のサーバー送信や透かしは一切ありません。PNG編み図・TXT文章・CSV仕様を即座に保存できます。',
+    howTo: {
+      name: 'C2Cかぎ針編み図を作成する手順',
+      steps: [
+        { name: '画像を読み込むか見本図案を選択', text: 'JPG・PNG・WebP画像をブラウザ内で減色変換するか、白紙・ハート・山・ネコのテンプレートから始めます。' },
+        { name: 'マス数とC2C編み方を設定', text: '12×12〜40×40プリセットまたは任意サイズ、標準C2C（長編み）またはミニC2C（中長編み）、US/UK表記を選びます。' },
+        { name: '配色調整と斜め段トラッカー確認', text: 'マスをクリック／ドラッグして微調整し、右下R1からの斜め段トラッカーで各段の色ブロックを確認します。' },
+        { name: 'PNG編み図・TXT文章・CSVを保存', text: '色番号キー付きのPNG編み図、斜め段文章パターン（.txt）、毛糸集計CSVを透かしなしでダウンロードします。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '右下角から斜めに編むC2C（Corner-to-Corner）専用設計',
+        paragraphs: [
+          '通常の水平な編み込み図とは異なり、C2Cグラフガンは右下角（1段目・1マス）から左上角へ向かって全 W＋H−1 段を右上（↗）と左下（↙）に交互に編み進みます。Pixvaelは増し目・折り返し・減らし目を自動判定し、数え間違いを防ぎます。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '斜め演算', title: '増し目・折り返し・減らし目を自動生成', body: '1段目から最終段まで↗/↙の向きと色ブロック数を正確に書き出し、進捗チェック付きトラッカーで追跡できます。' },
+      { label: '写真変換', title: 'ローカル減色＆対称編集', body: '最大2〜10色に自動減色（ディザリング切替可）し、左右対称描画や消しゴムで細部を仕上げられます。' },
+      { label: '毛糸・保存', title: '完成サイズ・玉数計算＆PNG/TXT/CSV', body: '仕上がり寸法（cm/in）と170yd毛糸玉の目安を算出し、透かしなしの編み図と文章パターンを出力します。' },
+    ],
+    faqs: [
+      { question: 'C2C編み図はどこから読み始めますか？', answer: '右下角が1段目（R1・1マス）です。奇数段は右上（↗）、偶数段は左下（↙）へ向かって斜めに進み、合計「横マス＋縦マス−1」段で完成します。' },
+      { question: '標準C2CとミニC2Cの違いは？', answer: '標準C2Cは「鎖3＋長編み3」で1マス約1.8cm、ミニC2Cは「鎖2＋中長編み2」で1マス約1.3cmになり、細かいドット絵やクッションに最適です。' },
+      { question: 'タペストリークロッシェとの違いは？', answer: 'タペストリーは細編みで水平に往復しながら糸を編みくるみますが、C2Cは斜め方向に四角いブロックを積み上げるため、ブランケットが柔らかく早く編み上がります。' },
+      { question: '無料で透かしなし保存できますか？', answer: 'はい。会員登録やサーバー送信は不要で、PNG・TXT・CSVすべて透かし無料でダウンロードできます。' },
+    ],
+    faqTitle: 'C2C編み図メーカーのよくある質問',
+    webAppName: 'Pixvael C2Cかぎ針編み図メーカー',
+    webAppDescription: '写真変換・斜め段文章パターン・毛糸玉数計算に対応した無料C2C（ダイアゴナル）編み図作成ツール。',
+    featureList: ['写真からC2C編み図へローカル変換', '右下R1からの斜め段文章パターン（US/UK）', '標準・ミニC2C寸法計算＆PNG/TXT/CSV出力'],
+  },
 };
 
 const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1376,6 +1419,49 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '코·단 게이지 실측 직사각형 모눈종이를 벡터 SVG, 300 DPI PNG, CSV로 생성하는 무료 뜨개질 도구.',
     featureList: ['10cm·4인치 게이지 실측 직사각형 계산', 'A4·A3·Letter 인쇄 및 평면/원형 번호 체계', '배색 스케치·100% mm SVG·300 DPI PNG 저장'],
   },
+  '/c2c-crochet-pattern-maker': {
+    seoTitle: 'C2C 대각선 코바늘 도안 메이커 — 사진 변환 · 서술형 도안 무료 생성',
+    seoDescription:
+      '사진이나 그림을 C2C(Corner-to-Corner) 대각선 코바늘 도안으로 무료 변환하세요. 오른쪽 아래 1단부터 코늘림/코줄임 서술형 도안(US/UK), 실 소요량 계산, PNG·TXT·CSV 저장 지원.',
+    breadcrumbName: 'C2C 코바늘 도안',
+    heroTitle: '무료 C2C 대각선 코바늘 도안 메이커',
+    heroDescription:
+      '사진이나 픽셀 도안을 Corner-to-Corner(C2C) 대각선 코바늘 차트로 변환하세요. 오른쪽 아래(1단)부터 시작하는 대각선 서술형 도안, 실시간 단 트래커, 일반/미니 C2C 실 소요량 계산과 워터마크 없는 PNG 저장을 무료로 제공합니다.',
+    facts: ['대각선 R1–Rn 자동 계산', '일반·미니 C2C 지원', '무료·회원가입 없음'],
+    note: '100% 브라우저 로컬 처리로 서버 업로드나 워터마크가 없습니다. PNG 도안, TXT 서술형 도안, CSV를 즉시 저장하세요.',
+    howTo: {
+      name: 'C2C 대각선 코바늘 도안 만드는 방법',
+      steps: [
+        { name: '사진 업로드 또는 기본 도안 선택', text: 'JPG·PNG·WebP 이미지를 로컬에서 색상 축소하거나 빈 캔버스·하트·산·고양이 기본 도안으로 시작합니다.' },
+        { name: '칸수와 C2C 뜨개 방식 설정', text: '12×12~40×40 프리셋이나 원하는 크기를 입력하고 일반 C2C(한길긴뜨기) 또는 미니 C2C(긴뜨기), US/UK 표기를 선택합니다.' },
+        { name: '칸 편집 및 대각선 단 트래커 확인', text: '좌우 대칭 그리기와 지우개로 도안을 다듬고, 오른쪽 아래 R1부터 대각선 트래커로 한 단씩 확인합니다.' },
+        { name: 'PNG 차트·TXT 서술형 도안·CSV 저장', text: '색상 범례가 포함된 PNG 도안, 전체 대각선 서술형 도안(.txt), 실 소요량 CSV를 워터마크 없이 다운로드합니다.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '오른쪽 아래에서 대각선으로 뜨는 C2C 전용 엔진',
+        paragraphs: [
+          '수평으로 한 줄씩 뜨는 일반 배색 뜨개와 달리 C2C 그래프간은 오른쪽 아래 모서리(1단, 1블록)에서 시작해 왼쪽 위까지 총 가로+세로−1단을 오른쪽 위(↗)와 왼쪽 아래(↙)로 번갈아 뜹니다. Pixvael은 코늘림·모서리 전환·코줄임 구간을 정확히 계산해 블록 수를 틀릴 걱정을 덜어줍니다.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '대각선 계산', title: '코늘림·전환·코줄임 자동 생성', body: '1단부터 마지막 단까지 ↗/↙ 방향과 색상별 블록 개수를 정확히 생성하고 완료 체크 트래커를 제공합니다.' },
+      { label: '사진 변환', title: '로컬 색상 축소 및 타일 편집', body: '2~10가지 실 색상으로 자동 변환(디더링 선택 가능)하고 클릭·드래그와 좌우 대칭으로 세밀하게 수정할 수 있습니다.' },
+      { label: '실 계산 · 저장', title: '완성 크기·실 볼 수 및 PNG/TXT/CSV', body: '완성 가로/세로 길이(cm/in)와 170yd 기준 실 볼 수를 계산하고 워터마크 없는 도안 파일을 제공합니다.' },
+    ],
+    faqs: [
+      { question: 'C2C 도안은 어디서부터 읽어야 하나요?', answer: '오른쪽 아래 모서리가 1단(R1, 1블록)입니다. 홀수 단은 오른쪽 위(↗), 짝수 단은 왼쪽 아래(↙)로 진행하며 총 가로+세로−1단이 됩니다.' },
+      { question: '일반 C2C와 미니 C2C의 차이는 무엇인가요?', answer: '일반 C2C는 사슬3+한길긴뜨기3(한 칸 약 1.8cm), 미니 C2C는 사슬2+긴뜨기2(한 칸 약 1.3cm)로 밀도가 더 촘촘해 세밀한 무늬에 좋습니다.' },
+      { question: '태피스트리 코바늘과 어떻게 다른가요?', answer: '태피스트리는 짧은뜨기로 수평 왕복하며 실을 감싸 뜨지만, C2C는 사각 블록을 대각선으로 쌓아 블랭킷이 더 부드럽고 빠르게 완성됩니다.' },
+      { question: '서버 업로드나 워터마크가 있나요?', answer: '아니요. 모든 처리가 브라우저 안에서 이루어지며 PNG·TXT·CSV 모두 워터마크 없이 무료입니다.' },
+    ],
+    faqTitle: 'C2C 코바늘 도안 메이커 자주 묻는 질문',
+    webAppName: 'Pixvael C2C 코바늘 도안 메이커',
+    webAppDescription: '사진 변환, 대각선 서술형 도안, 실 소요량 계산 및 PNG/TXT/CSV 저장을 지원하는 무료 C2C 코바늘 도안 도구.',
+    featureList: ['사진을 C2C 대각선 차트로 로컬 변환', '코늘림/코줄임 대각선 서술형 도안(US/UK)', '일반·미니 C2C 실 볼 수 계산 및 PNG/TXT/CSV 내보내기'],
+  },
 };
 
 const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -2024,6 +2110,49 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Herramienta gratuita para crear cuadrículas rectangulares de tejido a escala real con exportación SVG, PNG 300 DPI y CSV.',
     featureList: ['Proporción real de puntos y vueltas (10 cm / 4")', 'Letter, A4, A3 y Tabloid con numeración LD/LR', 'Boceto de colores, SVG vectorial mm y PNG 300 DPI'],
   },
+  '/c2c-crochet-pattern-maker': {
+    seoTitle: 'Creador de Patrones C2C Crochet Gratis — Gráfico Diagonal y Filas Escritas',
+    seoDescription:
+      'Convierte fotos o dibujos en patrones de crochet Corner-to-Corner (C2C) gratis en tu navegador. Genera instrucciones escritas diagonales (US/UK), cálculo de lana, gráfico PNG y CSV.',
+    breadcrumbName: 'Patrones Crochet C2C',
+    heroTitle: 'Creador de patrones de crochet C2C',
+    heroDescription:
+      'Transforma cualquier foto o diseño en un gráfico de crochet esquina a esquina (C2C) con filas escritas diagonales automáticas, rastreador interactivo, cálculo de ovillos (estándar y mini C2C) y exportación PNG sin marca de agua.',
+    facts: ['Filas diagonales R1–Rn', 'C2C estándar y mini', 'Gratis · sin registro'],
+    note: '100% local en tu navegador. Cero subidas, cero marcas de agua y descarga instantánea en PNG, TXT y CSV.',
+    howTo: {
+      name: 'Cómo crear un patrón de crochet C2C paso a paso',
+      steps: [
+        { name: 'Sube una foto o elige un motivo base', text: 'Carga una imagen JPG, PNG o WebP en local o empieza con blanco, corazón, montaña o gato.' },
+        { name: 'Configura tamaño y tipo de punto C2C', text: 'Elige un tamaño (12×12 a 40×40), selecciona C2C estándar (punto alto) o mini C2C (medio punto alto) y términos US o UK.' },
+        { name: 'Edita cuadros y sigue las filas diagonales', text: 'Pinta o limpia puntos sueltos con espejo I/D y avanza fila por fila desde la esquina inferior derecha (R1).' },
+        { name: 'Descarga gráfico PNG, texto (.txt) y CSV', text: 'Guarda el gráfico con leyenda de colores, las filas escritas completas o la hoja CSV de materiales.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Diseñado específicamente para crochet diagonal Corner-to-Corner',
+        paragraphs: [
+          'A diferencia de los gráficos horizontales, una manta C2C crece en diagonal desde la esquina inferior derecha a lo largo de Ancho + Alto − 1 filas, alternando arriba-derecha (↗) y abajo-izquierda (↙) entre aumentos, giro y disminuciones. Pixvael calcula cada bloque para evitar errores al contar.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'motor diagonal', title: 'Cálculo exacto de aumentos y disminuciones', body: 'Alterna automáticamente ↗ y ↙ desde la Fila 1 hasta la última fila en términos US o UK con marcador de avance.' },
+      { label: 'foto a c2c', title: 'Reducción local de colores y edición', body: 'Convierte imágenes a 2–10 colores de lana con tramado opcional y retoca cuadros con clic, arrastre y espejo.' },
+      { label: 'lana y descarga', title: 'Medidas finales, ovillos y PNG/TXT/CSV', body: 'Estima ancho/alto final, cambios de color y ovillos de 170 yd con exportación gratuita sin marca de agua.' },
+    ],
+    faqs: [
+      { question: '¿Cómo se lee un gráfico de crochet C2C?', answer: 'Se empieza en la esquina inferior derecha (Fila 1, 1 cuadro). Las filas impares suben hacia arriba-derecha (↗) y las pares bajan hacia abajo-izquierda (↙).' },
+      { question: '¿Qué diferencia hay entre C2C estándar y mini C2C?', answer: 'El C2C estándar usa 3 cadenas y 3 puntos altos (~1.8 cm por cuadro), mientras que el mini C2C usa 2 cadenas y 2 medios puntos altos (~1.3 cm) para mayor definición.' },
+      { question: '¿En qué se diferencia del tapestry crochet?', answer: 'El tapestry se teje en filas horizontales llevando las hebras por dentro; el C2C se trabaja en bloques diagonales con bobinas, logrando mantas más suaves y rápidas.' },
+      { question: '¿Es gratis y privado?', answer: 'Sí. Todo el procesamiento ocurre en tu navegador sin subir imágenes ni añadir marcas de agua.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre patrones C2C',
+    webAppName: 'Pixvael Creador de Patrones C2C Crochet',
+    webAppDescription: 'Generador gratuito de gráficos de crochet Corner-to-Corner (C2C) con filas escritas diagonales y cálculo de lana.',
+    featureList: ['Conversión local de foto a gráfico C2C (2–10 colores)', 'Instrucciones escritas diagonales (AUM / GIRO / DISM)', 'Cálculo de tamaño, ovillos y exportación PNG/TXT/CSV'],
+  },
 };
 
 const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -2669,6 +2798,49 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppName: 'Pixvael Gerador de Papel Quadriculado para Tricô',
     webAppDescription: 'Ferramenta gratuita para gerar papel quadriculado retangular de tricô com SVG vetorial, PNG 300 DPI e CSV.',
     featureList: ['Proporção real de pontos e carreiras (10 cm / 4")', 'Letter, A4, A3 e Tabloid com numeração LD/LA', 'Rascunho colorido, SVG vetorial mm e PNG 300 DPI'],
+  },
+  '/c2c-crochet-pattern-maker': {
+    seoTitle: 'Gerador de Crochê C2C Grátis — Gráfico Diagonal e Receita Escrita',
+    seoDescription:
+      'Transforme fotos ou desenhos em gráficos de crochê Corner-to-Corner (C2C) grátis no navegador. Gera carreiras escritas diagonais (US/UK), cálculo de fio, gráfico PNG e CSV.',
+    breadcrumbName: 'Gráficos de Crochê C2C',
+    heroTitle: 'Gerador de gráficos de crochê C2C',
+    heroDescription:
+      'Converta qualquer foto ou desenho pixelado em um gráfico de crochê de canto a canto (C2C) com receita escrita diagonal automática, rastreador interativo, cálculo de novelos (C2C padrão e mini) e exportação PNG sem marca d’água.',
+    facts: ['Carreiras diagonais R1–Rn', 'C2C padrão e mini', 'Grátis · sem cadastro'],
+    note: '100% local no navegador. Zero uploads, zero marca d’água e download imediato em PNG, TXT e CSV.',
+    howTo: {
+      name: 'Como criar um gráfico de crochê C2C passo a passo',
+      steps: [
+        { name: 'Envie uma foto ou escolha um motivo base', text: 'Carregue uma imagem JPG, PNG ou WebP localmente ou comece com tela em branco, coração, montanha ou gato.' },
+        { name: 'Defina grade e tipo de ponto C2C', text: 'Escolha um tamanho (12×12 a 40×40), C2C padrão (ponto alto) ou mini C2C (meio ponto alto) e termos US ou UK.' },
+        { name: 'Ajuste blocos e acompanhe as carreiras', text: 'Clique ou arraste para editar cores com espelho opcional e avance carreira por carreira a partir do canto inferior direito (R1).' },
+        { name: 'Baixe gráfico PNG, receita (.txt) e CSV', text: 'Salve o gráfico com legenda de cores, a receita escrita completa ou a lista CSV de fios sem marca d’água.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Feito sob medida para crochê diagonal Corner-to-Corner',
+        paragraphs: [
+          'Ao contrário dos gráficos horizontais, uma manta C2C cresce na diagonal a partir do canto inferior direito por Largura + Altura − 1 carreiras, alternando cima-direita (↗) e baixo-esquerda (↙) nas fases de aumento, curva e diminuição. O Pixvael calcula cada bloco com precisão para você não errar a contagem.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'motor diagonal', title: 'Cálculo exato de aumentos e diminuições', body: 'Alterna ↗ e ↙ automaticamente da Carreira 1 até a última, com termos US/UK e marcador de progresso.' },
+      { label: 'foto para c2c', title: 'Redução local de cores e edição', body: 'Converta fotos para 2–10 cores de fio com dithering opcional e ajuste detalhes com clique, arraste e espelho.' },
+      { label: 'fio e exportação', title: 'Medidas finais, novelos e PNG/TXT/CSV', body: 'Estime largura/altura final, trocas de cor e novelos de 170 yd com download gratuito sem marca d’água.' },
+    ],
+    faqs: [
+      { question: 'Como ler um gráfico de crochê C2C?', answer: 'Comece no canto inferior direito (Carreira 1, 1 bloco). Carreiras ímpares sobem para cima-direita (↗) e pares descem para baixo-esquerda (↙).' },
+      { question: 'Qual a diferença entre C2C padrão e mini C2C?', answer: 'O C2C padrão usa 3 correntinhas e 3 pontos altos (~1,8 cm por bloco), enquanto o mini C2C usa 2 correntinhas e 2 meios pontos altos (~1,3 cm) para maior definição.' },
+      { question: 'Qual a diferença para o crochê conduzido (tapestry)?', answer: 'No crochê conduzido você trabalha carreiras horizontais carregando os fios; no C2C você tece blocos diagonais com bobinas, deixando a peça mais macia e rápida.' },
+      { question: 'É grátis e sem marca d’água?', answer: 'Sim. Tudo funciona localmente no navegador, sem enviar fotos e sem marca d’água.' },
+    ],
+    faqTitle: 'Perguntas frequentes sobre crochê C2C',
+    webAppName: 'Pixvael Gerador de Crochê C2C',
+    webAppDescription: 'Gerador gratuito de gráficos de crochê Corner-to-Corner (C2C) com carreiras escritas diagonais e cálculo de novelos.',
+    featureList: ['Conversão local de foto para gráfico C2C (2–10 cores)', 'Receita escrita diagonal (AUM / CURVA / DIM)', 'Cálculo de tamanho, novelos e exportação PNG/TXT/CSV'],
   },
 };
 
