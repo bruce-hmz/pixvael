@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import {
   STARTER_SPRITES,
   applyPointsToGrid,
@@ -34,6 +34,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe('pixel-editor pure engine', () => {
@@ -115,6 +116,54 @@ describe('PixelArtEditor component', () => {
     expect(screen.getByRole('button', { name: 'Undo' })).toBeEnabled();
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     expect(screen.getByRole('button', { name: 'Redo' })).toBeEnabled();
+  });
+
+  it('exports only the current editor PNG and releases obsolete links', async () => {
+    const pending: BlobCallback[] = [];
+    const encode = vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((callback) => {
+      pending.push(callback);
+    });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const revoke = vi.fn();
+    vi.stubGlobal('URL', class extends URL {
+      static createObjectURL() { return 'blob:editor'; }
+      static revokeObjectURL = revoke;
+    });
+    const { unmount } = render(<PixelArtEditor />);
+    const download = screen.getByRole('button', { name: 'Download PNG' });
+    const change = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+    const finish = async (blob: Blob | null) => act(async () => pending.shift()!(blob));
+    const png = new Blob(['png'], { type: 'image/png' });
+    fireEvent.click(download);
+    expect(download).toBeDisabled();
+    change('Clear');
+    await finish(png);
+    expect(click).not.toHaveBeenCalled();
+
+    fireEvent.click(download);
+    await finish(png);
+    expect(click.mock.contexts[0]).toHaveAttribute('download', 'pixvael-pixel-art-editor.png');
+    expect(screen.getByRole('link', { name: /Open to save manually/ })).toHaveAttribute('href', 'blob:editor');
+    change('White');
+    expect(revoke).toHaveBeenCalledWith('blob:editor');
+    change('Transparent');
+    expect(screen.queryByText(/Open to save manually/)).toBeNull();
+
+    fireEvent.click(download);
+    change('1×');
+    await finish(null);
+    expect(screen.queryByRole('alert')).toBeNull();
+    fireEvent.click(download);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await finish(null);
+    expect(error).toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('Try again');
+    fireEvent.click(download);
+    expect(encode.mock.contexts.at(-1)).toMatchObject({ width: 16, height: 16 });
+    await finish(png);
+    expect(screen.queryByRole('alert')).toBeNull();
+    unmount();
+    expect(revoke).toHaveBeenCalledTimes(2);
   });
 
   it('renders native Japanese UI labels when locale="ja"', () => {

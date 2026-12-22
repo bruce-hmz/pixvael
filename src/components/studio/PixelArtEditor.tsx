@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PIXVAEL_EVENTS, trackEvent } from '@/lib/analytics';
-import { downloadCanvasPng } from '@/lib/exporters';
+import { encodePng, triggerDownload } from '@/lib/exporters';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 import { decodeTemplateToGrid, isTemplateId } from '@/lib/templates';
 import {
@@ -62,6 +62,9 @@ type EditorCopy = {
   bgTransparent: string;
   bgWhite: string;
   downloadPng: string;
+  preparing: string;
+  openPng: string;
+  failedPng: string;
   canvasAria: string;
   shortcutHint: string;
   invalidFileError: string;
@@ -118,6 +121,9 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     bgTransparent: 'Transparent',
     bgWhite: 'White',
     downloadPng: 'Download PNG',
+    preparing: 'Preparing PNG…',
+    openPng: 'PNG ready · Open to save manually',
+    failedPng: 'Could not export PNG. Try again.',
     canvasAria: 'Interactive pixel art canvas',
     shortcutHint: 'Right-click erases · Ctrl/Cmd+Z undoes',
     invalidFileError: 'Please choose an image file (PNG, JPG, WebP, or GIF).',
@@ -172,6 +178,9 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     bgTransparent: '透過 (PNG)',
     bgWhite: '白背景',
     downloadPng: 'PNGをダウンロード',
+    preparing: 'PNGを作成中…',
+    openPng: 'PNG作成完了 · 開いて手動で保存',
+    failedPng: 'PNGを出力できません。再試行してください。',
     canvasAria: 'ドット絵描画キャンバス',
     shortcutHint: '右クリックで消去 · Ctrl/Cmd+Zで元に戻す',
     invalidFileError: '画像ファイル（PNG・JPG・WebP）を選んでください。',
@@ -226,6 +235,9 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     bgTransparent: '투명',
     bgWhite: '흰색',
     downloadPng: 'PNG 다운로드',
+    preparing: 'PNG 준비 중…',
+    openPng: 'PNG 준비 완료 · 열어서 직접 저장',
+    failedPng: 'PNG 내보내기에 실패했습니다. 다시 시도하세요.',
     canvasAria: '픽셀 아트 그리기 캔버스',
     shortcutHint: '우클릭 지우개 · Ctrl/Cmd+Z 실행 취소',
     invalidFileError: '이미지 파일(PNG, JPG, WebP)을 선택해 주세요.',
@@ -280,6 +292,9 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     bgTransparent: 'Transparente',
     bgWhite: 'Blanco',
     downloadPng: 'Descargar PNG',
+    preparing: 'Preparando PNG…',
+    openPng: 'PNG listo · Abrir para guardar manualmente',
+    failedPng: 'Error al exportar el PNG. Vuelve a intentarlo.',
     canvasAria: 'Lienzo interactivo de pixel art',
     shortcutHint: 'Clic derecho borra · Ctrl/Cmd+Z deshace',
     invalidFileError: 'Elige un archivo de imagen válido (PNG, JPG o WebP).',
@@ -334,6 +349,9 @@ const EDITOR_COPY: Record<Locale, EditorCopy> = {
     bgTransparent: 'Transparente',
     bgWhite: 'Branco',
     downloadPng: 'Baixar PNG',
+    preparing: 'Preparando PNG…',
+    openPng: 'PNG pronto · Abrir para salvar manualmente',
+    failedPng: 'Falha ao exportar PNG. Tente novamente.',
     canvasAria: 'Tela interativa de pixel art',
     shortcutHint: 'Botão direito apaga · Ctrl/Cmd+Z desfaz',
     invalidFileError: 'Escolha um arquivo de imagem válido (PNG, JPG ou WebP).',
@@ -803,14 +821,50 @@ export function PixelArtEditor({ locale = 'en' }: { locale?: Locale }) {
     [commitGridChange, copy.invalidFileError],
   );
 
-  const handleDownload = useCallback(() => {
-    const out = document.createElement('canvas');
-    renderGridToCanvas(grid, out, {
-      scale: exportScale,
-      background: exportBg,
-      showGrid: false,
-    });
-    downloadCanvasPng(out, 'pixvael-pixel-art-editor.png');
+  const [png, setPng] = useState<{
+    grid: PixelGrid;
+    scale: number;
+    background: ExportBg;
+    status: 'pending' | 'ready' | 'error';
+    url?: string;
+  } | null>(null);
+  if (png && (png.grid !== grid || png.scale !== exportScale || png.background !== exportBg)) {
+    setPng(null);
+  }
+  const exportToken = useRef(0);
+  const pngUrl = png?.url;
+  useLayoutEffect(() => () => {
+    exportToken.current++;
+    if (pngUrl) URL.revokeObjectURL(pngUrl);
+  }, [grid, exportScale, exportBg, pngUrl]);
+
+  async function downloadPng() {
+    if (png?.status === 'pending') return;
+    const request = { grid, scale: exportScale, background: exportBg };
+    const token = ++exportToken.current;
+    let url = pngUrl;
+    try {
+      if (!url) {
+        setPng({ ...request, status: 'pending' });
+        const out = document.createElement('canvas');
+        if (!out.getContext('2d')) throw new Error('Editor PNG canvas context unavailable');
+        renderGridToCanvas(grid, out, {
+          scale: exportScale,
+          background: exportBg,
+          showGrid: false,
+        });
+        const blob = await encodePng(out);
+        if (token !== exportToken.current) return;
+        url = URL.createObjectURL(blob);
+      }
+      setPng({ ...request, status: 'ready', url });
+      triggerDownload(url, 'pixvael-pixel-art-editor.png');
+    } catch (error) {
+      if (token !== exportToken.current) return;
+      console.error('Editor PNG export failed', error);
+      setPng({ ...request, status: 'error', url });
+      return;
+    }
     trackEvent(PIXVAEL_EVENTS.imageDownloaded, {
       product_mode: 'pixel',
       export_type: 'png',
@@ -822,7 +876,7 @@ export function PixelArtEditor({ locale = 'en' }: { locale?: Locale }) {
       source_kind: 'editor',
     });
     setHasSavedDraft(true);
-  }, [exportBg, exportScale, grid, paletteId]);
+  }
 
   return (
     <div id="tool" className="scroll-mt-4">
@@ -1215,13 +1269,20 @@ export function PixelArtEditor({ locale = 'en' }: { locale?: Locale }) {
               <div className="st-px-wrap">
                 <button
                   type="button"
-                  onClick={handleDownload}
-                  className="st-px flex h-[50px] w-full items-center justify-center gap-2 bg-st-accent text-base font-semibold text-white transition-colors hover:bg-st-accent-hover"
+                  onClick={downloadPng}
+                  disabled={png?.status === 'pending'}
+                  className="st-px flex h-[50px] w-full items-center justify-center gap-2 bg-st-accent text-base font-semibold text-white transition-colors hover:bg-st-accent-hover disabled:cursor-wait disabled:opacity-60"
                 >
-                  {copy.downloadPng}
+                  {png?.status === 'pending' ? copy.preparing : copy.downloadPng}
                 </button>
               </div>
-              <p className="text-center font-mono text-xs text-st-ink-3">
+              {png?.status === 'error' && <p role="alert" className="text-center text-sm">{copy.failedPng}</p>}
+              {pngUrl && (
+                <a href={pngUrl} target="_blank" rel="noopener noreferrer" className="text-center text-sm text-st-accent-text underline">
+                  {copy.openPng}
+                </a>
+              )}
+              <p role="status" className="text-center font-mono text-xs text-st-ink-3">
                 {grid.width * exportScale} × {grid.height * exportScale} px PNG
               </p>
             </div>
