@@ -13,6 +13,7 @@ import {
   stripLocaleFromPath,
   type Locale,
 } from '@/lib/i18n';
+import { prepareLanguageSwitch } from '@/lib/studio-language';
 import { BRAND_PIXELS, isStudioPath } from '@/lib/studio';
 
 function trackMinecraftNav(isMinecraftPage: boolean) {
@@ -196,7 +197,7 @@ export function Header({ locale }: { locale?: Locale }) {
               const target = isLocalizedRoute(basePath)
                 ? getLocalizedPath(basePath, next)
                 : getLocalizedPath('', next);
-              router.push(target);
+              if (prepareLanguageSwitch(target, activeLocale)) router.push(target);
             }}
             className="min-h-10 cursor-pointer rounded-lg border border-st-line bg-st-surface px-2.5 py-1.5 text-xs font-semibold text-st-ink transition-colors hover:border-st-accent sm:text-sm"
           >

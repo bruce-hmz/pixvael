@@ -15,6 +15,7 @@ import type {
   PixelizeWorkerRequest,
   PixelizeWorkerResponse,
 } from '@/lib/pixelize-worker-types';
+import { registerStudio, takeStudioTransfer } from '@/lib/studio-language';
 import { rememberImageForMinecraftMode } from '@/lib/session-image';
 
 const MAX_DIM = 1280; // 最大处理边长,防止大图爆内存(与 PixelConverter 一致)
@@ -505,6 +506,8 @@ export function PixelStudio({
   const previewRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const loadTokenRef = useRef(0);
+  const loadingSource = useRef(false);
+  const initialized = useRef(false);
   const renderTokenRef = useRef(0);
   const trackedGridRef = useRef('');
   const paletteCanvasRefs = useRef(new Map<string, HTMLCanvasElement>());
@@ -517,11 +520,13 @@ export function PixelStudio({
 
   const loadSample = useCallback((sample: Sample) => {
     const token = ++loadTokenRef.current;
+    loadingSource.current = true;
     const tryLoad = (index: number) => {
       const image = new Image();
       image.decoding = 'async';
       image.onload = () => {
         if (token !== loadTokenRef.current) return;
+        loadingSource.current = false;
         const canvas = toSourceCanvas(image);
         if (!canvas) return;
         setSource({ canvas, id: `sample:${sample.id}`, kind: 'sample', label: sample.label });
@@ -532,6 +537,7 @@ export function PixelStudio({
         if (index + 1 < sample.sources.length) {
           tryLoad(index + 1);
         } else {
+          loadingSource.current = false;
           setError('The sample could not be loaded. Upload your own image instead.');
         }
       };
@@ -554,12 +560,14 @@ export function PixelStudio({
         input_method: inputMethod,
       });
     const token = ++loadTokenRef.current;
+    loadingSource.current = true;
     const url = URL.createObjectURL(file);
     const sourceId = `${file.name}:${file.size}:${file.lastModified}`;
     const image = new Image();
     image.onload = () => {
       URL.revokeObjectURL(url);
       if (token !== loadTokenRef.current) return;
+      loadingSource.current = false;
       try {
         // 同一标签页里打开 Minecraft 工具时带上这张图;存不下也不影响转换
         rememberImageForMinecraftMode(image, sourceId);
@@ -576,6 +584,7 @@ export function PixelStudio({
     image.onerror = () => {
       URL.revokeObjectURL(url);
       if (token !== loadTokenRef.current) return;
+      loadingSource.current = false;
       setError('Could not load that image. It may be corrupted or too large.');
     };
     image.src = url;
@@ -615,10 +624,56 @@ export function PixelStudio({
     };
   }, [loadFile]);
 
-  // 首次打开就放一张示例图,用户不用先找图就能看到效果
+  useEffect(() => registerStudio(() => {
+    if (!source || loadingSource.current) return null;
+    const png = source.kind === 'upload' ? source.canvas.toDataURL('image/png') : undefined;
+    if (png !== undefined && !png.startsWith('data:image/png;base64,')) return null;
+    return {
+      source: { id: source.id, label: source.label, png },
+      pixelSize, paletteId, dither, showGrid, view, split, exportSize,
+    };
+  }), [source, pixelSize, paletteId, dither, showGrid, view, split, exportSize]);
+
   useEffect(() => {
-    loadSample(SAMPLES[0]);
-  }, [loadSample]);
+    if (initialized.current) return;
+    initialized.current = true;
+    const saved = takeStudioTransfer();
+    if (!saved) {
+      loadSample(SAMPLES[0]);
+      return;
+    }
+    // Restore once after hydration. Do not repeat upload analytics or alter the Minecraft cache.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage is available only in the browser
+    setPixelSize(saved.pixelSize);
+    setPaletteId(saved.paletteId);
+    setDither(saved.dither);
+    setShowGrid(saved.showGrid);
+    setView(saved.view);
+    setSplit(saved.split);
+    setExportSize(saved.exportSize);
+    const { id, label, png } = saved.source;
+    if (!png) {
+      loadSample(SAMPLES.find((sample) => id === `sample:${sample.id}`) ?? SAMPLES[0]);
+      return;
+    }
+    const token = ++loadTokenRef.current;
+    loadingSource.current = true;
+    const image = new Image();
+    image.onload = () => {
+      if (token !== loadTokenRef.current) return;
+      loadingSource.current = false;
+      const canvas = toSourceCanvas(image);
+      if (!canvas) return setError(copy.invalidFileAlert);
+      trackedGridRef.current = id;
+      setSource({ canvas, id, kind: 'upload', label });
+    };
+    image.onerror = () => {
+      if (token !== loadTokenRef.current) return;
+      loadingSource.current = false;
+      setError(copy.invalidFileAlert);
+    };
+    image.src = png;
+  }, [loadSample, copy.invalidFileAlert]);
 
   // 预览区尺寸
   useEffect(() => {

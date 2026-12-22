@@ -5,6 +5,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { PixelStudio } from '../src/components/studio/PixelStudio';
+import { prepareLanguageSwitch, takeStudioTransfer } from '../src/lib/studio-language';
 import { isStudioPath } from '../src/lib/studio';
 
 beforeEach(() => {
@@ -124,6 +125,68 @@ describe('PixelStudio', () => {
     expect(document.documentElement.dataset.pixvaelImportReady).toBe('true');
     cleanup();
     expect(document.documentElement.dataset.pixvaelImportReady).toBeUndefined();
+  });
+});
+
+describe('PixelStudio language switch', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValue({
+      drawImage: vi.fn(),
+    } as unknown as CanvasRenderingContext2D);
+    vi.stubGlobal('Image', class {
+      naturalWidth = 1280;
+      naturalHeight = 680;
+      onload?: () => void;
+      set src(value: string) { if (value) this.onload?.(); }
+    });
+  });
+
+  afterEach(() => {
+    sessionStorage.clear();
+    history.replaceState(null, '', '/');
+  });
+
+  it('restores the selected sample and controls exactly once on the target route', () => {
+    render(<PixelStudio />);
+    fireEvent.click(screen.getByRole('button', { name: 'Cat' }));
+    fireEvent.click(screen.getByRole('button', { name: '24 pixel blocks' }));
+    fireEvent.click(screen.getAllByRole('button', { name: /Game Boy/ })[0]);
+    fireEvent.click(screen.getByRole('button', { name: '2×' }));
+    fireEvent.change(screen.getByRole('slider', { name: /Drag to compare/ }), { target: { value: '73' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Original' }));
+    for (const toggle of screen.getAllByRole('switch')) fireEvent.click(toggle);
+    expect(prepareLanguageSwitch('/ja', 'en')).toBe(true);
+    cleanup();
+    history.pushState(null, '', '/ja/');
+    render(<PixelStudio locale="ja" />);
+    for (const name of ['ネコ', '元画像', '2×']) {
+      expect(screen.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true');
+    }
+    expect(screen.getByLabelText('ドットサイズ')).toHaveValue('24');
+    expect(screen.getAllByRole('button', { name: /ゲームボーイ/ })[0]).toHaveAttribute('aria-pressed', 'true');
+    for (const toggle of screen.getAllByRole('switch')) expect(toggle).toBeChecked();
+    fireEvent.click(screen.getByRole('button', { name: '比較' }));
+    expect(screen.getByRole('slider', { name: /スライダー/ })).toHaveValue('73');
+    expect(takeStudioTransfer()).toBeNull();
+    cleanup();
+    render(<PixelStudio locale="ja" />);
+    expect(screen.getByLabelText('ドットサイズ')).toHaveValue('12');
+  });
+
+  it('leaves the original session intact when storage is full and rejects other routes', () => {
+    render(<PixelStudio />);
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+      throw new DOMException('Full', 'QuotaExceededError');
+    });
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(prepareLanguageSwitch('/es', 'en')).toBe(false);
+    expect(alert).toHaveBeenCalledOnce();
+    expect(prepareLanguageSwitch('/es', 'en')).toBe(true);
+    history.pushState(null, '', '/es/pixel-art-converter');
+    expect(takeStudioTransfer()).toBeNull();
+    expect(sessionStorage.length).toBe(0);
   });
 });
 

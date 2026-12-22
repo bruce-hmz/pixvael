@@ -1,7 +1,6 @@
 import Link from 'next/link';
+import { FooterLanguages } from './FooterLanguages';
 import {
-  LOCALES,
-  LOCALE_INFO,
   SHELL_COPY,
   getLocalizedPath,
   type Locale,
@@ -223,20 +222,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
           <span className="font-semibold uppercase tracking-[0.06em] text-st-ink">
             {f.groupLanguages}:
           </span>
-          {LOCALES.map((loc) => (
-            <Link
-              key={loc}
-              href={getLocalizedPath('', loc)}
-              hrefLang={loc}
-              className={
-                loc === locale
-                  ? 'font-semibold text-st-accent-text'
-                  : 'text-st-ink-2 transition-colors hover:text-st-ink'
-              }
-            >
-              {LOCALE_INFO[loc].native}
-            </Link>
-          ))}
+          <FooterLanguages locale={locale} />
         </nav>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-st-line pt-5 text-xs text-st-ink-3">
