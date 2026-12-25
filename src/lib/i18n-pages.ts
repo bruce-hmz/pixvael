@@ -767,6 +767,49 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '写真変換・斜め段文章パターン・毛糸玉数計算に対応した無料C2C（ダイアゴナル）編み図作成ツール。',
     featureList: ['写真からC2C編み図へローカル変換', '右下R1からの斜め段文章パターン（US/UK）', '標準・ミニC2C寸法計算＆PNG/TXT/CSV出力'],
   },
+  '/mosaic-crochet-pattern-maker': {
+    seoTitle: 'モザイククロッシェ編み図メーカー — 2色X記号チャート＆文章パターン',
+    seoDescription:
+      '写真や図案から2色オーバーレイ・モザイククロッシェ編み図をブラウザで無料作成。3段目以降のX（flo dc）自動配置、US/UK段別文章パターン、毛糸量計算、透かしなしPNG・TXT・CSV出力対応。',
+    breadcrumbName: 'モザイククロッシェ編み図',
+    heroTitle: '無料 モザイククロッシェ編み図メーカー',
+    heroDescription:
+      '写真やドット絵を2色オーバーレイ・モザイク編み図に変換。引き上げ長編み（X記号）の自動配置、糸A/Bの段別文章パターン、段数トラッカー、透かしなしPNG保存がすべて無料です。',
+    facts: ['X記号（flo dc）自動配置', '糸A・糸B段別ガイド', '完全無料・登録不要'],
+    note: 'ブラウザ内で完結し、画像のサーバー送信や透かしは一切ありません。PNG編み図・TXT文章・CSV仕様を即座に保存できます。',
+    howTo: {
+      name: 'モザイククロッシェ編み図を作成する手順',
+      steps: [
+        { name: '画像を読み込むか見本図案を選択', text: 'JPG・PNG・WebP画像をブラウザ内で2色変換するか、白紙・ダイヤ・シェブロン・ハートの見本から始めます。' },
+        { name: 'グリッドサイズ・配色・表記を設定', text: '16×16〜40×40プリセットまたは任意サイズ、糸A/Bの配色、毛糸の太さ（DK/並太/極太）とUS/UK表記を選びます。' },
+        { name: '3段目以降にX記号を編集して段数確認', text: 'キャンバスをクリック／ドラッグしてX（flo dc）を配置・消去し、段数トラッカーで各段の文章パターンを確認します。' },
+        { name: 'PNG編み図・TXT文章・CSVを保存', text: 'X記号と段色ガイド付きのPNG編み図、段別文章パターン（.txt）、毛糸集計CSVを透かしなしでダウンロードします。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '2色オーバーレイ・モザイク編み専用設計',
+        paragraphs: [
+          'オーバーレイ・モザイククロッシェは奇数段を糸A、偶数段を糸Bで右から左へ編み進め、奥鎖の細編み（blo sc）と2段下の表鎖に落とす長編み（X / flo dc）だけで幾何学模様を作ります。Pixvaelは3段目以降の引き上げルールに沿ってX記号と完成イメージをリアルタイムに計算します。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'モザイク演算', title: '3段目以降のX（flo dc）ルール準拠', body: '糸A/糸Bの段色ガターと完成後の見た目を同時に表示し、進捗チェック付きトラッカーで段を追跡できます。' },
+      { label: '写真変換', title: '2色ディザリング＆X自動変換', body: 'ローカル写真を2色（ディザリング切替可）に減色し、上下のX衝突を避けながら自動でモザイク図案化します。' },
+      { label: '毛糸・保存', title: 'US/UK文章パターン＆PNG/TXT/CSV', body: '両端の縁編み（BS）を含めた必要ヤード数・玉数を算出し、透かしなしの編み図と文章パターンを出力します。' },
+    ],
+    faqs: [
+      { question: 'モザイク編み図の「X」記号は何を意味しますか？', answer: '手前鎖（表鎖）に2段下へ落として編む長編み（US flo dc / UK flo tr）です。前の段の異なる色の目を覆い隠して模様を作ります。' },
+      { question: 'なぜ1段目・2段目にはXを置けないのですか？', answer: '1段目は糸Aの土台段、2段目は糸Bの準備段であり、2段下に引っ掛けるための段が存在しないため、X記号は3段目から始まります。' },
+      { question: 'タペストリーやC2Cとの違いは？', answer: '糸を編みくるんだり斜めに編むのではなく、1段1色で水平に編みながらXの長編みで模様を浮かび上がらせるのがモザイク編みの特徴です。' },
+      { question: '無料で透かしなし保存できますか？', answer: 'はい。会員登録やサーバー送信は不要で、PNG・TXT・CSVすべて透かし無料でダウンロードできます。' },
+    ],
+    faqTitle: 'モザイククロッシェ編み図のよくある質問',
+    webAppName: 'Pixvael モザイククロッシェ編み図メーカー',
+    webAppDescription: '2色写真変換・X記号配置・US/UK段別文章パターン・毛糸量計算に対応した無料オーバーレイ・モザイク編み図作成ツール。',
+    featureList: ['写真から2色モザイクX編み図へローカル変換', '3段目以降flo dcルール＆US/UK文章パターン', '糸A/B必要量計算＆PNG/TXT/CSV出力'],
+  },
 };
 
 const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -1462,6 +1505,49 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '사진 변환, 대각선 서술형 도안, 실 소요량 계산 및 PNG/TXT/CSV 저장을 지원하는 무료 C2C 코바늘 도안 도구.',
     featureList: ['사진을 C2C 대각선 차트로 로컬 변환', '코늘림/코줄임 대각선 서술형 도안(US/UK)', '일반·미니 C2C 실 볼 수 계산 및 PNG/TXT/CSV 내보내기'],
   },
+  '/mosaic-crochet-pattern-maker': {
+    seoTitle: '모자이크 코바늘 도안 메이커 — 2색 오버레이 X 차트 및 서술형 도안',
+    seoDescription:
+      '사진이나 격자에서 2색 오버레이 모자이크 코바늘 도안을 브라우저에서 무료로 만드세요. 3단 이상 X(flo dc) 자동 배치, US/UK 단별 서술형 도안, 실 소요량 계산, 워터마크 없는 PNG·TXT·CSV 저장 지원.',
+    breadcrumbName: '모자이크 코바늘 도안',
+    heroTitle: '무료 모자이크 코바늘 도안 메이커',
+    heroDescription:
+      '사진이나 도트 그림을 2색 오버레이 모자이크 코바늘 도안으로 변환하세요. 앞걸어 긴뜨기(X 기호) 자동 배치, 실 A/B 단별 서술형 도안, 진행 트래커, 워터마크 없는 PNG 저장을 무료로 제공합니다.',
+    facts: ['X 기호(flo dc) 자동 배치', '실 A/B 홀짝 단 표시', '무료 · 가입 없음'],
+    note: '100% 브라우저 로컬 처리로 서버 업로드나 워터마크가 전혀 없습니다. PNG 도안, TXT 서술형, CSV를 즉시 저장할 수 있습니다.',
+    howTo: {
+      name: '모자이크 코바늘 도안 만드는 방법',
+      steps: [
+        { name: '이미지 업로드 또는 기본 모티프 선택', text: 'JPG, PNG, WebP 이미지를 브라우저에서 2색으로 변환하거나 빈 도안·다이아·쉐브론·하트 모티프로 시작하세요.' },
+        { name: '격자 크기·실 색상·표기법 설정', text: '16×16~40×40 프리셋 또는 맞춤 크기를 정하고, 실 A/B 색상, 실 굵기(DK/Worsted/Bulky) 및 US/UK 표기를 선택합니다.' },
+        { name: '3단부터 X 기호 편집 및 단 추적', text: '3단 이상 격자를 클릭·드래그해 X(flo dc)를 배치하거나 지우고, 단별 진행 트래커로 서술형 도안을 확인하세요.' },
+        { name: 'PNG 차트·TXT 도안·CSV 내보내기', text: 'X 기호와 단별 색상 가이드가 포함된 PNG 차트, 서술형 도안(.txt), 실 소요량 CSV를 워터마크 없이 저장합니다.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '2색 오버레이 모자이크 코바늘 전용 설계',
+        paragraphs: [
+          '오버레이 모자이크 코바늘은 홀수 단을 실 A, 짝수 단을 실 B로 오른쪽에서 왼쪽으로 뜨며 뒷고리 짧은뜨기(blo sc)와 2단 아래 앞고리에 거는 긴뜨기(X / flo dc)만으로 선명한 기하학 무늬를 만듭니다. Pixvael은 3단 이상 X 규칙을 지켜 실제 완성 편물 모양을 실시간으로 계산합니다.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '모자이크 엔진', title: '3단 이상 X(flo dc) 규칙 적용', body: '실 A/B 단 색상 가이드와 실제 덮인 편물 색상을 동시에 보여주며 완료 체크가 가능한 단 트래커를 제공합니다.' },
+      { label: '사진 변환', title: '2색 디더링 및 X 자동 변환', body: '로컬 사진을 2색으로 변환하고 세로 X 충돌 없이 유효한 오버레이 모자이크 도안으로 자동 정리합니다.' },
+      { label: '실 계산 · 저장', title: 'US/UK 서술형 도안 및 PNG/TXT/CSV', body: '양끝 테두리 코(BS)를 포함한 실 야드/미터와 볼 수를 계산하고 워터마크 없는 차트를 저장합니다.' },
+    ],
+    faqs: [
+      { question: '모자이크 코바늘 도안의 X 표시는 무엇인가요?', answer: '두 단 아래 같은 색 앞고리에 내려 뜨는 한길긴뜨기(US flo dc / UK flo tr)를 뜻합니다. 바로 아래 다른 색 코를 덮어 무늬를 만듭니다.' },
+      { question: '왜 1단과 2단에는 X를 넣을 수 없나요?', answer: '1단은 실 A 기초단이고 2단은 실 B 준비단이어서 2단 아래에 걸 코가 없기 때문에 X 기호는 3단부터 시작합니다.' },
+      { question: '태피스트리나 C2C 코바늘과 어떻게 다른가요?', answer: '실을 감싸 뜨거나 대각선으로 뜨지 않고, 한 단에 한 색만 사용하면서 내려뜨기(X)로 무늬를 만드는 방식입니다.' },
+      { question: '무료로 워터마크 없이 저장할 수 있나요?', answer: '네. 회원가입이나 서버 전송 없이 PNG·TXT·CSV 모두 워터마크 없이 무료 다운로드됩니다.' },
+    ],
+    faqTitle: '모자이크 코바늘 도안 자주 묻는 질문',
+    webAppName: 'Pixvael 모자이크 코바늘 도안 메이커',
+    webAppDescription: '2색 사진 변환, X(flo dc) 차트 편집, US/UK 서술형 도안 및 실 소요량 계산을 지원하는 무료 모자이크 코바늘 도구.',
+    featureList: ['사진을 2색 모자이크 X 차트로 로컬 변환', '3단 이상 flo dc 규칙 및 US/UK 서술형 도안', '실 소요량 계산 및 PNG/TXT/CSV 저장'],
+  },
 };
 
 const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -2153,6 +2239,49 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Generador gratuito de gráficos de crochet Corner-to-Corner (C2C) con filas escritas diagonales y cálculo de lana.',
     featureList: ['Conversión local de foto a gráfico C2C (2–10 colores)', 'Instrucciones escritas diagonales (AUM / GIRO / DISM)', 'Cálculo de tamaño, ovillos y exportación PNG/TXT/CSV'],
   },
+  '/mosaic-crochet-pattern-maker': {
+    seoTitle: 'Creador de Patrones de Crochet Mosaico — Gráfico X y Filas Escritas',
+    seoDescription:
+      'Crea patrones de crochet mosaico overlay en 2 colores desde fotos o cuadrículas gratis en tu navegador. Coloca puntos X (flo dc) automáticamente, genera filas escritas US/UK, calcula hilo y exporta PNG y CSV.',
+    breadcrumbName: 'Patrones de Crochet Mosaico',
+    heroTitle: 'Creador Gratis de Crochet Mosaico Overlay',
+    heroDescription:
+      'Convierte fotos o dibujos en gráficos de crochet mosaico en 2 colores con colocación automática de X (flo dc), instrucciones escritas US/UK fila por fila, seguimiento en vivo y PNG sin marca de agua.',
+    facts: ['Lógica X (flo dc) real', 'Guía de color A / B por fila', 'Gratis · sin registro'],
+    note: '100% local en tu navegador. Cero subidas, cero marcas de agua y descarga instantánea en PNG, TXT y CSV.',
+    howTo: {
+      name: 'Cómo crear un patrón de crochet mosaico desde una foto o cuadrícula',
+      steps: [
+        { name: 'Sube una imagen o elige un motivo base', text: 'Carga un JPG, PNG o WebP (procesado localmente) o empieza con un gráfico en blanco, rombo, chevrón o corazón.' },
+        { name: 'Configura tamaño, colores y términos', text: 'Elige un tamaño sugerido (16×16 a 40×40), personaliza Color A (impares) y Color B (pares), grosor del hilo y términos US o UK.' },
+        { name: 'Edita los puntos X y sigue cada fila', text: 'Haz clic o arrastra desde la Fila 3 hacia arriba para colocar o borrar puntos X (flo dc) y avanza con el marcador de filas.' },
+        { name: 'Exporta gráfico PNG, texto TXT y CSV', text: 'Descarga el gráfico PNG sin marca de agua con guía de color, las instrucciones escritas (.txt) o el resumen CSV.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Diseñado específicamente para crochet mosaico overlay',
+        paragraphs: [
+          'El crochet mosaico overlay alterna Color A en filas impares y Color B en filas pares trabajando de derecha a izquierda con puntos bajos por la hebra trasera (blo sc) y puntos altos caídos por la hebra delantera (X / flo dc) dos filas abajo. Pixvael aplica la regla real desde la Fila 3 y muestra el resultado visual al instante.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'motor mosaico', title: 'Regla real de X (flo dc) desde Fila 3', body: 'Muestra el indicador de color por fila (A/B) y el tejido resuelto con símbolos X y seguimiento fila por fila.' },
+      { label: 'foto a mosaico', title: 'Tramado 2 colores y conversor X', body: 'Convierte fotos locales en gráficos de mosaico válidos sin colisiones verticales de X, listos para retocar.' },
+      { label: 'hilo y exportación', title: 'Filas US/UK y PNG/TXT/CSV', body: 'Calcula yardas, metros y madejas en grosor DK, Worsted o Bulky incluyendo puntos de borde (BS).' },
+    ],
+    faqs: [
+      { question: '¿Qué significa la X en un gráfico de crochet mosaico?', answer: 'Indica un punto alto por la hebra delantera (US flo dc / UK flo tr) trabajado dos filas más abajo para cubrir la fila anterior del color contrario.' },
+      { question: '¿Por qué los puntos X empiezan en la Fila 3?', answer: 'La Fila 1 es la base en Color A y la Fila 2 es preparación en Color B; recién en la Fila 3 hay una Fila 1 dos niveles abajo donde enganchar el punto alto caído.' },
+      { question: '¿En qué se diferencia del tapestry o C2C?', answer: 'En lugar de llevar dos hebras dentro de cada fila o tejer en diagonal, el mosaico usa un solo color por fila horizontal y crea el dibujo con puntos X caídos.' },
+      { question: '¿Es gratis y sin marca de agua?', answer: 'Sí. Todo corre localmente en tu navegador sin subir archivos ni añadir marcas de agua.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre crochet mosaico',
+    webAppName: 'Pixvael Creador de Crochet Mosaico',
+    webAppDescription: 'Generador gratuito de patrones de crochet mosaico overlay en 2 colores con símbolos X, filas escritas US/UK y cálculo de hilo.',
+    featureList: ['Conversión local de foto a gráfico mosaico X (2 colores)', 'Instrucciones escritas US/UK y marcador de filas', 'Cálculo de hilo y exportación PNG/TXT/CSV'],
+  },
 };
 
 const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -2841,6 +2970,49 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppName: 'Pixvael Gerador de Crochê C2C',
     webAppDescription: 'Gerador gratuito de gráficos de crochê Corner-to-Corner (C2C) com carreiras escritas diagonais e cálculo de novelos.',
     featureList: ['Conversão local de foto para gráfico C2C (2–10 cores)', 'Receita escrita diagonal (AUM / CURVA / DIM)', 'Cálculo de tamanho, novelos e exportação PNG/TXT/CSV'],
+  },
+  '/mosaic-crochet-pattern-maker': {
+    seoTitle: 'Gerador de Crochê Mosaico — Gráfico com X e Receita Escrita',
+    seoDescription:
+      'Crie gráficos de crochê mosaico overlay em 2 cores a partir de fotos ou grades grátis no navegador. Posiciona pontos X (flo dc) automaticamente, gera receita escrita US/UK, calcula novelos e exporta PNG e CSV.',
+    breadcrumbName: 'Gerador de Crochê Mosaico',
+    heroTitle: 'Gerador Grátis de Crochê Mosaico Overlay',
+    heroDescription:
+      'Converta fotos ou desenhos em gráficos de crochê mosaico de 2 cores com pontos X (flo dc) automáticos, receita escrita carreira por carreira (US/UK), marcador ao vivo e PNG sem marca d’água.',
+    facts: ['Regra real de X (flo dc)', 'Guia de Cor A / B por carreira', 'Grátis · sem cadastro'],
+    note: '100% local no navegador. Zero uploads, zero marca d’água e download instantâneo em PNG, TXT e CSV.',
+    howTo: {
+      name: 'Como fazer um gráfico de crochê mosaico a partir de uma foto ou grade',
+      steps: [
+        { name: 'Envie uma foto ou escolha um motivo pronto', text: 'Carregue um JPG, PNG ou WebP (processado localmente) ou comece com grade em branco, losango, chevron ou coração.' },
+        { name: 'Defina tamanho, cores do fio e termos', text: 'Escolha um tamanho (16×16 a 40×40), personalize a Cor A (ímpares) e Cor B (pares), espessura do fio e termos US ou UK.' },
+        { name: 'Edite pontos X e acompanhe as carreiras', text: 'Clique ou arraste a partir da Carreira 3 para adicionar ou apagar pontos X (flo dc) e siga pelo marcador de carreiras.' },
+        { name: 'Exporte gráfico PNG, receita TXT e CSV', text: 'Baixe o gráfico PNG sem marca d’água com guia de cores, a receita escrita (.txt) ou a planilha CSV de fios.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Feito sob medida para crochê mosaico overlay em 2 cores',
+        paragraphs: [
+          'O crochê mosaico overlay alterna a Cor A nas carreiras ímpares e a Cor B nas pares, trabalhando da direita para a esquerda com pontos baixos na alça de trás (blo sc) e pontos altos na alça da frente (X / flo dc) duas carreiras abaixo. O Pixvael aplica a regra real a partir da Carreira 3 e atualiza o visual do tecido ao vivo.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'motor mosaico', title: 'Lógica real de X (flo dc) na Carreira 3+', body: 'Exibe o guia de cor de cada carreira (A/B) e o tecido final com símbolos X e marcador de progresso.' },
+      { label: 'foto para mosaico', title: 'Pontilhado 2 cores e conversor X', body: 'Converte fotos locais em gráficos de mosaico válidos sem colisões verticais de X, prontos para ajustes manuais.' },
+      { label: 'fios e exportação', title: 'Receita US/UK e PNG/TXT/CSV', body: 'Calcula jardas, metros e novelos (DK, Médio ou Grosso) incluindo pontos de borda (BS).' },
+    ],
+    faqs: [
+      { question: 'O que significa o X no gráfico de crochê mosaico?', answer: 'Representa um ponto alto pego na alça da frente (US flo dc / UK flo tr) duas carreiras abaixo, cobrindo o ponto da cor oposta na carreira anterior.' },
+      { question: 'Por que os pontos X começam na Carreira 3?', answer: 'A Carreira 1 é a base na Cor A e a Carreira 2 é a preparação na Cor B; apenas na Carreira 3 existe uma Carreira 1 dois níveis abaixo para prender o ponto alto.' },
+      { question: 'Qual a diferença para crochê conduzido ou C2C?', answer: 'No mosaico você usa apenas uma cor por carreira horizontal (sem carregar fios por dentro ou tecer na diagonal) e cria o desenho com os pontos X.' },
+      { question: 'É grátis e sem marca d’água?', answer: 'Sim. Todo o processamento acontece no seu navegador, sem enviar fotos e sem marca d’água.' },
+    ],
+    faqTitle: 'Perguntas frequentes sobre crochê mosaico',
+    webAppName: 'Pixvael Gerador de Crochê Mosaico',
+    webAppDescription: 'Gerador gratuito de gráficos de crochê mosaico overlay em 2 cores com símbolos X, receita escrita US/UK e cálculo de novelos.',
+    featureList: ['Conversão local de foto para gráfico mosaico X (2 cores)', 'Receita escrita US/UK e marcador de carreiras', 'Cálculo de fios e exportação PNG/TXT/CSV'],
   },
 };
 

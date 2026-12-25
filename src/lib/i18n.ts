@@ -32,6 +32,7 @@ export const LOCALIZED_ROUTES = [
   '/diamond-painting-pattern-maker',
   '/knitting-graph-paper',
   '/c2c-crochet-pattern-maker',
+  '/mosaic-crochet-pattern-maker',
   '/kandi-pattern-maker',
   '/filet-crochet-pattern-maker',
   '/cross-stitch-font-generator',
@@ -190,6 +191,7 @@ export type ShellCopy = {
       kandi: string;
       filetCrochet: string;
       c2cCrochet: string;
+      mosaicCrochet: string;
       crossStitchFont: string;
       diamondPainting: string;
       knittingGraphPaper: string;
@@ -249,6 +251,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: 'Kandi Pattern Maker',
         filetCrochet: 'Filet Crochet Pattern Maker',
         c2cCrochet: 'C2C Crochet Pattern Maker',
+        mosaicCrochet: 'Mosaic Crochet Pattern Maker',
         crossStitchFont: 'Cross Stitch Font Generator',
         diamondPainting: 'Diamond Painting Pattern Maker',
         knittingGraphPaper: 'Knitting Graph Paper',
@@ -365,6 +368,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: 'Photo-to-C2C diagonal crochet charts with INC/TURN/DEC written rows, live row tracker, and yarn skein estimates.',
         },
         {
+          href: '/mosaic-crochet-pattern-maker',
+          title: 'Mosaic Crochet Pattern Maker',
+          desc: 'Two-color overlay mosaic crochet X charts with Row 3+ flo dc solver, US/UK written rows, and yarn estimates.',
+        },
+        {
           href: '/cross-stitch-font-generator',
           title: 'Cross Stitch Font Generator',
           desc: 'Create custom cross-stitch lettering with serif, cursive script, block, and mini fonts, Aida sizing, and DMC floss counts.',
@@ -419,6 +427,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: 'ペヨーテステッチ Kandi 図案',
         filetCrochet: '方眼編み 編み図メーカー',
         c2cCrochet: 'C2C 斜め編み図メーカー',
+        mosaicCrochet: 'モザイククロッシェ編み図',
         crossStitchFont: 'クロスステッチ 文字図案',
         diamondPainting: 'ダイヤモンドアート 図案メーカー',
         knittingGraphPaper: '編み物用 方眼紙メーカー',
@@ -508,6 +517,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: '写真変換・右下R1からの斜め段文章パターン・毛糸玉数計算・PNG/TXT出力対応。',
         },
         {
+          href: '/mosaic-crochet-pattern-maker',
+          title: 'モザイククロッシェ編み図メーカー',
+          desc: '2色オーバーレイ・モザイク編みのX記号チャート・文章パターン・毛糸量計算を無料生成。',
+        },
+        {
           href: '/spreadsheet-pixel-art',
           title: 'Excel ドット絵・塗り絵 (.xlsx)',
           desc: 'Excel / Google スプレッドシート用の色付きドット絵と条件付き書式塗り絵を出力。',
@@ -557,6 +571,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: '캔디 비즈 팔찌 도안',
         filetCrochet: '방안뜨기 도안 메이커',
         c2cCrochet: 'C2C 대각선 코바늘 도안',
+        mosaicCrochet: '모자이크 코바늘 도안 메이커',
         crossStitchFont: '십자수 폰트 도안 생성기',
         diamondPainting: '보석십자수 도안 생성기',
         knittingGraphPaper: '뜨개질 모눈종이 생성기',
@@ -646,6 +661,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: '사진 변환, 대각선 단 서술형 도안(코늘림/코줄임), 실 소요량 계산 및 PNG/TXT 저장.',
         },
         {
+          href: '/mosaic-crochet-pattern-maker',
+          title: '모자이크 코바늘 도안 메이커',
+          desc: '2색 오버레이 모자이크 코바늘 X 기호 차트, 단별 서술형 도안 및 실 소요량 계산.',
+        },
+        {
           href: '/spreadsheet-pixel-art',
           title: '엑셀 픽셀 아트 (.xlsx)',
           desc: '엑셀·구글 시트 색칠 픽셀 아트 및 조건부 서식 번호 칠하기 파일 생성.',
@@ -695,6 +715,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: 'Patrones Kandi (Peyote)',
         filetCrochet: 'Patrones de Crochet Filet',
         c2cCrochet: 'Patrones de Crochet C2C',
+        mosaicCrochet: 'Patrones de Crochet Mosaico',
         crossStitchFont: 'Letras en Punto de Cruz',
         diamondPainting: 'Patrones Pintura con Diamantes',
         knittingGraphPaper: 'Papel Cuadriculado para Tejido',
@@ -786,6 +807,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: 'Convierte fotos en gráficos diagonales de esquina a esquina con filas escritas y cálculo de lana.',
         },
         {
+          href: '/mosaic-crochet-pattern-maker',
+          title: 'Creador de Crochet Mosaico',
+          desc: 'Gráficos de crochet mosaico overlay en 2 colores con símbolos X, filas escritas US/UK y cálculo de hilo.',
+        },
+        {
           href: '/spreadsheet-pixel-art',
           title: 'Pixel Art en Excel y Google Sheets (.xlsx)',
           desc: 'Exporta celdas coloreadas y hojas para colorear por números con formato condicional.',
@@ -835,6 +861,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         kandi: 'Gráficos Kandi (Peyote)',
         filetCrochet: 'Gerador de Crochê Filé',
         c2cCrochet: 'Gerador de Crochê C2C',
+        mosaicCrochet: 'Gerador de Crochê Mosaico',
         crossStitchFont: 'Letras em Ponto Cruz',
         diamondPainting: 'Gráficos Pintura Diamante',
         knittingGraphPaper: 'Papel Quadriculado para Tricô',
@@ -924,6 +951,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/c2c-crochet-pattern-maker',
           title: 'Gerador de Crochê C2C',
           desc: 'Transforme fotos em gráficos diagonais C2C com carreiras escritas e cálculo de novelos.',
+        },
+        {
+          href: '/mosaic-crochet-pattern-maker',
+          title: 'Gerador de Crochê Mosaico',
+          desc: 'Gráficos de crochê mosaico overlay em 2 cores com símbolos X, receita escrita e cálculo de fios.',
         },
         {
           href: '/spreadsheet-pixel-art',

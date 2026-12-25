@@ -15,6 +15,7 @@ export const STUDIO_PATHS = new Set([
   '/crochet-tapestry-pattern-maker',
   '/filet-crochet-pattern-maker',
   '/c2c-crochet-pattern-maker',
+  '/mosaic-crochet-pattern-maker',
   '/cross-stitch-font-generator',
   '/perler-bead-pattern-maker',
   '/perler-bead-patterns',
