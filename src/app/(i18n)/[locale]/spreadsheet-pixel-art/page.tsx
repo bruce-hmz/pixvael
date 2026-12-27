@@ -33,7 +33,7 @@ export default async function LocalizedSpreadsheetPage({
     <LocalizedToolPage
       locale={locale}
       route="/spreadsheet-pixel-art"
-      tool={<SpreadsheetPixelStudio />}
+      tool={<SpreadsheetPixelStudio locale={locale} />}
     />
   );
 }

@@ -10,10 +10,10 @@ import {
   buildWebSiteSchema,
 } from '../src/lib/structured-data';
 
-test('sitemap includes all 98 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
+test('sitemap includes all 132 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
-  assert.equal(urls.length, 98);
+  assert.equal(urls.length, 132);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://pixvael.com'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-editor'));
@@ -53,6 +53,12 @@ test('sitemap includes all 98 canonical routes without trailing slashes, duplica
   assert.ok(urls.includes('https://pixvael.com/es/perler-bead-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/pt-BR/perler-bead-patterns'));
   assert.ok(urls.includes('https://pixvael.com/pt-BR/filet-crochet-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/de'));
+  assert.ok(urls.includes('https://pixvael.com/de/filet-crochet-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/de/spreadsheet-pixel-art'));
+  assert.ok(urls.includes('https://pixvael.com/fr'));
+  assert.ok(urls.includes('https://pixvael.com/fr/filet-crochet-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/fr/spreadsheet-pixel-art'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art-generator'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-banner-letters'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art'));

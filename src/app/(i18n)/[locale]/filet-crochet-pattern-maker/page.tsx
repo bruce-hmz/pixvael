@@ -33,7 +33,7 @@ export default async function LocalizedFiletCrochetPage({
     <LocalizedToolPage
       locale={locale}
       route="/filet-crochet-pattern-maker"
-      tool={<FiletCrochetStudio />}
+      tool={<FiletCrochetStudio locale={locale} />}
     />
   );
 }

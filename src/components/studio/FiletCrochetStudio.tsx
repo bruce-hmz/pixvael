@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Locale } from '@/lib/i18n';
 import {
   buildFiletPatternTxt,
   calculateFiletStats,
@@ -17,6 +18,444 @@ import {
 
 type CreationMode = 'text' | 'image' | 'template';
 type BrushMode = 'toggle' | 'solid' | 'open';
+
+type FiletCopy = {
+  studioAria: string;
+  step1Start: string;
+  modes: Record<CreationMode, string>;
+  wordLabel: string;
+  openMargin: (sq: number) => string;
+  solidBorder: string;
+  openLettersOnSolid: string;
+  loadedPrefix: (name: string) => string;
+  uploadPhoto: string;
+  chartWidth: string;
+  squaresUnit: (n: number) => string;
+  bwCutoff: string;
+  invertOpenSolid: string;
+  autoThreshold: string;
+  templates: Record<'heart' | 'star' | 'rose' | 'home', string>;
+  cols: string;
+  rows: string;
+  newBlank: string;
+  step2MeshBrush: string;
+  mesh3Title: string;
+  mesh3Sub: string;
+  mesh4Title: string;
+  mesh4Sub: string;
+  brushes: Record<BrushMode, string>;
+  invertTitle: string;
+  invertBtn: string;
+  foundationChain: string;
+  gridSize: string;
+  solidOpen: string;
+  estThread: string;
+  downloadPng: string;
+  copyRows: string;
+  downloadTxt: string;
+  copiedNotice: string;
+  clipboardBlocked: string;
+  chartHeading: string;
+  chartSub: (wCm: number, hCm: number) => string;
+  rowMinus: string;
+  rowPlus: string;
+  rowLabel: (r: number, total: number) => string;
+  trackerOff: string;
+  hide: string;
+  track: string;
+  currentRow: string;
+  writtenHeading: string;
+  totalDc: (n: number) => string;
+  writtenSub: string;
+};
+
+const FILET_COPY: Record<Locale, FiletCopy> = {
+  en: {
+    studioAria: 'Filet crochet pattern maker',
+    step1Start: '1. Start from',
+    modes: { text: 'Name / Text', image: 'Photo', template: 'Templates' },
+    wordLabel: 'Word or name (A–Z, 0–9, &, <3)',
+    openMargin: (sq) => `Open margin (${sq} sq)`,
+    solidBorder: 'Solid outer border',
+    openLettersOnSolid: 'Open letters on solid',
+    loadedPrefix: (name) => `Loaded: ${name} (click to replace)`,
+    uploadPhoto: 'Upload photo, silhouette, or logo (PNG / JPG / WebP)',
+    chartWidth: 'Chart width',
+    squaresUnit: (n) => `${n} squares`,
+    bwCutoff: 'Black / white cutoff',
+    invertOpenSolid: 'Invert open / solid',
+    autoThreshold: 'Auto threshold',
+    templates: {
+      heart: 'Filet Heart',
+      star: 'Classic Star',
+      rose: 'Doily Rose',
+      home: 'HOME Banner',
+    },
+    cols: 'Cols',
+    rows: 'Rows',
+    newBlank: 'New blank',
+    step2MeshBrush: '2. Mesh style & brush',
+    mesh3Title: '3-dc Classic',
+    mesh3Sub: 'Ch 2×W + 1 · crisp',
+    mesh4Title: '4-dc Airy Lace',
+    mesh4Sub: 'Ch 3×W + 1 · lacy',
+    brushes: { toggle: 'Toggle', solid: '■ Solid', open: '□ Open' },
+    invertTitle: 'Invert all squares',
+    invertBtn: 'Invert',
+    foundationChain: 'Foundation chain',
+    gridSize: 'Grid size',
+    solidOpen: 'Solid / Open',
+    estThread: 'Est. #10 thread',
+    downloadPng: 'Download Printable Chart PNG',
+    copyRows: 'Copy Written Rows',
+    downloadTxt: 'Download .TXT',
+    copiedNotice: 'Copied full pattern & foundation chain',
+    clipboardBlocked: 'Use Download TXT if clipboard is blocked',
+    chartHeading: 'Interactive filet chart — click or drag any square to edit',
+    chartSub: (wCm, hCm) =>
+      `Odd rows (RS ←) numbered on right · Even rows (WS →) numbered on left · ~${wCm} × ${hCm} cm in #10 thread`,
+    rowMinus: 'Row −',
+    rowPlus: 'Row +',
+    rowLabel: (r, total) => `Row ${r}/${total}`,
+    trackerOff: 'Tracker off',
+    hide: 'Hide',
+    track: 'Track',
+    currentRow: 'Current row: ',
+    writtenHeading: 'Written row-by-row instructions (bottom-up)',
+    totalDc: (n) => `${n} total dc`,
+    writtenSub: 'Click any row below to highlight it on the chart above while crocheting.',
+  },
+  ja: {
+    studioAria: '方眼編み図案メーカー',
+    step1Start: '1. 作成元を選ぶ',
+    modes: { text: '文字・名前', image: '写真', template: 'テンプレート' },
+    wordLabel: '文字または名前（A–Z, 0–9, &, <3）',
+    openMargin: (sq) => `外側の余白（${sq} マス）`,
+    solidBorder: '外枠を実線マスで囲む',
+    openLettersOnSolid: '白抜き文字（背景を実線に）',
+    loadedPrefix: (name) => `読込済: ${name}（クリックで変更）`,
+    uploadPhoto: '写真・シルエット・ロゴをアップロード（PNG / JPG / WebP）',
+    chartWidth: '編み図の幅',
+    squaresUnit: (n) => `${n} マス`,
+    bwCutoff: '白黒しきい値',
+    invertOpenSolid: '実マス / 空間を反転',
+    autoThreshold: '自動しきい値',
+    templates: {
+      heart: 'ハート模様',
+      star: 'クラシック星',
+      rose: 'ドイリーのバラ',
+      home: 'HOME バナー',
+    },
+    cols: '横マス',
+    rows: '縦段数',
+    newBlank: '新規白紙',
+    step2MeshBrush: '2. 方眼サイズとブラシ',
+    mesh3Title: '3目方眼（標準）',
+    mesh3Sub: '鎖 2×W + 1 · 文字向け',
+    mesh4Title: '4目方眼（透かし）',
+    mesh4Sub: '鎖 3×W + 1 · レース向け',
+    brushes: { toggle: '反転', solid: '■ 実マス', open: '□ 空間' },
+    invertTitle: '全マスの実/空を反転',
+    invertBtn: '反転',
+    foundationChain: '作り目の鎖数',
+    gridSize: '方眼サイズ',
+    solidOpen: '実マス / 空間',
+    estThread: '目安 #10 レース糸',
+    downloadPng: '印刷用方眼編み図 PNG を保存',
+    copyRows: '段ごとの編み方をコピー',
+    downloadTxt: '.TXT を保存',
+    copiedNotice: '作り目と全段の編み方をコピーしました',
+    clipboardBlocked: 'コピーできない場合は .TXT 保存をご利用ください',
+    chartHeading: 'インタラクティブ方眼編み図 — クリックやドラッグで編集',
+    chartSub: (wCm, hCm) =>
+      `奇数段（表 ←）は右番号 · 偶数段（裏 →）は左番号 · #10 糸目安 ~${wCm} × ${hCm} cm`,
+    rowMinus: '前段 −',
+    rowPlus: '次段 +',
+    rowLabel: (r, total) => `${r}/${total} 段`,
+    trackerOff: '追跡オフ',
+    hide: '非表示',
+    track: '追跡',
+    currentRow: '現在の段: ',
+    writtenHeading: '段ごとの編み方（下から上へ）',
+    totalDc: (n) => `長編み合計 ${n} 目`,
+    writtenSub: '下の段をクリックすると上の編み図で該当段がハイライトされます。',
+  },
+  ko: {
+    studioAria: '방안뜨기 도안 생성기',
+    step1Start: '1. 시작 방식',
+    modes: { text: '이름 / 텍스트', image: '사진', template: '템플릿' },
+    wordLabel: '단어 또는 이름 (A–Z, 0–9, &, <3)',
+    openMargin: (sq) => `바깥 여백 (${sq}칸)`,
+    solidBorder: '채운 테두리 추가',
+    openLettersOnSolid: '배경 채우고 글자 비우기',
+    loadedPrefix: (name) => `불러옴: ${name} (클릭하여 변경)`,
+    uploadPhoto: '사진, 실루엣 또는 로고 업로드 (PNG / JPG / WebP)',
+    chartWidth: '도안 가로 폭',
+    squaresUnit: (n) => `${n}칸`,
+    bwCutoff: '흑백 임계값',
+    invertOpenSolid: '채움 / 빈칸 반전',
+    autoThreshold: '자동 임계값',
+    templates: {
+      heart: '방안 하트',
+      star: '클래식 별',
+      rose: '도일리 장미',
+      home: 'HOME 배너',
+    },
+    cols: '가로',
+    rows: '세로',
+    newBlank: '새 빈 도안',
+    step2MeshBrush: '2. 망 크기 및 브러시',
+    mesh3Title: '3코 기본 망',
+    mesh3Sub: '사슬 2×W + 1 · 선명',
+    mesh4Title: '4코 레이스 망',
+    mesh4Sub: '사슬 3×W + 1 · 성글게',
+    brushes: { toggle: '전환', solid: '■ 채움', open: '□ 빈칸' },
+    invertTitle: '모든 칸 반전',
+    invertBtn: '반전',
+    foundationChain: '기초 사슬 수',
+    gridSize: '격자 크기',
+    solidOpen: '채움 / 빈칸',
+    estThread: '예상 #10 레이스실',
+    downloadPng: '인쇄용 도안 PNG 다운로드',
+    copyRows: '단별 서술 도안 복사',
+    downloadTxt: '.TXT 다운로드',
+    copiedNotice: '기초 사슬과 전체 단별 도안을 복사했습니다',
+    clipboardBlocked: '클립보드가 차단된 경우 .TXT 다운로드를 이용하세요',
+    chartHeading: '대화형 방안뜨기 도안 — 클릭하거나 드래그해 수정',
+    chartSub: (wCm, hCm) =>
+      `홀수단(겉면 ←) 오른쪽 번호 · 짝수단(안면 →) 왼쪽 번호 · #10 실 예상 ~${wCm} × ${hCm} cm`,
+    rowMinus: '단 −',
+    rowPlus: '단 +',
+    rowLabel: (r, total) => `${r}/${total}단`,
+    trackerOff: '추적 꺼짐',
+    hide: '숨기기',
+    track: '추적',
+    currentRow: '현재 단: ',
+    writtenHeading: '단별 서술형 뜨기 순서 (아래에서 위로)',
+    totalDc: (n) => `총 한길긴뜨기 ${n}코`,
+    writtenSub: '아래에서 단을 클릭하면 위 도안에서 해당 단이 강조됩니다.',
+  },
+  es: {
+    studioAria: 'Creador de patrones de crochet filet',
+    step1Start: '1. Empezar desde',
+    modes: { text: 'Nombre / Texto', image: 'Foto', template: 'Plantillas' },
+    wordLabel: 'Palabra o nombre (A–Z, 0–9, &, <3)',
+    openMargin: (sq) => `Margen abierto (${sq} cuad.)`,
+    solidBorder: 'Borde exterior relleno',
+    openLettersOnSolid: 'Letras caladas sobre fondo relleno',
+    loadedPrefix: (name) => `Cargado: ${name} (clic para cambiar)`,
+    uploadPhoto: 'Subir foto, silueta o logo (PNG / JPG / WebP)',
+    chartWidth: 'Ancho del gráfico',
+    squaresUnit: (n) => `${n} cuadros`,
+    bwCutoff: 'Umbral blanco / negro',
+    invertOpenSolid: 'Invertir calado / relleno',
+    autoThreshold: 'Umbral automático',
+    templates: {
+      heart: 'Corazón Filet',
+      star: 'Estrella Clásica',
+      rose: 'Rosa Tapete',
+      home: 'Cartel HOME',
+    },
+    cols: 'Cols',
+    rows: 'Filas',
+    newBlank: 'Nuevo en blanco',
+    step2MeshBrush: '2. Tipo de red y pincel',
+    mesh3Title: '3-pa Clásico',
+    mesh3Sub: 'Cad 2×A + 1 · nítido',
+    mesh4Title: '4-pa Calado',
+    mesh4Sub: 'Cad 3×A + 1 · ligero',
+    brushes: { toggle: 'Alternar', solid: '■ Relleno', open: '□ Calado' },
+    invertTitle: 'Invertir todos los cuadros',
+    invertBtn: 'Invertir',
+    foundationChain: 'Cadeneta base',
+    gridSize: 'Tamaño de red',
+    solidOpen: 'Relleno / Calado',
+    estThread: 'Hilo #10 est.',
+    downloadPng: 'Descargar gráfico PNG imprimible',
+    copyRows: 'Copiar filas escritas',
+    downloadTxt: 'Descargar .TXT',
+    copiedNotice: 'Patrón completo y cadeneta base copiados',
+    clipboardBlocked: 'Usa Descargar .TXT si el portapapeles está bloqueado',
+    chartHeading: 'Gráfico filet interactivo — haz clic o arrastra para editar',
+    chartSub: (wCm, hCm) =>
+      `Filas impares (LD ←) a la derecha · Pares (LR →) a la izquierda · ~${wCm} × ${hCm} cm en hilo #10`,
+    rowMinus: 'Fila −',
+    rowPlus: 'Fila +',
+    rowLabel: (r, total) => `Fila ${r}/${total}`,
+    trackerOff: 'Guía desactivada',
+    hide: 'Ocultar',
+    track: 'Seguir',
+    currentRow: 'Fila actual: ',
+    writtenHeading: 'Instrucciones fila por fila (de abajo hacia arriba)',
+    totalDc: (n) => `${n} pa totales`,
+    writtenSub: 'Haz clic en cualquier fila abajo para resaltarla en el gráfico mientras tejes.',
+  },
+  'pt-BR': {
+    studioAria: 'Gerador de gráficos de crochê filé',
+    step1Start: '1. Começar com',
+    modes: { text: 'Nome / Texto', image: 'Foto', template: 'Modelos' },
+    wordLabel: 'Palavra ou nome (A–Z, 0–9, &, <3)',
+    openMargin: (sq) => `Margem aberta (${sq} quad.)`,
+    solidBorder: 'Borda externa fechada',
+    openLettersOnSolid: 'Letras abertas em fundo fechado',
+    loadedPrefix: (name) => `Carregado: ${name} (clique para trocar)`,
+    uploadPhoto: 'Enviar foto, silhueta ou logo (PNG / JPG / WebP)',
+    chartWidth: 'Largura do gráfico',
+    squaresUnit: (n) => `${n} quadrados`,
+    bwCutoff: 'Corte preto / branco',
+    invertOpenSolid: 'Inverter aberto / fechado',
+    autoThreshold: 'Corte automático',
+    templates: {
+      heart: 'Coração Filé',
+      star: 'Estrela Clássica',
+      rose: 'Rosa de Toalhinha',
+      home: 'Faixa HOME',
+    },
+    cols: 'Cols',
+    rows: 'Carr.',
+    newBlank: 'Novo em branco',
+    step2MeshBrush: '2. Tipo de rede e pincel',
+    mesh3Title: '3-pa Clássico',
+    mesh3Sub: 'Corr 2×L + 1 · nítido',
+    mesh4Title: '4-pa Renda Leve',
+    mesh4Sub: 'Corr 3×L + 1 · aberto',
+    brushes: { toggle: 'Alternar', solid: '■ Fechado', open: '□ Aberto' },
+    invertTitle: 'Inverter todos os quadrados',
+    invertBtn: 'Inverter',
+    foundationChain: 'Correntinhas iniciais',
+    gridSize: 'Tamanho da grade',
+    solidOpen: 'Fechado / Aberto',
+    estThread: 'Linha #10 est.',
+    downloadPng: 'Baixar gráfico PNG para imprimir',
+    copyRows: 'Copiar carreiras escritas',
+    downloadTxt: 'Baixar .TXT',
+    copiedNotice: 'Receita completa e correntinhas copiadas',
+    clipboardBlocked: 'Use Baixar .TXT se a área de transferência estiver bloqueada',
+    chartHeading: 'Gráfico filé interativo — clique ou arraste para editar',
+    chartSub: (wCm, hCm) =>
+      `Carreiras ímpares (LD ←) à direita · Pares (AV →) à esquerda · ~${wCm} × ${hCm} cm na linha #10`,
+    rowMinus: 'Carr. −',
+    rowPlus: 'Carr. +',
+    rowLabel: (r, total) => `Carr. ${r}/${total}`,
+    trackerOff: 'Marcador desligado',
+    hide: 'Ocultar',
+    track: 'Marcar',
+    currentRow: 'Carreira atual: ',
+    writtenHeading: 'Receita carreira por carreira (de baixo para cima)',
+    totalDc: (n) => `${n} pa no total`,
+    writtenSub: 'Clique em qualquer carreira abaixo para destacá-la no gráfico enquanto tece.',
+  },
+  de: {
+    studioAria: 'Filethäkel-Muster-Generator',
+    step1Start: '1. Starten mit',
+    modes: { text: 'Name / Text', image: 'Foto', template: 'Vorlagen' },
+    wordLabel: 'Wort oder Name (A–Z, 0–9, &, <3)',
+    openMargin: (sq) => `Offener Rand (${sq} Kästchen)`,
+    solidBorder: 'Fester Außenrahmen',
+    openLettersOnSolid: 'Offene Schrift auf festem Grund',
+    loadedPrefix: (name) => `Geladen: ${name} (klicken zum Ersetzen)`,
+    uploadPhoto: 'Foto, Silhouette oder Logo hochladen (PNG / JPG / WebP)',
+    chartWidth: 'Musterbreite',
+    squaresUnit: (n) => `${n} Kästchen`,
+    bwCutoff: 'Schwarz/Weiß-Schwellenwert',
+    invertOpenSolid: 'Offen / Gefüllt umkehren',
+    autoThreshold: 'Auto-Schwellenwert',
+    templates: {
+      heart: 'Filet-Herz',
+      star: 'Klassischer Stern',
+      rose: 'Deckchen-Rose',
+      home: 'HOME-Banner',
+    },
+    cols: 'Spalten',
+    rows: 'Reihen',
+    newBlank: 'Neu (leer)',
+    step2MeshBrush: '2. Netzart & Pinsel',
+    mesh3Title: '3-Stb Klassisch',
+    mesh3Sub: 'Lm 2×B + 1 · klar',
+    mesh4Title: '4-Stb Luftig',
+    mesh4Sub: 'Lm 3×B + 1 · spitzenhaft',
+    brushes: { toggle: 'Umschalten', solid: '■ Gefüllt', open: '□ Offen' },
+    invertTitle: 'Alle Kästchen umkehren',
+    invertBtn: 'Invertieren',
+    foundationChain: 'Anschlag-Luftmaschen',
+    gridSize: 'Rastergröße',
+    solidOpen: 'Gefüllt / Offen',
+    estThread: 'Ca. Garn Nr. 10',
+    downloadPng: 'Druckbares Muster-PNG herunterladen',
+    copyRows: 'Reihen-Anleitung kopieren',
+    downloadTxt: '.TXT herunterladen',
+    copiedNotice: 'Komplette Anleitung & Luftmaschenkette kopiert',
+    clipboardBlocked: 'Bei blockierter Zwischenablage bitte .TXT herunterladen',
+    chartHeading: 'Interaktives Filetmuster — Kästchen per Klick oder Ziehen bearbeiten',
+    chartSub: (wCm, hCm) =>
+      `Ungerade Reihen (Hinr. ←) rechts · Gerade Reihen (Rückr. →) links · ~${wCm} × ${hCm} cm mit Garn Nr. 10`,
+    rowMinus: 'Reihe −',
+    rowPlus: 'Reihe +',
+    rowLabel: (r, total) => `Reihe ${r}/${total}`,
+    trackerOff: 'Tracker aus',
+    hide: 'Ausblenden',
+    track: 'Verfolgen',
+    currentRow: 'Aktuelle Reihe: ',
+    writtenHeading: 'Schriftliche Reihenanleitung (von unten nach oben)',
+    totalDc: (n) => `${n} Stäbchen gesamt`,
+    writtenSub: 'Klicke unten auf eine Reihe, um sie beim Häkeln oben hervorzuheben.',
+  },
+  fr: {
+    studioAria: 'Générateur de grilles de crochet filet',
+    step1Start: '1. Commencer avec',
+    modes: { text: 'Nom / Texte', image: 'Photo', template: 'Modèles' },
+    wordLabel: 'Mot ou prénom (A–Z, 0–9, &, <3)',
+    openMargin: (sq) => `Marge ajourée (${sq} carrés)`,
+    solidBorder: 'Bordure extérieure pleine',
+    openLettersOnSolid: 'Lettres ajourées sur fond plein',
+    loadedPrefix: (name) => `Chargé : ${name} (cliquer pour remplacer)`,
+    uploadPhoto: 'Importer photo, silhouette ou logo (PNG / JPG / WebP)',
+    chartWidth: 'Largeur de la grille',
+    squaresUnit: (n) => `${n} carrés`,
+    bwCutoff: 'Seuil noir / blanc',
+    invertOpenSolid: 'Inverser ajouré / plein',
+    autoThreshold: 'Seuil auto',
+    templates: {
+      heart: 'Cœur Filet',
+      star: 'Étoile Classique',
+      rose: 'Rose Napperon',
+      home: 'Bannière HOME',
+    },
+    cols: 'Cols',
+    rows: 'Rangs',
+    newBlank: 'Nouveau vierge',
+    step2MeshBrush: '2. Type de résille & pinceau',
+    mesh3Title: '3-br Classique',
+    mesh3Sub: 'Ml 2×L + 1 · net',
+    mesh4Title: '4-br Dentelle',
+    mesh4Sub: 'Ml 3×L + 1 · aéré',
+    brushes: { toggle: 'Basculer', solid: '■ Plein', open: '□ Ajouré' },
+    invertTitle: 'Inverser tous les carrés',
+    invertBtn: 'Inverser',
+    foundationChain: 'Chaînette de base',
+    gridSize: 'Taille de grille',
+    solidOpen: 'Plein / Ajouré',
+    estThread: 'Fil n°10 est.',
+    downloadPng: 'Télécharger la grille PNG imprimable',
+    copyRows: 'Copier les rangs écrits',
+    downloadTxt: 'Télécharger .TXT',
+    copiedNotice: 'Modèle complet et chaînette de base copiés',
+    clipboardBlocked: 'Utilisez Télécharger .TXT si le presse-papiers est bloqué',
+    chartHeading: 'Grille filet interactive — cliquez ou glissez pour modifier',
+    chartSub: (wCm, hCm) =>
+      `Rangs impairs (end. ←) à droite · Rangs pairs (env. →) à gauche · ~${wCm} × ${hCm} cm en fil n°10`,
+    rowMinus: 'Rang −',
+    rowPlus: 'Rang +',
+    rowLabel: (r, total) => `Rang ${r}/${total}`,
+    trackerOff: 'Suivi désactivé',
+    hide: 'Masquer',
+    track: 'Suivre',
+    currentRow: 'Rang actuel : ',
+    writtenHeading: 'Instructions rang par rang (de bas en haut)',
+    totalDc: (n) => `${n} brides au total`,
+    writtenSub: 'Cliquez sur un rang ci-dessous pour le surligner sur la grille pendant le crochet.',
+  },
+};
 
 type LoadedImage = {
   width: number;
@@ -189,7 +628,8 @@ function renderFiletCanvas(
   }
 }
 
-export function FiletCrochetStudio() {
+export function FiletCrochetStudio({ locale = 'en' }: { locale?: Locale }) {
+  const copy = FILET_COPY[locale];
   const [mode, setMode] = useState<CreationMode>('text');
   const [meshType, setMeshType] = useState<FiletMeshType>('3dc');
   const [brush, setBrush] = useState<BrushMode>('toggle');
@@ -395,10 +835,10 @@ export function FiletCrochetStudio() {
     const txt = buildFiletPatternTxt(grid, meshType);
     try {
       await navigator.clipboard.writeText(txt);
-      setCopiedNotice('Copied full pattern & foundation chain');
+      setCopiedNotice(copy.copiedNotice);
       setTimeout(() => setCopiedNotice(null), 2200);
     } catch {
-      setCopiedNotice('Use Download TXT if clipboard is blocked');
+      setCopiedNotice(copy.clipboardBlocked);
     }
   }
 
@@ -414,20 +854,20 @@ export function FiletCrochetStudio() {
     <section
       id="tool"
       className="grid gap-6 lg:grid-cols-[340px_1fr] lg:items-start"
-      aria-label="Filet crochet pattern maker"
+      aria-label={copy.studioAria}
     >
       {/* Left control rail */}
       <div className="flex flex-col gap-4 rounded-2xl border border-st-line bg-st-surface p-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-            1. Start from
+            {copy.step1Start}
           </p>
           <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-st-sunken p-1">
             {(
               [
-                ['text', 'Name / Text'],
-                ['image', 'Photo'],
-                ['template', 'Templates'],
+                ['text', copy.modes.text],
+                ['image', copy.modes.image],
+                ['template', copy.modes.template],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -458,7 +898,7 @@ export function FiletCrochetStudio() {
         {mode === 'text' && (
           <div className="flex flex-col gap-3 rounded-xl border border-st-line bg-st-sunken/60 p-3.5">
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-st-ink">
-              Word or name (A–Z, 0–9, &amp;, &lt;3)
+              {copy.wordLabel}
               <input
                 type="text"
                 maxLength={14}
@@ -488,7 +928,7 @@ export function FiletCrochetStudio() {
               ))}
             </div>
             <label className="flex items-center justify-between text-xs text-st-ink-2">
-              <span>Open margin ({textPadding} sq)</span>
+              <span>{copy.openMargin(textPadding)}</span>
               <input
                 type="range"
                 min={1}
@@ -513,7 +953,7 @@ export function FiletCrochetStudio() {
                     applyTextGrid({ frame: checked });
                   }}
                 />
-                Solid outer border
+                {copy.solidBorder}
               </label>
               <label className="flex items-center gap-1.5">
                 <input
@@ -525,7 +965,7 @@ export function FiletCrochetStudio() {
                     applyTextGrid({ invert: checked });
                   }}
                 />
-                Open letters on solid
+                {copy.openLettersOnSolid}
               </label>
             </div>
           </div>
@@ -546,13 +986,13 @@ export function FiletCrochetStudio() {
               className="rounded-xl border border-dashed border-st-accent/60 bg-st-surface px-3 py-3 text-center text-xs font-semibold text-st-accent-text hover:bg-st-accent-tint"
             >
               {loadedImage
-                ? `Loaded: ${loadedImage.name} (click to replace)`
-                : 'Upload photo, silhouette, or logo (PNG / JPG / WebP)'}
+                ? copy.loadedPrefix(loadedImage.name)
+                : copy.uploadPhoto}
             </button>
             <label className="flex flex-col gap-1 text-xs text-st-ink-2">
               <span className="flex justify-between font-medium">
-                <span>Chart width</span>
-                <span className="font-mono text-st-ink">{imageCols} squares</span>
+                <span>{copy.chartWidth}</span>
+                <span className="font-mono text-st-ink">{copy.squaresUnit(imageCols)}</span>
               </span>
               <input
                 type="range"
@@ -569,7 +1009,7 @@ export function FiletCrochetStudio() {
             </label>
             <label className="flex flex-col gap-1 text-xs text-st-ink-2">
               <span className="flex justify-between font-medium">
-                <span>Black / white cutoff</span>
+                <span>{copy.bwCutoff}</span>
                 <span className="font-mono text-st-ink">{threshold}</span>
               </span>
               <input
@@ -596,7 +1036,7 @@ export function FiletCrochetStudio() {
                     applyImageGrid({ invert: checked });
                   }}
                 />
-                Invert open / solid
+                {copy.invertOpenSolid}
               </label>
               {loadedImage && (
                 <button
@@ -608,7 +1048,7 @@ export function FiletCrochetStudio() {
                   }}
                   className="rounded-md border border-st-line bg-st-surface px-2 py-1 text-[11px] font-semibold text-st-ink hover:border-st-accent"
                 >
-                  Auto threshold
+                  {copy.autoThreshold}
                 </button>
               )}
             </div>
@@ -620,10 +1060,10 @@ export function FiletCrochetStudio() {
             <div className="grid grid-cols-2 gap-1.5">
               {(
                 [
-                  ['heart', 'Filet Heart'],
-                  ['star', 'Classic Star'],
-                  ['rose', 'Doily Rose'],
-                  ['home', 'HOME Banner'],
+                  ['heart', copy.templates.heart],
+                  ['star', copy.templates.star],
+                  ['rose', copy.templates.rose],
+                  ['home', copy.templates.home],
                 ] as const
               ).map(([id, label]) => (
                 <button
@@ -645,7 +1085,7 @@ export function FiletCrochetStudio() {
             </div>
             <div className="flex items-end gap-2 border-t border-st-line pt-2.5">
               <label className="flex flex-1 flex-col gap-1 text-[11px] text-st-ink-2">
-                Cols
+                {copy.cols}
                 <input
                   type="number"
                   min={8}
@@ -656,7 +1096,7 @@ export function FiletCrochetStudio() {
                 />
               </label>
               <label className="flex flex-1 flex-col gap-1 text-[11px] text-st-ink-2">
-                Rows
+                {copy.rows}
                 <input
                   type="number"
                   min={8}
@@ -674,7 +1114,7 @@ export function FiletCrochetStudio() {
                 }}
                 className="rounded-lg bg-st-invert px-3 py-1.5 text-xs font-semibold text-st-on-invert"
               >
-                New blank
+                {copy.newBlank}
               </button>
             </div>
           </div>
@@ -683,7 +1123,7 @@ export function FiletCrochetStudio() {
         {/* Mesh type */}
         <div className="border-t border-st-line pt-3">
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-            2. Mesh style &amp; brush
+            {copy.step2MeshBrush}
           </p>
           <div className="mt-2 grid grid-cols-2 gap-1.5">
             <button
@@ -695,8 +1135,8 @@ export function FiletCrochetStudio() {
                   : 'border-st-line bg-st-surface text-st-ink-2'
               }`}
             >
-              <span className="block font-semibold">3-dc Classic</span>
-              <span className="text-[11px] opacity-80">Ch 2×W + 1 · crisp</span>
+              <span className="block font-semibold">{copy.mesh3Title}</span>
+              <span className="text-[11px] opacity-80">{copy.mesh3Sub}</span>
             </button>
             <button
               type="button"
@@ -707,17 +1147,17 @@ export function FiletCrochetStudio() {
                   : 'border-st-line bg-st-surface text-st-ink-2'
               }`}
             >
-              <span className="block font-semibold">4-dc Airy Lace</span>
-              <span className="text-[11px] opacity-80">Ch 3×W + 1 · lacy</span>
+              <span className="block font-semibold">{copy.mesh4Title}</span>
+              <span className="text-[11px] opacity-80">{copy.mesh4Sub}</span>
             </button>
           </div>
 
           <div className="mt-2.5 flex items-center gap-1.5">
             {(
               [
-                ['toggle', 'Toggle'],
-                ['solid', '■ Solid'],
-                ['open', '□ Open'],
+                ['toggle', copy.brushes.toggle],
+                ['solid', copy.brushes.solid],
+                ['open', copy.brushes.open],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -736,10 +1176,10 @@ export function FiletCrochetStudio() {
             <button
               type="button"
               onClick={invertCurrentGrid}
-              title="Invert all squares"
+              title={copy.invertTitle}
               className="rounded-lg border border-st-line bg-st-surface px-2.5 py-1.5 text-xs font-semibold text-st-ink-2 hover:text-st-ink"
             >
-              Invert
+              {copy.invertBtn}
             </button>
           </div>
         </div>
@@ -747,25 +1187,25 @@ export function FiletCrochetStudio() {
         {/* Live foundation chain & yarn stats */}
         <div className="grid grid-cols-2 gap-2 border-t border-st-line pt-3 text-xs">
           <div className="rounded-xl bg-st-sunken p-2.5">
-            <p className="text-[11px] text-st-ink-3">Foundation chain</p>
+            <p className="text-[11px] text-st-ink-3">{copy.foundationChain}</p>
             <p className="mt-0.5 font-mono text-base font-bold text-st-ink">
               Ch {stats.foundationChain}
             </p>
           </div>
           <div className="rounded-xl bg-st-sunken p-2.5">
-            <p className="text-[11px] text-st-ink-3">Grid size</p>
+            <p className="text-[11px] text-st-ink-3">{copy.gridSize}</p>
             <p className="mt-0.5 font-mono text-base font-bold text-st-ink">
               {stats.width} × {stats.height}
             </p>
           </div>
           <div className="rounded-xl bg-st-sunken p-2.5">
-            <p className="text-[11px] text-st-ink-3">Solid / Open</p>
+            <p className="text-[11px] text-st-ink-3">{copy.solidOpen}</p>
             <p className="mt-0.5 font-mono text-sm font-semibold text-st-ink">
               {stats.solidBlocks} ■ / {stats.openMeshes} □
             </p>
           </div>
           <div className="rounded-xl bg-st-sunken p-2.5">
-            <p className="text-[11px] text-st-ink-3">Est. #10 thread</p>
+            <p className="text-[11px] text-st-ink-3">{copy.estThread}</p>
             <p className="mt-0.5 font-mono text-sm font-semibold text-st-ink">
               ~{stats.estimatedThreadMeters} m
             </p>
@@ -779,7 +1219,7 @@ export function FiletCrochetStudio() {
             onClick={handleDownloadPng}
             className="w-full rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
-            Download Printable Chart PNG
+            {copy.downloadPng}
           </button>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -787,14 +1227,14 @@ export function FiletCrochetStudio() {
               onClick={handleCopyRows}
               className="rounded-xl border border-st-line bg-st-surface px-3 py-2 text-xs font-semibold text-st-ink hover:border-st-accent"
             >
-              Copy Written Rows
+              {copy.copyRows}
             </button>
             <button
               type="button"
               onClick={handleDownloadTxt}
               className="rounded-xl border border-st-line bg-st-surface px-3 py-2 text-xs font-semibold text-st-ink hover:border-st-accent"
             >
-              Download .TXT
+              {copy.downloadTxt}
             </button>
           </div>
           {copiedNotice && (
@@ -809,11 +1249,10 @@ export function FiletCrochetStudio() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-sm font-semibold text-st-ink">
-                Interactive filet chart — click or drag any square to edit
+                {copy.chartHeading}
               </p>
               <p className="text-xs text-st-ink-3">
-                Odd rows (RS ←) numbered on right · Even rows (WS →) numbered on left · ~
-                {stats.estimatedWidthCm} × {stats.estimatedHeightCm} cm in #10 thread
+                {copy.chartSub(stats.estimatedWidthCm, stats.estimatedHeightCm)}
               </p>
             </div>
             <div className="flex items-center gap-1.5">
@@ -824,10 +1263,10 @@ export function FiletCrochetStudio() {
                 }
                 className="rounded-lg border border-st-line px-2.5 py-1 text-xs font-semibold text-st-ink hover:border-st-accent"
               >
-                Row −
+                {copy.rowMinus}
               </button>
               <span className="min-w-[82px] text-center font-mono text-xs font-semibold text-st-accent-text">
-                {effectiveActiveRow ? `Row ${effectiveActiveRow}/${grid.height}` : 'Tracker off'}
+                {effectiveActiveRow ? copy.rowLabel(effectiveActiveRow, grid.height) : copy.trackerOff}
               </span>
               <button
                 type="button"
@@ -838,14 +1277,14 @@ export function FiletCrochetStudio() {
                 }
                 className="rounded-lg border border-st-line px-2.5 py-1 text-xs font-semibold text-st-ink hover:border-st-accent"
               >
-                Row +
+                {copy.rowPlus}
               </button>
               <button
                 type="button"
                 onClick={() => setActiveRowNum((r) => (r === null ? 1 : null))}
                 className="rounded-lg border border-st-line px-2 py-1 text-xs text-st-ink-2 hover:text-st-ink"
               >
-                {effectiveActiveRow ? 'Hide' : 'Track'}
+                {effectiveActiveRow ? copy.hide : copy.track}
               </button>
             </div>
           </div>
@@ -864,7 +1303,7 @@ export function FiletCrochetStudio() {
 
           {effectiveActiveRow !== null && writtenRows[effectiveActiveRow - 1] && (
             <div className="mt-3 rounded-xl border border-st-accent/30 bg-st-accent-tint/60 px-3.5 py-2.5 font-mono text-xs text-st-ink">
-              <span className="font-bold text-st-accent-text">Current row: </span>
+              <span className="font-bold text-st-accent-text">{copy.currentRow}</span>
               {writtenRows[effectiveActiveRow - 1]}
             </div>
           )}
@@ -874,14 +1313,14 @@ export function FiletCrochetStudio() {
         <div className="rounded-2xl border border-st-line bg-st-surface p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-bold text-st-ink">
-              Written row-by-row instructions (bottom-up)
+              {copy.writtenHeading}
             </h2>
             <span className="font-mono text-xs text-st-ink-3">
-              {stats.totalDoubleCrochets} total dc
+              {copy.totalDc(stats.totalDoubleCrochets)}
             </span>
           </div>
           <p className="mt-1 text-xs text-st-ink-2">
-            Click any row below to highlight it on the chart above while crocheting.
+            {copy.writtenSub}
           </p>
           <div className="mt-3 max-h-64 overflow-y-auto rounded-xl border border-st-line bg-st-sunken/60 p-2 font-mono text-xs">
             {writtenRows.map((line, i) => {

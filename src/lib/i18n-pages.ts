@@ -1,6 +1,8 @@
 import type { FaqItem, InfoCard } from '@/components/PixelLanding';
 import type { LocalizedRoute, NonDefaultLocale } from '@/lib/i18n';
 import type { HowTo } from '@/lib/structured-data';
+import { DE_MC_NOTE, DE_PAGES, DE_PRIVACY_NOTE } from '@/lib/i18n-pages-de';
+import { FR_MC_NOTE, FR_PAGES, FR_PRIVACY_NOTE } from '@/lib/i18n-pages-fr';
 
 export type LocalizedPageSpec = {
   seoTitle: string;
@@ -27,6 +29,8 @@ const PRIVACY_NOTE: Record<NonDefaultLocale, string> = {
   es: 'Todas las imágenes se procesan localmente en tu navegador: cero subidas, cero registro y sin marcas de agua.',
   'pt-BR':
     'Todas as imagens são processadas localmente no seu navegador: zero uploads, sem cadastro e sem marca d’água.',
+  de: DE_PRIVACY_NOTE,
+  fr: FR_PRIVACY_NOTE,
 };
 
 const MC_NOTE: Record<NonDefaultLocale, string> = {
@@ -35,6 +39,8 @@ const MC_NOTE: Record<NonDefaultLocale, string> = {
   es: 'Procesamiento 100% local en tu navegador. Herramienta independiente no afiliada a Mojang ni Microsoft.',
   'pt-BR':
     'Processamento 100% local no navegador. Ferramenta independente sem vínculo com a Mojang ou Microsoft.',
+  de: DE_MC_NOTE,
+  fr: FR_MC_NOTE,
 };
 
 const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
@@ -3024,6 +3030,8 @@ export const I18N_PAGE_SPECS: Record<
   ko: KO_PAGES,
   es: ES_PAGES,
   'pt-BR': PT_BR_PAGES,
+  de: DE_PAGES,
+  fr: FR_PAGES,
 };
 
 export function getLocalizedPageSpec(

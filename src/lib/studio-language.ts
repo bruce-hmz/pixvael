@@ -8,6 +8,8 @@ const FAILURE: Record<Locale, string> = {
   ko: '언어를 변경하지 못했습니다. 작업은 그대로 유지됩니다. 이미지 로딩을 기다리거나 더 작은 이미지를 사용하세요.',
   es: 'No se pudo cambiar el idioma. Tu trabajo sigue aquí. Espera a que cargue la imagen o prueba una más pequeña.',
   'pt-BR': 'Não foi possível mudar o idioma. Seu trabalho continua aqui. Aguarde o carregamento ou tente uma imagem menor.',
+  de: 'Sprache konnte nicht gewechselt werden. Deine Arbeit bleibt erhalten. Warte kurz oder nutze ein kleineres Bild.',
+  fr: 'Impossible de changer de langue. Votre travail est conservé. Patientez ou essayez une image plus petite.',
 };
 
 export type StudioTransfer = {

@@ -34,13 +34,15 @@ describe('i18n path and hreflang helpers', () => {
     assert.deepEqual(stripLocaleFromPath(null), { locale: 'en', basePath: '/' });
   });
 
-  test('buildHreflangAlternates emits 6 bidirectional URLs without trailing slashes', () => {
+  test('buildHreflangAlternates emits 8 bidirectional URLs without trailing slashes', () => {
     const homeAlt = buildHreflangAlternates('');
-    assert.deepEqual(Object.keys(homeAlt).sort(), ['en', 'es', 'ja', 'ko', 'pt-BR', 'x-default']);
+    assert.deepEqual(Object.keys(homeAlt).sort(), ['de', 'en', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'x-default']);
     assert.equal(homeAlt.en, 'https://pixvael.com');
     assert.equal(homeAlt['x-default'], 'https://pixvael.com');
     assert.equal(homeAlt.ja, 'https://pixvael.com/ja');
     assert.equal(homeAlt['pt-BR'], 'https://pixvael.com/pt-BR');
+    assert.equal(homeAlt.de, 'https://pixvael.com/de');
+    assert.equal(homeAlt.fr, 'https://pixvael.com/fr');
 
     const editorAlt = buildHreflangAlternates('/pixel-art-editor');
     assert.equal(editorAlt.en, 'https://pixvael.com/pixel-art-editor');
@@ -58,7 +60,7 @@ describe('i18n path and hreflang helpers', () => {
   });
 });
 
-describe('36 native localized page specs', () => {
+describe('native localized page specs across all non-English locales', () => {
   test('every non-English locale x route spec has complete native copy', () => {
     for (const locale of NON_DEFAULT_LOCALES) {
       for (const route of LOCALIZED_ROUTES) {

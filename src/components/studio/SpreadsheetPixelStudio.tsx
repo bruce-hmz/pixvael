@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Locale } from '@/lib/i18n';
 import {
   extractDominantColors,
   mapRgbaToPatternGrid,
@@ -14,6 +15,271 @@ import {
 } from '@/lib/xlsx-pixel-art';
 
 type SampleId = 'apple' | 'rocket' | 'smiley';
+
+type SpreadsheetCopy = {
+  studioAria: string;
+  step1Source: string;
+  uploadBtn: (name: string) => string;
+  samples: Record<SampleId, string>;
+  step2GridColors: string;
+  colUnit: (n: number) => string;
+  columnsWide: string;
+  cellsUnit: (w: number, h: number) => string;
+  paletteColors: string;
+  colorsUnit: (n: number) => string;
+  step3Workbook: string;
+  cbnTitle: string;
+  cbnDesc: string;
+  coloredTitle: string;
+  coloredDesc: string;
+  hideNumbers: string;
+  showNumbers: string;
+  downloadXlsx: string;
+  downloadPng: string;
+  copyCsv: string;
+  noticeCbn: string;
+  noticeColored: string;
+  noticeCsv: string;
+  previewTitle: (w: number, h: number, filled: number) => string;
+  previewSub: string;
+  colorKeyTitle: (n: number) => string;
+  eraserBtn: string;
+  cellsCount: (n: number) => string;
+};
+
+const SPREADSHEET_COPY: Record<Locale, SpreadsheetCopy> = {
+  en: {
+    studioAria: 'Spreadsheet pixel art generator',
+    step1Source: '1. Image or starter template',
+    uploadBtn: (name) => `Upload PNG / JPG / WebP (${name})`,
+    samples: { apple: 'Apple', rocket: 'Rocket', smiley: 'Smiley' },
+    step2GridColors: '2. Grid size & color limit',
+    colUnit: (n) => `${n} col`,
+    columnsWide: 'Columns wide',
+    cellsUnit: (w, h) => `${w} × ${h} cells`,
+    paletteColors: 'Palette colors',
+    colorsUnit: (n) => `${n} colors`,
+    step3Workbook: '3. Workbook mode (.xlsx)',
+    cbnTitle: 'Color-by-Number Workbook (Classroom Ready)',
+    cbnDesc:
+      'Includes real Excel & Google Sheets conditional formatting rules + Blank Student Grid + Color Key.',
+    coloredTitle: 'Direct Colored Pixel Art',
+    coloredDesc:
+      'Pre-colored square spreadsheet cells + Color Key tab with hex codes and cell counts.',
+    hideNumbers: 'Hide numbers once colored (Mystery Reveal)',
+    showNumbers: 'Show color numbers in preview below',
+    downloadXlsx: 'Download .XLSX (Excel & Google Sheets)',
+    downloadPng: 'Download PNG',
+    copyCsv: 'Copy Number CSV',
+    noticeCbn: 'Downloaded .xlsx with 3 tabs (Color by Number, Blank Student Grid, Color Key)',
+    noticeColored: 'Downloaded .xlsx with Pixel Art + Color Key tabs',
+    noticeCsv: 'Copied numbered grid CSV — paste directly into Excel or Google Sheets',
+    previewTitle: (w, h, filled) => `Live spreadsheet preview (${w} × ${h} · ${filled} filled cells)`,
+    previewSub:
+      'Pick a numbered swatch below and click or drag cells to clean up edges before exporting `.xlsx`.',
+    colorKeyTitle: (n) => `Color Key & Conditional Formatting Rules (${n} colors)`,
+    eraserBtn: 'Eraser (Blank cell)',
+    cellsCount: (n) => `${n} cells`,
+  },
+  ja: {
+    studioAria: 'スプレッドシート ドット絵ジェネレーター',
+    step1Source: '1. 画像またはサンプルを選ぶ',
+    uploadBtn: (name) => `PNG / JPG / WebP をアップロード (${name})`,
+    samples: { apple: 'りんご', rocket: 'ロケット', smiley: 'スマイル' },
+    step2GridColors: '2. グリッドサイズと色数',
+    colUnit: (n) => `${n} 列`,
+    columnsWide: '横の列数',
+    cellsUnit: (w, h) => `${w} × ${h} セル`,
+    paletteColors: 'パレット色数',
+    colorsUnit: (n) => `${n} 色`,
+    step3Workbook: '3. ワークブック形式 (.xlsx)',
+    cbnTitle: '番号で塗り絵ワークブック（授業・教材向け）',
+    cbnDesc:
+      'Excel / Google スプレッドシートの条件付き書式ルール + 生徒用白紙シート + 色見本タブ付き。',
+    coloredTitle: 'カラー塗りつぶし済みドット絵',
+    coloredDesc:
+      '正方形セルに色を塗りつぶし済み + 16進カラーコードとセル数一覧タブ付き。',
+    hideNumbers: '色入力後に番号を隠す（ミステリーピクセル）',
+    showNumbers: '下のプレビューに色番号を表示',
+    downloadXlsx: '.XLSX をダウンロード（Excel / Google Sheets）',
+    downloadPng: 'PNG を保存',
+    copyCsv: '番号 CSV をコピー',
+    noticeCbn: '3タブ構成の .xlsx を保存しました（塗り絵・生徒用・色見本）',
+    noticeColored: 'ドット絵＋色見本タブの .xlsx を保存しました',
+    noticeCsv: '番号グリッド CSV をコピーしました — Excel や Google Sheets に直接貼り付け可能',
+    previewTitle: (w, h, filled) => `スプレッドシート プレビュー (${w} × ${h} · 塗りセル ${filled})`,
+    previewSub:
+      '下の番号スウォッチを選んでセルをクリック・ドラッグすると、.xlsx 出力前に端を整えられます。',
+    colorKeyTitle: (n) => `色見本・条件付き書式ルール（${n} 色）`,
+    eraserBtn: '消しゴム（空白セル）',
+    cellsCount: (n) => `${n} セル`,
+  },
+  ko: {
+    studioAria: '스프레드시트 픽셀 아트 생성기',
+    step1Source: '1. 이미지 또는 샘플 선택',
+    uploadBtn: (name) => `PNG / JPG / WebP 업로드 (${name})`,
+    samples: { apple: '사과', rocket: '로켓', smiley: '스마일' },
+    step2GridColors: '2. 격자 크기 및 색상 수',
+    colUnit: (n) => `${n}열`,
+    columnsWide: '가로 열 수',
+    cellsUnit: (w, h) => `${w} × ${h} 셀`,
+    paletteColors: '팔레트 색상 수',
+    colorsUnit: (n) => `${n}색`,
+    step3Workbook: '3. 통합 문서 모드 (.xlsx)',
+    cbnTitle: '숫자 색칠 통합 문서 (수업용)',
+    cbnDesc:
+      '실제 Excel 및 Google Sheets 조건부 서식 규칙 + 학생용 빈 시트 + 색상표 탭 포함.',
+    coloredTitle: '색상 채워진 픽셀 아트',
+    coloredDesc:
+      '정사각형 셀에 색상이 채워진 시트 + HEX 코드 및 셀 개수 색상표 탭 제공.',
+    hideNumbers: '색칠 후 숫자 숨기기 (미스터리 리빌)',
+    showNumbers: '아래 미리보기에 색상 번호 표시',
+    downloadXlsx: '.XLSX 다운로드 (Excel & Google Sheets)',
+    downloadPng: 'PNG 다운로드',
+    copyCsv: '숫자 CSV 복사',
+    noticeCbn: '3개 탭이 포함된 .xlsx 다운로드 완료 (숫자 색칠, 학생용, 색상표)',
+    noticeColored: '픽셀 아트 + 색상표 탭 .xlsx 다운로드 완료',
+    noticeCsv: '숫자 격자 CSV 복사됨 — Excel 또는 Google Sheets에 바로 붙여넣기',
+    previewTitle: (w, h, filled) => `실시간 스프레드시트 미리보기 (${w} × ${h} · 채워진 셀 ${filled})`,
+    previewSub:
+      '아래 번호 색상을 선택하고 셀을 클릭하거나 드래그해 .xlsx 내보내기 전에 다듬으세요.',
+    colorKeyTitle: (n) => `색상표 및 조건부 서식 규칙 (${n}색)`,
+    eraserBtn: '지우개 (빈 셀)',
+    cellsCount: (n) => `${n}셀`,
+  },
+  es: {
+    studioAria: 'Generador de pixel art en hojas de cálculo',
+    step1Source: '1. Imagen o plantilla inicial',
+    uploadBtn: (name) => `Subir PNG / JPG / WebP (${name})`,
+    samples: { apple: 'Manzana', rocket: 'Cohete', smiley: 'Carita' },
+    step2GridColors: '2. Tamaño de cuadrícula y colores',
+    colUnit: (n) => `${n} col`,
+    columnsWide: 'Columnas de ancho',
+    cellsUnit: (w, h) => `${w} × ${h} celdas`,
+    paletteColors: 'Colores de paleta',
+    colorsUnit: (n) => `${n} colores`,
+    step3Workbook: '3. Modo de libro (.xlsx)',
+    cbnTitle: 'Libro Colorear por Números (Listo para clase)',
+    cbnDesc:
+      'Incluye reglas reales de formato condicional para Excel y Google Sheets + Hoja en blanco + Clave de color.',
+    coloredTitle: 'Pixel Art Coloreado Directo',
+    coloredDesc:
+      'Celdas cuadradas ya coloreadas + pestaña Clave de color con códigos hex y conteos.',
+    hideNumbers: 'Ocultar números al colorear (Efecto misterio)',
+    showNumbers: 'Mostrar números de color en la vista previa',
+    downloadXlsx: 'Descargar .XLSX (Excel y Google Sheets)',
+    downloadPng: 'Descargar PNG',
+    copyCsv: 'Copiar CSV numérico',
+    noticeCbn: 'Descargado .xlsx con 3 pestañas (Colorear por números, Hoja alumno, Clave)',
+    noticeColored: 'Descargado .xlsx con pestañas Pixel Art + Clave de color',
+    noticeCsv: 'CSV numérico copiado — pégalo directo en Excel o Google Sheets',
+    previewTitle: (w, h, filled) => `Vista previa de hoja (${w} × ${h} · ${filled} celdas)`,
+    previewSub:
+      'Elige un color numerado abajo y haz clic o arrastra para limpiar bordes antes de exportar .xlsx.',
+    colorKeyTitle: (n) => `Clave de color y formato condicional (${n} colores)`,
+    eraserBtn: 'Borrador (Celda vacía)',
+    cellsCount: (n) => `${n} celdas`,
+  },
+  'pt-BR': {
+    studioAria: 'Gerador de pixel art em planilhas',
+    step1Source: '1. Imagem ou modelo inicial',
+    uploadBtn: (name) => `Enviar PNG / JPG / WebP (${name})`,
+    samples: { apple: 'Maçã', rocket: 'Foguete', smiley: 'Sorriso' },
+    step2GridColors: '2. Tamanho da grade e cores',
+    colUnit: (n) => `${n} col`,
+    columnsWide: 'Colunas de largura',
+    cellsUnit: (w, h) => `${w} × ${h} células`,
+    paletteColors: 'Cores da paleta',
+    colorsUnit: (n) => `${n} cores`,
+    step3Workbook: '3. Modo de planilha (.xlsx)',
+    cbnTitle: 'Planilha Colorir por Números (Pronta para aula)',
+    cbnDesc:
+      'Inclui regras reais de formatação condicional no Excel e Google Sheets + Grade em branco + Legenda.',
+    coloredTitle: 'Pixel Art Colorido Direto',
+    coloredDesc:
+      'Células quadradas já preenchidas + aba de Legenda com códigos hex e contagem.',
+    hideNumbers: 'Ocultar números ao colorir (Revelação)',
+    showNumbers: 'Mostrar números das cores na prévia',
+    downloadXlsx: 'Baixar .XLSX (Excel e Google Sheets)',
+    downloadPng: 'Baixar PNG',
+    copyCsv: 'Copiar CSV numérico',
+    noticeCbn: 'Baixado .xlsx com 3 abas (Colorir por número, Grade aluno, Legenda)',
+    noticeColored: 'Baixado .xlsx com abas Pixel Art + Legenda',
+    noticeCsv: 'CSV numérico copiado — cole direto no Excel ou Google Sheets',
+    previewTitle: (w, h, filled) => `Prévia da planilha (${w} × ${h} · ${filled} células)`,
+    previewSub:
+      'Escolha uma cor numerada abaixo e clique ou arraste para ajustar as bordas antes de exportar .xlsx.',
+    colorKeyTitle: (n) => `Legenda de cores e formatação condicional (${n} cores)`,
+    eraserBtn: 'Borracha (Célula vazia)',
+    cellsCount: (n) => `${n} células`,
+  },
+  de: {
+    studioAria: 'Tabellenkalkulations-Pixel-Art-Generator',
+    step1Source: '1. Bild oder Startvorlage',
+    uploadBtn: (name) => `PNG / JPG / WebP hochladen (${name})`,
+    samples: { apple: 'Apfel', rocket: 'Rakete', smiley: 'Smiley' },
+    step2GridColors: '2. Rastergröße & Farbanzahl',
+    colUnit: (n) => `${n} Sp.`,
+    columnsWide: 'Spaltenbreite',
+    cellsUnit: (w, h) => `${w} × ${h} Zellen`,
+    paletteColors: 'Palettenfarben',
+    colorsUnit: (n) => `${n} Farben`,
+    step3Workbook: '3. Arbeitsmappen-Modus (.xlsx)',
+    cbnTitle: 'Malen-nach-Zahlen-Mappe (Unterrichtsfertig)',
+    cbnDesc:
+      'Enthält echte Excel- & Google-Sheets-Regeln zur bedingten Formatierung + Leeres Schülerraster + Farbschlüssel.',
+    coloredTitle: 'Direkt gefärbte Pixel-Art',
+    coloredDesc:
+      'Vorab eingefärbte quadratische Zellen + Farbschlüssel-Tab mit Hex-Codes und Zellanzahl.',
+    hideNumbers: 'Zahlen nach dem Ausmalen ausblenden (Mystery Reveal)',
+    showNumbers: 'Farbnummern in der Vorschau unten anzeigen',
+    downloadXlsx: '.XLSX herunterladen (Excel & Google Sheets)',
+    downloadPng: 'PNG herunterladen',
+    copyCsv: 'Zahlen-CSV kopieren',
+    noticeCbn: '.xlsx mit 3 Tabs heruntergeladen (Malen nach Zahlen, Schülerraster, Farbschlüssel)',
+    noticeColored: '.xlsx mit Pixel-Art- & Farbschlüssel-Tab heruntergeladen',
+    noticeCsv: 'Zahlenraster-CSV kopiert — direkt in Excel oder Google Sheets einfügen',
+    previewTitle: (w, h, filled) => `Live-Tabellenvorschau (${w} × ${h} · ${filled} gefüllte Zellen)`,
+    previewSub:
+      'Wähle unten eine nummerierte Farbe und klicke oder ziehe über Zellen, um Ränder vor dem .xlsx-Export zu glätten.',
+    colorKeyTitle: (n) => `Farbschlüssel & Bedingte Formatierung (${n} Farben)`,
+    eraserBtn: 'Radierer (Leere Zelle)',
+    cellsCount: (n) => `${n} Zellen`,
+  },
+  fr: {
+    studioAria: 'Générateur de pixel art pour tableur',
+    step1Source: '1. Image ou modèle de départ',
+    uploadBtn: (name) => `Importer PNG / JPG / WebP (${name})`,
+    samples: { apple: 'Pomme', rocket: 'Fusée', smiley: 'Smiley' },
+    step2GridColors: '2. Taille de grille & couleurs',
+    colUnit: (n) => `${n} col`,
+    columnsWide: 'Colonnes en largeur',
+    cellsUnit: (w, h) => `${w} × ${h} cellules`,
+    paletteColors: 'Couleurs de palette',
+    colorsUnit: (n) => `${n} couleurs`,
+    step3Workbook: '3. Mode de classeur (.xlsx)',
+    cbnTitle: 'Classeur Coloriage par Numéros (Prêt pour la classe)',
+    cbnDesc:
+      'Inclut de vraies règles de mise en forme conditionnelle Excel & Google Sheets + Grille élève vierge + Légende.',
+    coloredTitle: 'Pixel Art Coloré Direct',
+    coloredDesc:
+      'Cellules carrées pré-colorées + onglet Légende avec codes hex et décompte.',
+    hideNumbers: 'Masquer les numéros une fois colorié (Révélation)',
+    showNumbers: 'Afficher les numéros dans l’aperçu ci-dessous',
+    downloadXlsx: 'Télécharger .XLSX (Excel & Google Sheets)',
+    downloadPng: 'Télécharger PNG',
+    copyCsv: 'Copier CSV numérique',
+    noticeCbn: '.xlsx téléchargé avec 3 onglets (Coloriage, Grille élève, Légende)',
+    noticeColored: '.xlsx téléchargé avec onglets Pixel Art + Légende',
+    noticeCsv: 'CSV numérique copié — collez directement dans Excel ou Google Sheets',
+    previewTitle: (w, h, filled) => `Aperçu tableur en direct (${w} × ${h} · ${filled} cellules)`,
+    previewSub:
+      'Choisissez une nuance numérotée ci-dessous et cliquez ou glissez pour affiner avant d’exporter en .xlsx.',
+    colorKeyTitle: (n) => `Légende des couleurs & mise en forme (${n} couleurs)`,
+    eraserBtn: 'Gomme (Cellule vide)',
+    cellsCount: (n) => `${n} cellules`,
+  },
+};
 
 type SourceImage = {
   width: number;
@@ -263,7 +529,8 @@ function drawSpreadsheetCanvas(
   }
 }
 
-export function SpreadsheetPixelStudio() {
+export function SpreadsheetPixelStudio({ locale = 'en' }: { locale?: Locale }) {
+  const copy = SPREADSHEET_COPY[locale];
   const [sampleId, setSampleId] = useState<SampleId>('apple');
   const [source, setSource] = useState<SourceImage>(() => buildClassroomSample('apple'));
   const [gridCols, setGridCols] = useState(28);
@@ -435,18 +702,18 @@ export function SpreadsheetPixelStudio() {
       showGridlines: workbookMode === 'color-by-number',
     });
     const suffix = workbookMode === 'color-by-number' ? 'color-by-number' : 'colored';
-    const copy = new Uint8Array(bytes.byteLength);
-    copy.set(bytes);
+    const xlsxBytes = new Uint8Array(bytes.byteLength);
+    xlsxBytes.set(bytes);
     downloadBlob(
-      new Blob([copy.buffer], {
+      new Blob([xlsxBytes.buffer], {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       }),
       `pixvael-spreadsheet-pixel-art-${grid.width}x${grid.height}-${suffix}.xlsx`,
     );
     setNotice(
       workbookMode === 'color-by-number'
-        ? 'Downloaded .xlsx with 3 tabs (Color by Number, Blank Student Grid, Color Key)'
-        : 'Downloaded .xlsx with Pixel Art + Color Key tabs',
+        ? copy.noticeCbn
+        : copy.noticeColored,
     );
     setTimeout(() => setNotice(null), 3200);
   }
@@ -467,7 +734,7 @@ export function SpreadsheetPixelStudio() {
     const csv = buildSpreadsheetNumberCsv(grid);
     try {
       await navigator.clipboard.writeText(csv);
-      setNotice('Copied numbered grid CSV — paste directly into Excel or Google Sheets');
+      setNotice(copy.noticeCsv);
       setTimeout(() => setNotice(null), 2600);
     } catch {
       downloadBlob(
@@ -481,13 +748,13 @@ export function SpreadsheetPixelStudio() {
     <section
       id="tool"
       className="grid gap-6 lg:grid-cols-[340px_1fr] lg:items-start"
-      aria-label="Spreadsheet pixel art generator"
+      aria-label={copy.studioAria}
     >
       {/* Controls rail */}
       <div className="flex flex-col gap-4 rounded-2xl border border-st-line bg-st-surface p-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-            1. Image or starter template
+            {copy.step1Source}
           </p>
           <input
             ref={fileInputRef}
@@ -501,14 +768,14 @@ export function SpreadsheetPixelStudio() {
             onClick={() => fileInputRef.current?.click()}
             className="mt-2 w-full rounded-xl border border-dashed border-st-accent/60 bg-st-sunken/60 px-3 py-3 text-center text-xs font-semibold text-st-accent-text hover:bg-st-accent-tint"
           >
-            Upload PNG / JPG / WebP ({source.name})
+            {copy.uploadBtn(source.name)}
           </button>
           <div className="mt-2 grid grid-cols-3 gap-1.5">
             {(
               [
-                ['apple', 'Apple'],
-                ['rocket', 'Rocket'],
-                ['smiley', 'Smiley'],
+                ['apple', copy.samples.apple],
+                ['rocket', copy.samples.rocket],
+                ['smiley', copy.samples.smiley],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -521,7 +788,7 @@ export function SpreadsheetPixelStudio() {
                   applyRecompute({ src: nextSrc });
                 }}
                 className={`rounded-lg border px-2 py-1.5 text-xs font-semibold ${
-                  sampleId === id && source.name.includes(label)
+                  sampleId === id
                     ? 'border-st-accent bg-st-accent-tint text-st-accent-text'
                     : 'border-st-line bg-st-surface text-st-ink-2 hover:text-st-ink'
                 }`}
@@ -535,7 +802,7 @@ export function SpreadsheetPixelStudio() {
         {/* Grid dimensions & color count */}
         <div className="flex flex-col gap-3 border-t border-st-line pt-3">
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-            2. Grid size &amp; color limit
+            {copy.step2GridColors}
           </p>
           <div className="grid grid-cols-4 gap-1.5">
             {[20, 28, 40, 56].map((preset) => (
@@ -552,15 +819,15 @@ export function SpreadsheetPixelStudio() {
                     : 'border-st-line bg-st-surface text-st-ink-2'
                 }`}
               >
-                {preset} col
+                {copy.colUnit(preset)}
               </button>
             ))}
           </div>
           <label className="flex flex-col gap-1 text-xs text-st-ink-2">
             <span className="flex justify-between font-medium">
-              <span>Columns wide</span>
+              <span>{copy.columnsWide}</span>
               <span className="font-mono text-st-ink">
-                {grid.width} × {grid.height} cells
+                {copy.cellsUnit(grid.width, grid.height)}
               </span>
             </span>
             <input
@@ -578,8 +845,8 @@ export function SpreadsheetPixelStudio() {
           </label>
           <label className="flex flex-col gap-1 text-xs text-st-ink-2">
             <span className="flex justify-between font-medium">
-              <span>Palette colors</span>
-              <span className="font-mono text-st-ink">{maxColors} colors</span>
+              <span>{copy.paletteColors}</span>
+              <span className="font-mono text-st-ink">{copy.colorsUnit(maxColors)}</span>
             </span>
             <input
               type="range"
@@ -599,7 +866,7 @@ export function SpreadsheetPixelStudio() {
         {/* Workbook type */}
         <div className="flex flex-col gap-2.5 border-t border-st-line pt-3">
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-st-ink-3">
-            3. Workbook mode (.xlsx)
+            {copy.step3Workbook}
           </p>
           <div className="grid grid-cols-1 gap-2">
             <button
@@ -612,10 +879,10 @@ export function SpreadsheetPixelStudio() {
               }`}
             >
               <span className="block text-xs font-bold">
-                Color-by-Number Workbook (Classroom Ready)
+                {copy.cbnTitle}
               </span>
               <span className="mt-0.5 block text-[11px] opacity-85">
-                Includes real Excel &amp; Google Sheets conditional formatting rules + Blank Student Grid + Color Key.
+                {copy.cbnDesc}
               </span>
             </button>
             <button
@@ -627,9 +894,9 @@ export function SpreadsheetPixelStudio() {
                   : 'border-st-line bg-st-surface text-st-ink-2'
               }`}
             >
-              <span className="block text-xs font-bold">Direct Colored Pixel Art</span>
+              <span className="block text-xs font-bold">{copy.coloredTitle}</span>
               <span className="mt-0.5 block text-[11px] opacity-85">
-                Pre-colored square spreadsheet cells + Color Key tab with hex codes and cell counts.
+                {copy.coloredDesc}
               </span>
             </button>
           </div>
@@ -642,7 +909,7 @@ export function SpreadsheetPixelStudio() {
                   checked={hideNumbersWhenColored}
                   onChange={(e) => setHideNumbersWhenColored(e.target.checked)}
                 />
-                Hide numbers once colored (Mystery Reveal)
+                {copy.hideNumbers}
               </label>
               <label className="flex items-center gap-2">
                 <input
@@ -650,7 +917,7 @@ export function SpreadsheetPixelStudio() {
                   checked={showNumbersOnPreview}
                   onChange={(e) => setShowNumbersOnPreview(e.target.checked)}
                 />
-                Show color numbers in preview below
+                {copy.showNumbers}
               </label>
             </div>
           )}
@@ -663,7 +930,7 @@ export function SpreadsheetPixelStudio() {
             onClick={handleDownloadXlsx}
             className="w-full rounded-xl bg-st-accent px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
-            Download .XLSX (Excel &amp; Google Sheets)
+            {copy.downloadXlsx}
           </button>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -671,14 +938,14 @@ export function SpreadsheetPixelStudio() {
               onClick={handleDownloadPng}
               className="rounded-xl border border-st-line bg-st-surface px-3 py-2 text-xs font-semibold text-st-ink hover:border-st-accent"
             >
-              Download PNG
+              {copy.downloadPng}
             </button>
             <button
               type="button"
               onClick={handleCopyCsv}
               className="rounded-xl border border-st-line bg-st-surface px-3 py-2 text-xs font-semibold text-st-ink hover:border-st-accent"
             >
-              Copy Number CSV
+              {copy.copyCsv}
             </button>
           </div>
           {notice && (
@@ -695,10 +962,10 @@ export function SpreadsheetPixelStudio() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-sm font-semibold text-st-ink">
-                Live spreadsheet preview ({grid.width} × {grid.height} · {colorStats.filled} filled cells)
+                {copy.previewTitle(grid.width, grid.height, colorStats.filled)}
               </p>
               <p className="text-xs text-st-ink-3">
-                Pick a numbered swatch below and click or drag cells to clean up edges before exporting `.xlsx`.
+                {copy.previewSub}
               </p>
             </div>
             <span className="rounded-full border border-st-line bg-st-sunken px-2.5 py-1 font-mono text-[11px] text-st-ink-2">
@@ -728,7 +995,7 @@ export function SpreadsheetPixelStudio() {
         <div className="rounded-2xl border border-st-line bg-st-surface p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold text-st-ink">
-              Color Key &amp; Conditional Formatting Rules ({colorStats.rows.length} colors)
+              {copy.colorKeyTitle(colorStats.rows.length)}
             </h2>
             <button
               type="button"
@@ -739,7 +1006,7 @@ export function SpreadsheetPixelStudio() {
                   : 'border-st-line bg-st-surface text-st-ink-2'
               }`}
             >
-              Eraser (Blank cell)
+              {copy.eraserBtn}
             </button>
           </div>
 
@@ -777,7 +1044,7 @@ export function SpreadsheetPixelStudio() {
                       {row.hex.toUpperCase()}
                     </span>
                     <span className="block text-[11px] text-st-ink-3">
-                      {row.count} cells
+                      {copy.cellsCount(row.count)}
                     </span>
                   </span>
                 </button>

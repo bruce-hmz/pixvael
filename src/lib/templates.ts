@@ -81,6 +81,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '치즈 고양이 도안', summary: '초록 눈망울이 귀여운 16×16 아기 고양이 도트·비즈.' },
       es: { title: 'Gatito Naranja', summary: 'Carita de gato 16×16 con ojos verdes y nariz rosa.' },
       'pt-BR': { title: 'Gatinho Laranja', summary: 'Rostinho de gato 16×16 com olhos verdes e nariz rosa.' },
+      de: { title: 'Rotes Kätzchen', summary: 'Niedliches 16×16-Katzengesicht mit grünen Augen und rosa Nase.' },
+      fr: { title: 'Petit Chat Roux', summary: 'Mignon minois de chat 16×16 aux yeux verts et nez rose.' },
     },
   },
   {
@@ -118,6 +120,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '웃는 개구리', summary: '발그레한 볼이 포인트인 16×16 초록 개구리 도안.' },
       es: { title: 'Ranita Feliz', summary: 'Rana sonriente con mejillas rosas ideal para placa 29×29.' },
       'pt-BR': { title: 'Sapinho Feliz', summary: 'Sapo sorridente com bochechas rosadas para placa 29×29.' },
+      de: { title: 'Fröhlicher Frosch', summary: 'Lächelnder grüner Frosch mit rosa Wangen, ideal für 1×1-Steckplatten.' },
+      fr: { title: 'Grenouille Joyeuse', summary: 'Petite grenouille verte souriante aux joues roses pour plaque 29×29.' },
     },
   },
   {
@@ -154,6 +158,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '아기 판다', summary: '4가지 색으로 간단히 만드는 흑백 판다 도트·비즈.' },
       es: { title: 'Panda Kawaii', summary: 'Panda fácil de solo 4 colores en cuadrícula 16×16.' },
       'pt-BR': { title: 'Panda Fofo', summary: 'Panda simples de apenas 4 cores em grade 16×16.' },
+      de: { title: 'Süßer Panda', summary: 'Schlichter 16×16-Panda mit nur 4 Farben für schnelle Projekte.' },
+      fr: { title: 'Panda Mignon', summary: 'Panda simple en 4 couleurs sur grille 16×16.' },
     },
   },
   {
@@ -191,6 +197,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '노란 아기 오리', summary: '물 위에 둥실 뜬 노란 오리 캐릭터 도안.' },
       es: { title: 'Patito Amarillo', summary: 'Patito clásico de 16×16 con agua azul debajo.' },
       'pt-BR': { title: 'Patinho Amarelo', summary: 'Patinho amarelo simples sobre faixa de água azul.' },
+      de: { title: 'Gelbes Entchen', summary: 'Kleines gelbes Entchen auf blauem Wasserstreifen.' },
+      fr: { title: 'Petit Canard Jaune', summary: 'Caneton jaune simple flottant sur une bande d’eau bleue.' },
     },
   },
   {
@@ -228,6 +236,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '대칭 나비 도안', summary: '좌우 대칭 그리기로 쉽게 다듬을 수 있는 보라·하늘 나비.' },
       es: { title: 'Mariposa Simétrica', summary: 'Alas violeta y turquesa perfectas para practicar simetría.' },
       'pt-BR': { title: 'Borboleta Simétrica', summary: 'Asas roxas e azul-turquesa ótimas para modo espelho.' },
+      de: { title: 'Symmetrischer Schmetterling', summary: 'Lila-türkisfarbene Flügel, perfekt zum Spiegeln.' },
+      fr: { title: 'Papillon Symétrique', summary: 'Ailes violettes et turquoise idéales pour le mode miroir.' },
     },
   },
   {
@@ -264,6 +274,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '8비트 하트', summary: '광택 하이라이트가 들어간 클래식 픽셀 하트 도안.' },
       es: { title: 'Corazón Retro 8-Bit', summary: 'Corazón rojo clásico con brillo blanco y contorno oscuro.' },
       'pt-BR': { title: 'Coração Retrô 8-Bit', summary: 'Coração clássico brilhante com contorno preto nítido.' },
+      de: { title: '8-Bit-Retro-Herz', summary: 'Klassisches rotes Pixel-Herz mit klarem schwarzem Rand.' },
+      fr: { title: 'Cœur Rétro 8-Bit', summary: 'Cœur pixel classique rouge vif avec contour noir net.' },
     },
   },
   {
@@ -303,6 +315,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '크리스탈 픽셀 검', summary: '하늘색 칼날과 황금 손잡이가 돋보이는 RPG 검 도트.' },
       es: { title: 'Espada de Cristal RPG', summary: 'Espada diagonal de 16×16 con filo turquesa y pomo dorado.' },
       'pt-BR': { title: 'Espada de Cristal', summary: 'Espada diagonal 16×16 estilo RPG com cabo dourado.' },
+      de: { title: 'Kristallschwert', summary: 'Diagonales 16×16-RPG-Schwert mit goldenem Griff.' },
+      fr: { title: 'Épée de Cristal', summary: 'Épée diagonale 16×16 style RPG avec garde dorée.' },
     },
   },
   {
@@ -339,6 +353,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '레트로 픽셀 버섯', summary: '4가지 색상으로 완성되는 게임 스타일 버섯 도안.' },
       es: { title: 'Seta Retro Clásica', summary: 'Champiñón rojo con lunares blancos en solo 4 colores.' },
       'pt-BR': { title: 'Cogumelo Retrô', summary: 'Cogumelo vermelho clássico com apenas 4 cores.' },
+      de: { title: 'Retro-Pilz', summary: 'Klassischer roter Arcade-Pilz mit nur 4 Farben.' },
+      fr: { title: 'Champignon Rétro', summary: 'Champignon rouge classique d’arcade en seulement 4 couleurs.' },
     },
   },
   {
@@ -376,6 +392,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '마나 포션 물약', summary: '파란 물약이 담긴 유리병 RPG 도트 아이콘.' },
       es: { title: 'Poción de Maná', summary: 'Frasco de cristal con líquido azul brillante estilo RPG.' },
       'pt-BR': { title: 'Poção de Mana', summary: 'Frasco de vidro RPG com líquido azul brilhante.' },
+      de: { title: 'Manatrank', summary: 'RPG-Glasfläschchen mit leuchtend blauer Flüssigkeit.' },
+      fr: { title: 'Potion de Mana', summary: 'Fiole en verre style RPG remplie de liquide bleu lumineux.' },
     },
   },
   {
@@ -413,6 +431,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '보석 왕관 배지', summary: '100알 미만으로 빠르게 완성하는 황금 왕관 도안.' },
       es: { title: 'Corona Real Pixelada', summary: 'Corona dorada con gemas ideal para llaveros rápidos.' },
       'pt-BR': { title: 'Coroa Real Pixel', summary: 'Coroa dourada com joias, rápida de montar com miçangas.' },
+      de: { title: 'Königskrone', summary: 'Goldene Pixel-Krone mit Edelsteinen, schnell gesteckt.' },
+      fr: { title: 'Couronne Royale Pixel', summary: 'Couronne dorée ornée de gemmes, rapide à perler.' },
     },
   },
   {
@@ -450,6 +470,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '쌍둥이 체리', summary: '초록 잎사귀가 달린 반짝이는 빨간 체리 도안.' },
       es: { title: 'Cerezas Dobles', summary: 'Par de cerezas rojas brillantes con hoja verde.' },
       'pt-BR': { title: 'Cerejas Duplas', summary: 'Duas cerejas vermelhas brilhantes com folha verde.' },
+      de: { title: 'Doppelkirschen', summary: 'Zwei leuchtend rote Kirschen mit grünem Blatt.' },
+      fr: { title: 'Cerises Doubles', summary: 'Deux cerises rouge vif reliées par une feuille verte.' },
     },
   },
   {
@@ -489,6 +511,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '딸기 컵케이크', summary: '체리와 스프링클이 올라간 핑크 프로스팅 컵케이크.' },
       es: { title: 'Cupcake de Fresa', summary: 'Cupcake con glaseado rosa, chispas y guinda arriba.' },
       'pt-BR': { title: 'Cupcake de Morango', summary: 'Cupcake com cobertura rosa, confeitos e cereja.' },
+      de: { title: 'Erdbeer-Cupcake', summary: 'Cupcake mit rosa Glasur, Streuseln und Kirsche.' },
+      fr: { title: 'Cupcake à la Fraise', summary: 'Cupcake au glaçage rose avec vermicelles et cerise.' },
     },
   },
   {
@@ -525,6 +549,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '반짝 픽셀 별', summary: '귀여운 눈이 달린 황금빛 픽셀 별 도안.' },
       es: { title: 'Estrella Dorada', summary: 'Estrella luminosa con ojos pixelados, ideal para principiantes.' },
       'pt-BR': { title: 'Estrela Dourada', summary: 'Estrela amarela brilhante com olhinhos retrô.' },
+      de: { title: 'Goldener Stern', summary: 'Strahlend gelber Pixel-Stern mit niedlichen Retro-Augen.' },
+      fr: { title: 'Étoile Dorée', summary: 'Étoile jaune vif avec petits yeux rétro.' },
     },
   },
   {
@@ -565,6 +591,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '무지개와 구름', summary: '하얀 구름 위에 뜬 선명한 무지개 도안.' },
       es: { title: 'Arcoíris y Nubes', summary: 'Arcoíris colorido sobre dos nubes blancas.' },
       'pt-BR': { title: 'Arco-Íris e Nuvens', summary: 'Arco-íris vibrante apoiado em duas nuvens brancas.' },
+      de: { title: 'Regenbogen & Wolken', summary: 'Farbenfroher Regenbogen über zwei weißen Wolken.' },
+      fr: { title: 'Arc-en-Ciel & Nuages', summary: 'Arc-en-ciel coloré posé sur deux nuages blancs.' },
     },
   },
   {
@@ -602,6 +630,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '크리스마스 트리', summary: '노란 별이 달린 귀여운 겨울 트리 도안.' },
       es: { title: 'Árbol de Navidad', summary: 'Pino navideño pixelado con estrella dorada en la cima.' },
       'pt-BR': { title: 'Árvore de Natal', summary: 'Pinheiro natalino com estrela amarela no topo.' },
+      de: { title: 'Weihnachtsbaum', summary: 'Festliche Tanne mit gelbem Stern an der Spitze.' },
+      fr: { title: 'Sapin de Noël', summary: 'Sapin festif surmonté d’une étoile jaune.' },
     },
   },
   {
@@ -638,6 +668,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '아케이드 꼬마 유령', summary: '4가지 색상으로 완성되는 귀여운 할로윈·아케이드 유령.' },
       es: { title: 'Fantasma Arcade', summary: 'Fantasmita retro de 4 colores para Halloween o arcade.' },
       'pt-BR': { title: 'Fantasma Arcade', summary: 'Fantasminha retrô de 4 cores para Halloween ou decoração.' },
+      de: { title: 'Arcade-Geist', summary: 'Kleiner 4-Farben-Retro-Geist für Halloween oder Deko.' },
+      fr: { title: 'Fantôme d’Arcade', summary: 'Petit fantôme rétro 4 couleurs pour Halloween ou déco.' },
     },
   },
   {
@@ -675,6 +707,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '목도리 눈사람', summary: '빨간 목도리와 당근 코가 귀여운 겨울 눈사람 도안.' },
       es: { title: 'Muñeco de Nieve', summary: 'Muñeco invernal con sombrero, zanahoria y bufanda roja.' },
       'pt-BR': { title: 'Boneco de Neve', summary: 'Boneco de neve com cartola e cachecol vermelho.' },
+      de: { title: 'Schneemann', summary: 'Winter-Schneemann mit Zylinder und rotem Schal.' },
+      fr: { title: 'Bonhomme de Neige', summary: 'Bonhomme de neige d’hiver avec chapeau haut-de-forme et écharpe rouge.' },
     },
   },
   {
@@ -711,6 +745,8 @@ export const PIXEL_TEMPLATES: readonly PixelTemplateDef[] = [
       ko: { title: '할로윈 호박 랜턴', summary: '노란 불빛이 켜진 클래식 할로윈 잭오랜턴 도안.' },
       es: { title: 'Calabaza de Halloween', summary: 'Calabaza iluminada con ojos y sonrisa amarillos.' },
       'pt-BR': { title: 'Abóbora de Halloween', summary: 'Abóbora iluminada com olhos e sorriso amarelos.' },
+      de: { title: 'Halloween-Kürbis', summary: 'Leuchtender Kürbis mit gelben Augen und Grinsen.' },
+      fr: { title: 'Citrouille d’Halloween', summary: 'Citrouille lumineuse avec yeux et sourire jaunes.' },
     },
   },
 ];

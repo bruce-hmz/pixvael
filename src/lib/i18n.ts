@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 
 export const SITE_URL = 'https://pixvael.com';
 
-export const LOCALES = ['en', 'ja', 'ko', 'es', 'pt-BR'] as const;
-export const NON_DEFAULT_LOCALES = ['ja', 'ko', 'es', 'pt-BR'] as const;
+export const LOCALES = ['en', 'ja', 'ko', 'es', 'pt-BR', 'de', 'fr'] as const;
+export const NON_DEFAULT_LOCALES = ['ja', 'ko', 'es', 'pt-BR', 'de', 'fr'] as const;
 
 export type Locale = (typeof LOCALES)[number];
 export type NonDefaultLocale = (typeof NON_DEFAULT_LOCALES)[number];
@@ -17,6 +17,8 @@ export const LOCALE_INFO: Record<
   ko: { short: 'KO', native: '한국어', ogLocale: 'ko_KR' },
   es: { short: 'ES', native: 'Español', ogLocale: 'es_ES' },
   'pt-BR': { short: 'PT', native: 'Português (BR)', ogLocale: 'pt_BR' },
+  de: { short: 'DE', native: 'Deutsch', ogLocale: 'de_DE' },
+  fr: { short: 'FR', native: 'Français', ogLocale: 'fr_FR' },
 };
 
 export const LOCALIZED_ROUTES = [
@@ -961,6 +963,298 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/spreadsheet-pixel-art',
           title: 'Pixel Art no Excel e Google Sheets (.xlsx)',
           desc: 'Exporte células coloridas e planilhas de colorir por número prontas para aula.',
+        },
+      ],
+    },
+  },
+  de: {
+    skipToContent: 'Zum Inhalt springen',
+    homeAria: 'Pixvael Startseite',
+    homeLabel: 'Start',
+    runsInBrowser: 'Läuft zu 100 % im Browser',
+    languageLabel: 'Sprache',
+    nav: {
+      editor: 'Pixel-Art-Editor',
+      editorShort: 'Editor',
+      converter: 'Pixel-Konverter',
+      converterShort: 'Konverter',
+      perler: 'Bügelperlen',
+      perlerShort: 'Perlen',
+      crochet: 'Filethäkeln',
+      crochetShort: 'Häkeln',
+      minecraft: 'Minecraft',
+      minecraftShort: 'Minecraft',
+      tutorials: 'Anleitungen',
+    },
+    footer: {
+      tagline:
+        'Kostenloser Pixel-Art-Konverter & Editor im Browser, Bügelperlen-Generator (Hama/Perler) und Minecraft-Pixel-Art. Ohne Konto, ohne Uploads, ohne Wasserzeichen.',
+      groupPixel: 'Pixel Art & Editor',
+      groupMinecraft: 'Minecraft Pixel Art',
+      groupCrafts: 'Handarbeit & Tabellen',
+      groupLanguages: 'Sprachen',
+      privacyLabel: 'Datenschutz',
+      tutorialsLabel: 'Minecraft-Pixel-Art-Anleitungen',
+      links: {
+        home: 'Bild in Pixel Art',
+        editor: 'Pixel-Art-Editor',
+        pixelTemplates: 'Kostenlose Pixel-Art-Vorlagen',
+        converter: 'Pixel-Art-Konverter',
+        spreadsheet: 'Tabellen-Pixel-Art (.xlsx)',
+        mcGenerator: 'Minecraft-Pixel-Art-Generator',
+        mcBanners: 'Minecraft-Banner-Buchstaben',
+        perler: 'Hama- & Perler-Vorlagen',
+        perlerPatterns: 'Kostenlose Bügelperlen-Muster',
+        beadLoom: 'Perlenwebrahmen (Miyuki Delica)',
+        kandi: 'Kandi-Perlen-Generator (Peyote)',
+        filetCrochet: 'Filethäkel-Muster-Generator',
+        c2cCrochet: 'C2C-Häkelmuster-Generator',
+        mosaicCrochet: 'Mosaikhäkel-Generator',
+        crossStitchFont: 'Kreuzstich-Schriftgenerator',
+        diamondPainting: 'Diamond-Painting-Generator',
+        knittingGraphPaper: 'Strick-Millimeterpapier',
+      },
+      bottomLeft: 'Pixvael · Deterministischer Pixelizer (ohne KI)',
+      bottomRight: 'Lokale Verarbeitung · Keine Uploads',
+    },
+    sections: {
+      quickAnswers: 'Häufige Fragen',
+      faqSubtitle:
+        'Kurze Hinweise zu Datenschutz, scharfen Pixel-Exporten und optimalen Ergebnissen.',
+      relatedTitle: 'Weitere Pixel-Art-Tools',
+      relatedSubtitle:
+        'Alle Pixvael-Tools laufen direkt in deinem Browser – ohne Uploads und ohne Wasserzeichen.',
+      relatedCards: [
+        {
+          href: '',
+          title: 'Bild-zu-Pixel-Art-Konverter',
+          desc: 'Fotos & Zeichnungen mit Live-Vergleich und Retro-Paletten verpixeln.',
+        },
+        {
+          href: '/pixel-art-editor',
+          title: 'Online-Pixel-Art-Editor',
+          desc: 'Sprites von Grund auf zeichnen mit Symmetrie, Fülleimer, Vorlagen & scharfem PNG.',
+        },
+        {
+          href: '/pixel-art-templates',
+          title: 'Bearbeitbare Pixel-Art-Vorlagen',
+          desc: '18 kostenlose 16×16-Sprites (Tiere, Gaming, Essen & Saison) zum Bearbeiten oder Laden.',
+        },
+        {
+          href: '/pixel-art-converter',
+          title: 'Pixel-Art-Konverter & Pixelizer',
+          desc: 'Sichtbare Rasterlinien, Floyd-Steinberg-Dithering und 1px- oder 2×-Export.',
+        },
+        {
+          href: '/minecraft-pixel-art-generator',
+          title: 'Minecraft-Pixel-Art-Generator',
+          desc: 'Fotos auf 52 echte Blöcke mappen und als .litematic, .mcstructure oder .schematic exportieren.',
+        },
+        {
+          href: '/minecraft-banner-letters',
+          title: 'Minecraft-Banner-Buchstaben',
+          desc: 'A–Z & 0–9 mit Webstuhl-Schritten, Farbstoff-Zähler und /give-Befehl.',
+        },
+        {
+          href: '/perler-bead-pattern-maker',
+          title: 'Hama- & Perler-Bügelperlen-Generator',
+          desc: '29×29-Steckplatten, 32 Perlenfarben und exakte CSV-Einkaufsliste ohne Wasserzeichen.',
+        },
+        {
+          href: '/perler-bead-patterns',
+          title: 'Kostenlose Bügelperlen-Vorlagen (29×29)',
+          desc: '18 einfache Muster für Standard-Steckplatten mit 1-Klick-Bearbeitung.',
+        },
+        {
+          href: '/bead-loom-pattern-maker',
+          title: 'Perlenwebrahmen-Generator (Miyuki Delica)',
+          desc: 'Webarmbänder mit DB-11/0-Codes, Namen, Kettfäden & Reihen-Anleitung.',
+        },
+        {
+          href: '/cross-stitch-font-generator',
+          title: 'Kreuzstich-Schriftgenerator',
+          desc: 'Namen & Sprüche in Serif, Kursiv, Block oder Mini mit Aida-Maß & DMC-Garnrechner.',
+        },
+        {
+          href: '/diamond-painting-pattern-maker',
+          title: 'Diamond-Painting-Generator',
+          desc: 'Fotos in DMC-Steine (2,5 mm eckig / 2,8 mm rund) mit 200er-Beutel-Rechner umwandeln.',
+        },
+        {
+          href: '/knitting-graph-paper',
+          title: 'Strick-Millimeterpapier (Maschenprobe)',
+          desc: 'Rechteckige Strickraster nach deiner Maschenprobe als 100-%-SVG und 300-DPI-PNG.',
+        },
+        {
+          href: '/kandi-pattern-maker',
+          title: 'Kandi-Perlen-Generator',
+          desc: 'Peyote- & Multi-Stitch-Cuffs für 9×6-mm-Pony-Beads mit Handgelenk-Rechner.',
+        },
+        {
+          href: '/filet-crochet-pattern-maker',
+          title: 'Filethäkel-Muster-Generator',
+          desc: 'Namen oder Silhouetten in 3-Stb- / 4-Stb-Filetnetz mit Luftmaschen-Anschlag.',
+        },
+        {
+          href: '/c2c-crochet-pattern-maker',
+          title: 'C2C-Häkelmuster-Generator',
+          desc: 'Fotos in diagonale Corner-to-Corner-Häkelcharts mit Reihenanleitung & Wollrechner.',
+        },
+        {
+          href: '/mosaic-crochet-pattern-maker',
+          title: 'Mosaikhäkel-Generator',
+          desc: 'Zweifarbige Overlay-Mosaikcharts mit X-Symbolen, Reihenanleitung & Garnrechner.',
+        },
+        {
+          href: '/spreadsheet-pixel-art',
+          title: 'Pixel Art in Excel & Google Sheets (.xlsx)',
+          desc: 'Gefärbte Zellen & Malen-nach-Zahlen-Arbeitsmappen mit bedingter Formatierung.',
+        },
+      ],
+    },
+  },
+  fr: {
+    skipToContent: 'Aller au contenu',
+    homeAria: 'Accueil Pixvael',
+    homeLabel: 'Accueil',
+    runsInBrowser: 'Fonctionne à 100 % dans le navigateur',
+    languageLabel: 'Langue',
+    nav: {
+      editor: 'Éditeur Pixel Art',
+      editorShort: 'Éditeur',
+      converter: 'Convertisseur Pixel',
+      converterShort: 'Convertisseur',
+      perler: 'Perles Hama / Perler',
+      perlerShort: 'Perles',
+      crochet: 'Crochet Filet',
+      crochetShort: 'Crochet',
+      minecraft: 'Minecraft',
+      minecraftShort: 'Minecraft',
+      tutorials: 'Tutoriels',
+    },
+    footer: {
+      tagline:
+        'Convertisseur et éditeur de pixel art gratuit dans le navigateur, générateur de grilles Perler/Hama et pixel art Minecraft. Sans inscription, sans envoi d’image et sans filigrane.',
+      groupPixel: 'Pixel Art & Éditeur',
+      groupMinecraft: 'Minecraft Pixel Art',
+      groupCrafts: 'Loisirs créatifs & Tableur',
+      groupLanguages: 'Langues',
+      privacyLabel: 'Confidentialité',
+      tutorialsLabel: 'Tutoriels Pixel Art Minecraft',
+      links: {
+        home: 'Image en Pixel Art',
+        editor: 'Éditeur de Pixel Art',
+        pixelTemplates: 'Modèles Pixel Art Gratuits',
+        converter: 'Convertisseur Pixel Art',
+        spreadsheet: 'Pixel Art sur Excel (.xlsx)',
+        mcGenerator: 'Générateur Pixel Art Minecraft',
+        mcBanners: 'Lettres sur Bannières Minecraft',
+        perler: 'Grilles Perles Hama / Perler',
+        perlerPatterns: 'Modèles Perles Gratuits',
+        beadLoom: 'Métier à Tisser (Miyuki Delica)',
+        kandi: 'Générateur Kandi (Peyote)',
+        filetCrochet: 'Générateur de Crochet Filet',
+        c2cCrochet: 'Générateur de Crochet C2C',
+        mosaicCrochet: 'Générateur de Crochet Mosaïque',
+        crossStitchFont: 'Générateur de Lettres Point de Croix',
+        diamondPainting: 'Générateur Diamond Painting',
+        knittingGraphPaper: 'Papier Quadrillé Tricot',
+      },
+      bottomLeft: 'Pixvael · Pixelisateur Déterministe (Sans IA)',
+      bottomRight: 'Traitement local · Zéro upload',
+    },
+    sections: {
+      quickAnswers: 'Questions fréquentes',
+      faqSubtitle:
+        'Réponses pratiques sur la confidentialité, les exports nets et les meilleurs réglages.',
+      relatedTitle: 'Autres outils de pixel art',
+      relatedSubtitle:
+        'Tous les outils Pixvael tournent directement dans votre navigateur, sans upload ni filigrane.',
+      relatedCards: [
+        {
+          href: '',
+          title: 'Convertisseur Image en Pixel Art',
+          desc: 'Transformez photos et dessins avec comparaison en direct et palettes rétro.',
+        },
+        {
+          href: '/pixel-art-editor',
+          title: 'Éditeur de Pixel Art en Ligne',
+          desc: 'Dessinez des sprites de zéro avec symétrie, pot de peinture, modèles et PNG net.',
+        },
+        {
+          href: '/pixel-art-templates',
+          title: 'Modèles de Pixel Art Modifiables',
+          desc: '18 sprites 16×16 gratuits (animaux, jeux, cuisine et saisons) prêts à éditer.',
+        },
+        {
+          href: '/pixel-art-converter',
+          title: 'Convertisseur & Pixelisateur Pixel Art',
+          desc: 'Grille visible, tramage Floyd-Steinberg et export 1px ou 2×.',
+        },
+        {
+          href: '/minecraft-pixel-art-generator',
+          title: 'Générateur Pixel Art Minecraft',
+          desc: 'Convertissez vos photos en 52 vrais blocs avec export .litematic, .mcstructure et .schematic.',
+        },
+        {
+          href: '/minecraft-banner-letters',
+          title: 'Lettres sur Bannières Minecraft',
+          desc: 'Alphabet A–Z et 0–9 avec étapes au métier à tisser, teintures et commande /give.',
+        },
+        {
+          href: '/perler-bead-pattern-maker',
+          title: 'Générateur de Grilles Hama & Perler',
+          desc: 'Plaques 29×29, palette de 32 couleurs et liste CSV exacte sans filigrane.',
+        },
+        {
+          href: '/perler-bead-patterns',
+          title: 'Modèles Gratuits Hama & Perler (29×29)',
+          desc: '18 grilles faciles pour plaque standard 1×1 modifiables en un clic.',
+        },
+        {
+          href: '/bead-loom-pattern-maker',
+          title: 'Grilles Métier à Tisser (Miyuki Delica)',
+          desc: 'Bracelets tissés avec codes DB 11/0, prénoms, fils de chaîne et guide rang par rang.',
+        },
+        {
+          href: '/cross-stitch-font-generator',
+          title: 'Générateur de Lettres Point de Croix',
+          desc: 'Prénoms et textes en polices serif, cursive, bloc ou mini avec taille Aïda et fils DMC.',
+        },
+        {
+          href: '/diamond-painting-pattern-maker',
+          title: 'Générateur Diamond Painting',
+          desc: 'Transformez vos photos en grilles DMC carrées (2,5 mm) ou rondes (2,8 mm) avec sachets de 200.',
+        },
+        {
+          href: '/knitting-graph-paper',
+          title: 'Papier Quadrillé pour Tricot',
+          desc: 'Grilles rectangulaires selon votre échantillon exact de mailles et rangs en SVG et PNG 300 DPI.',
+        },
+        {
+          href: '/kandi-pattern-maker',
+          title: 'Générateur de Grilles Kandi',
+          desc: 'Bracelets Peyote et Multi-Stitch pour perles 9×6 mm avec calculateur de poignet.',
+        },
+        {
+          href: '/filet-crochet-pattern-maker',
+          title: 'Générateur de Crochet Filet',
+          desc: 'Convertissez prénoms ou silhouettes en grilles 3-br / 4-br avec chaînette de base.',
+        },
+        {
+          href: '/c2c-crochet-pattern-maker',
+          title: 'Générateur de Crochet C2C',
+          desc: 'Transformez vos photos en diagrammes diagonaux C2C avec rangs écrits et calcul de laine.',
+        },
+        {
+          href: '/mosaic-crochet-pattern-maker',
+          title: 'Générateur de Crochet Mosaïque',
+          desc: 'Grilles de crochet mosaïque overlay 2 couleurs avec symboles X, rangs écrits et métrage.',
+        },
+        {
+          href: '/spreadsheet-pixel-art',
+          title: 'Pixel Art sur Excel & Google Sheets (.xlsx)',
+          desc: 'Exportez cellules colorées et coloriages magiques par numéros avec mise en forme conditionnelle.',
         },
       ],
     },

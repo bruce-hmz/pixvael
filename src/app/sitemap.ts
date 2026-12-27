@@ -43,7 +43,7 @@ const ENGLISH_ROUTES = [
   '/privacy',
 ];
 
-const LAST_UPDATED = '2026-12-26';
+const LAST_UPDATED = '2026-12-27';
 
 const HIGH_PRIORITY_ROUTES = new Set([
   '/pixel-art-editor',

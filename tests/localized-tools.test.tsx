@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MinecraftBannerLetters } from '../src/components/MinecraftBannerLetters';
 import { CraftPatternStudio } from '../src/components/studio/CraftPatternStudio';
+import { FiletCrochetStudio } from '../src/components/studio/FiletCrochetStudio';
 import { PixelArtEditor } from '../src/components/studio/PixelArtEditor';
+import { SpreadsheetPixelStudio } from '../src/components/studio/SpreadsheetPixelStudio';
 import { TemplateGallery } from '../src/components/studio/TemplateGallery';
 
 beforeEach(() => {
@@ -65,5 +67,27 @@ describe('Localized tools and ?template= handoff', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Holiday & Seasonal' }));
     expect(screen.getByText('4 free editable templates')).toBeInTheDocument();
+  });
+
+  it('FiletCrochetStudio renders Portuguese (BR) and German controls', () => {
+    render(<FiletCrochetStudio locale="pt-BR" />);
+    expect(screen.getByLabelText('Gerador de gráficos de crochê filé')).toBeInTheDocument();
+    expect(screen.getByText('Baixar gráfico PNG para imprimir')).toBeInTheDocument();
+
+    cleanup();
+    render(<FiletCrochetStudio locale="de" />);
+    expect(screen.getByLabelText('Filethäkel-Muster-Generator')).toBeInTheDocument();
+    expect(screen.getByText('Druckbares Muster-PNG herunterladen')).toBeInTheDocument();
+  });
+
+  it('SpreadsheetPixelStudio renders Spanish and French controls', () => {
+    render(<SpreadsheetPixelStudio locale="es" />);
+    expect(screen.getByLabelText('Generador de pixel art en hojas de cálculo')).toBeInTheDocument();
+    expect(screen.getByText('Descargar .XLSX (Excel y Google Sheets)')).toBeInTheDocument();
+
+    cleanup();
+    render(<SpreadsheetPixelStudio locale="fr" />);
+    expect(screen.getByLabelText('Générateur de pixel art pour tableur')).toBeInTheDocument();
+    expect(screen.getByText('Télécharger .XLSX (Excel & Google Sheets)')).toBeInTheDocument();
   });
 });
