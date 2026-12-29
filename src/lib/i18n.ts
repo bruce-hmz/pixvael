@@ -31,6 +31,7 @@ export const LOCALIZED_ROUTES = [
   '/perler-bead-pattern-maker',
   '/perler-bead-patterns',
   '/bead-loom-pattern-maker',
+  '/pony-bead-pattern-generator',
   '/diamond-painting-pattern-maker',
   '/knitting-graph-paper',
   '/c2c-crochet-pattern-maker',
@@ -190,6 +191,7 @@ export type ShellCopy = {
       perler: string;
       perlerPatterns: string;
       beadLoom: string;
+      ponyBead: string;
       kandi: string;
       filetCrochet: string;
       c2cCrochet: string;
@@ -250,6 +252,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         perler: 'Perler Bead Pattern Maker',
         perlerPatterns: 'Free Perler Bead Patterns',
         beadLoom: 'Bead Loom Pattern Maker',
+        ponyBead: 'Pony Bead Pattern Generator',
         kandi: 'Kandi Pattern Maker',
         filetCrochet: 'Filet Crochet Pattern Maker',
         c2cCrochet: 'C2C Crochet Pattern Maker',
@@ -340,6 +343,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           desc: 'Design Miyuki Delica 11/0 loom bracelets with DB color codes, word bands, warp math, and row guides.',
         },
         {
+          href: '/pony-bead-pattern-generator',
+          title: 'Pony Bead Pattern Generator (9×6mm)',
+          desc: 'Create 9×6mm pony bead keychains, bracelets & tapestries with BeadTin colors, 500-pc bag counts, and PNG/CSV.',
+        },
+        {
           href: '/diamond-painting-pattern-maker',
           title: 'Diamond Painting Pattern Maker',
           desc: 'Convert photos into 2.5mm square or 2.8mm round DMC drill charts with 200-drill bag counts and PNG/CSV export.',
@@ -426,6 +434,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         perler: 'アイロンビーズ 図案メーカー',
         perlerPatterns: '無料アイロンビーズ図案集',
         beadLoom: 'ビーズ織り 図案メーカー (デリカ)',
+        ponyBead: 'ポニービーズ図案 (9×6mm)',
         kandi: 'ペヨーテステッチ Kandi 図案',
         filetCrochet: '方眼編み 編み図メーカー',
         c2cCrochet: 'C2C 斜め編み図メーカー',
@@ -487,6 +496,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: 'ビーズ織り図案メーカー（デリカ 11/0）',
           desc: 'ミユキデリカDB色番・たて糸本数・段ごとの拾い数ガイド付きの無料ビーズ織りツール。',
+        },
+        {
+          href: '/pony-bead-pattern-generator',
+          title: 'ポニービーズ図案ジェネレーター（9×6mm）',
+          desc: '9×6mmポニービーズのキーホルダーやブレスレット図案を写真・文字から作成し必要数を自動集計。',
         },
         {
           href: '/diamond-painting-pattern-maker',
@@ -570,6 +584,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         perler: '펄러비즈 도안 만들기',
         perlerPatterns: '무료 펄러비즈 도안 모음',
         beadLoom: '비즈룸 팔찌 도안 (미유키)',
+        ponyBead: '포니비즈 도안 생성기 (9×6mm)',
         kandi: '캔디 비즈 팔찌 도안',
         filetCrochet: '방안뜨기 도안 메이커',
         c2cCrochet: 'C2C 대각선 코바늘 도안',
@@ -631,6 +646,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: '비즈룸 팔찌 도안 메이커 (미유키 델리카)',
           desc: '미유키 11/0 DB 색상표, 날실 개수 계산, 행별 비즈 순서 가이드와 PNG 저장 지원.',
+        },
+        {
+          href: '/pony-bead-pattern-generator',
+          title: '포니비즈 도안 생성기 (9×6mm)',
+          desc: '사진·글자로 9×6mm 포니비즈 키링·팔찌 도안을 만들고 색상별 수량과 PNG/CSV를 저장하세요.',
         },
         {
           href: '/diamond-painting-pattern-maker',
@@ -714,6 +734,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         perler: 'Patrones Hama / Perler Beads',
         perlerPatterns: 'Patrones Hama Beads Gratis',
         beadLoom: 'Patrones Telar Miyuki Delica',
+        ponyBead: 'Generador Pony Beads (9×6mm)',
         kandi: 'Patrones Kandi (Peyote)',
         filetCrochet: 'Patrones de Crochet Filet',
         c2cCrochet: 'Patrones de Crochet C2C',
@@ -777,6 +798,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: 'Creador de Patrones de Telar (Miyuki Delica)',
           desc: 'Pulseras en telar con códigos DB 11/0, nombres, urdimbre y guía fila por fila.',
+        },
+        {
+          href: '/pony-bead-pattern-generator',
+          title: 'Generador de Patrones Pony Beads (9×6mm)',
+          desc: 'Diseña llaveros, pulseras y tapices con colores BeadTin, conteo de bolsas y exportación PNG/CSV.',
         },
         {
           href: '/cross-stitch-font-generator',
@@ -860,6 +886,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         perler: 'Gráficos Perler / Hama Beads',
         perlerPatterns: 'Gráficos Perler Beads Grátis',
         beadLoom: 'Gráficos Tear Miyuki Delica',
+        ponyBead: 'Gerador Pony Beads (9×6mm)',
         kandi: 'Gráficos Kandi (Peyote)',
         filetCrochet: 'Gerador de Crochê Filé',
         c2cCrochet: 'Gerador de Crochê C2C',
@@ -923,6 +950,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: 'Criador de Gráficos de Tear (Miyuki Delica)',
           desc: 'Pulseiras no tear com códigos DB 11/0, palavras, fios de urdidura e guia por fileira.',
+        },
+        {
+          href: '/pony-bead-pattern-generator',
+          title: 'Gerador de Moldes Pony Beads (9×6mm)',
+          desc: 'Crie chaveiros, pulseiras e painéis com cores BeadTin, cálculo de pacotes e PNG/CSV grátis.',
         },
         {
           href: '/cross-stitch-font-generator',
@@ -1006,6 +1038,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         perler: 'Hama- & Perler-Vorlagen',
         perlerPatterns: 'Kostenlose Bügelperlen-Muster',
         beadLoom: 'Perlenwebrahmen (Miyuki Delica)',
+        ponyBead: 'Pony-Beads-Generator (9×6mm)',
         kandi: 'Kandi-Perlen-Generator (Peyote)',
         filetCrochet: 'Filethäkel-Muster-Generator',
         c2cCrochet: 'C2C-Häkelmuster-Generator',
@@ -1069,6 +1102,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: 'Perlenwebrahmen-Generator (Miyuki Delica)',
           desc: 'Webarmbänder mit DB-11/0-Codes, Namen, Kettfäden & Reihen-Anleitung.',
+        },
+        {
+          href: '/pony-bead-pattern-generator',
+          title: 'Pony-Beads-Mustergenerator (9×6mm)',
+          desc: 'Anhänger, Armbänder & Wandbilder mit BeadTin-Farben, 500er-Beutelrechner und PNG/CSV.',
         },
         {
           href: '/cross-stitch-font-generator',
@@ -1152,6 +1190,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         perler: 'Grilles Perles Hama / Perler',
         perlerPatterns: 'Modèles Perles Gratuits',
         beadLoom: 'Métier à Tisser (Miyuki Delica)',
+        ponyBead: 'Générateur Pony Beads (9×6mm)',
         kandi: 'Générateur Kandi (Peyote)',
         filetCrochet: 'Générateur de Crochet Filet',
         c2cCrochet: 'Générateur de Crochet C2C',
@@ -1215,6 +1254,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/bead-loom-pattern-maker',
           title: 'Grilles Métier à Tisser (Miyuki Delica)',
           desc: 'Bracelets tissés avec codes DB 11/0, prénoms, fils de chaîne et guide rang par rang.',
+        },
+        {
+          href: '/pony-bead-pattern-generator',
+          title: 'Générateur de Modèles Pony Beads (9×6mm)',
+          desc: 'Porte-clés, bracelets et tapisseries avec couleurs BeadTin, sachets 500 perles et PNG/CSV.',
         },
         {
           href: '/cross-stitch-font-generator',

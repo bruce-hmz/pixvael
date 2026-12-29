@@ -555,6 +555,50 @@ export const DE_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Kostenloser Overlay-Mosaikhäkel-Generator in 2 Farben mit X-Symbolen, US/UK-Anleitung und Garnrechner.',
     featureList: ['Zweifarbige Overlay-Mosaik-Logik ab Reihe 3', 'Konfliktfreier Foto-zu-Mosaik-Konverter', 'US/UK-Anleitung & PNG/TXT/CSV Export'],
   },
+  '/pony-bead-pattern-generator': {
+    seoTitle: 'Pony-Beads-Mustergenerator Kostenlos — 9×6 mm BeadTin Vorlagen',
+    seoDescription:
+      'Erstelle kostenlose 9×6 mm Pony-Beads-Muster für Anhänger, Kandi-Armbänder und Wandbilder. Fotos umwandeln, Namen schreiben, BeadTin-Beutel berechnen & PNG/CSV ohne Wasserzeichen laden.',
+    breadcrumbName: 'Pony-Beads-Muster',
+    heroTitle: 'Pony-Beads-Mustergenerator (9×6 mm)',
+    heroDescription:
+      'Entwirf 9×6 mm Pony-Beads-Anhänger, Armbänder und Perlenbilder direkt im Browser. Wandle Fotos in 24 BeadTin-Farben um, berechne 500er-Beutel und Elastikband und exportiere druckbare PNG-Vorlagen ohne Wasserzeichen.',
+    facts: ['24 BeadTin 9×6mm Farben', 'Gerades & Brick-Raster', 'kostenlos · ohne Wasserzeichen'],
+    note: DE_PRIVACY_NOTE,
+    howTo: {
+      name: 'So erstellst du ein 9×6 mm Pony-Beads-Muster',
+      steps: [
+        { name: 'Vorlagen, Wort oder Foto wählen', text: 'Starte mit 4 Motiven, gib einen Namen ein oder lade ein eigenes JPG/PNG/WebP-Foto hoch.' },
+        { name: 'Gerades Raster oder Brick-Versetzung wählen', text: 'Nutze das gerade Raster für Anhänger und Wandbilder oder Brick für ineinandergreifende Armbänder.' },
+        { name: 'Mit 24 BeadTin-Farben malen', text: 'Klicke einzelne Perlen an, aktiviere L/R-Symmetrie und nutze die aktive Reihen-Führung.' },
+        { name: 'PNG-Vorlage & BeadTin-CSV exportieren', text: 'Lade die druckbare Grafik mit 1-Zoll-Referenzbalken und die 500er-Beutel-Einkaufsliste kostenlos herunter.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Echte 9×6 mm Perlenproportionen statt quadratischer Pixel',
+        paragraphs: [
+          'Standard-Pony-Beads messen 9 mm im Durchmesser und 6 mm entlang der Fädelachse. Auf einem quadratischen Pixelraster werden Herzen und Buchstaben beim Auffädeln verzerrt.',
+          'Pixvael rendert das echte 6×9-mm-Seitenverhältnis (2:3), unterstützt gerades sowie versetztes Brick-Raster und berechnet die benötigte Elastikbandlänge automatisch.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'beadtin-palette', title: '24 Opaque-, Neon- & Pastellfarben', body: 'Fotos automatisch auf die gewünschten Maximalfarben reduzieren und exakte Perlenmengen ablesen.' },
+      { label: 'fädelhilfe', title: 'Aktive Reihen-Führung', body: 'Hebt die aktuelle Reihe farbig hervor und zeigt die Perlenfolge von links nach rechts.' },
+      { label: 'druckfertig', title: 'PNG mit 1-Zoll-Skala & CSV', body: 'Komplett im Browser ohne Anmeldung und ohne Wasserzeichen.' },
+    ],
+    faqs: [
+      { question: 'Wann wähle ich Gerades Raster vs. Brick-Versetzung?', answer: 'Gerades Raster eignet sich für Anhänger und gerade Wandbilder, Brick-Versetzung für flache Armbänder mit versetzten Reihen.' },
+      { question: 'Werden meine Fotos hochgeladen oder mit Wasserzeichen versehen?', answer: 'Nein. Alles läuft lokal im Browser, und alle PNG/CSV-Exporte sind zu 100 % wasserzeichenfrei.' },
+      { question: 'Kann ich ein Foto oder Logo in Pony Beads umwandeln?', answer: 'Ja. Im Foto-Modus kannst du JPG/PNG/WebP hochladen und die maximale Anzahl an BeadTin-Farben im echten 9×6-mm-Format begrenzen.' },
+      { question: 'Wie berechnet Pixvael die 500er-Beutel und das Elastikband?', answer: 'Jede BeadTin-Farbe wird exakt gezählt, in Standard-500er-Beutel umgerechnet und mit dem nötigen 0,8–1,0 mm Elastikband samt Knotenreserve angezeigt.' },
+    ],
+    faqTitle: 'Häufige Fragen zum Pony-Beads-Generator',
+    webAppName: 'Pixvael Pony-Beads-Mustergenerator',
+    webAppDescription: 'Kostenloser Browser-Generator für 9×6 mm Pony-Beads-Muster mit BeadTin-Farbpalette und PNG/CSV-Export.',
+    featureList: ['Echtes 9×6 mm Seitenverhältnis', 'Gerades Raster & Brick-Modus', 'Foto-Konverter, Textmodus & 500er-Beutel-Rechner'],
+  },
   '/kandi-pattern-maker': {
     seoTitle: 'Kandi-Perlen-Generator (Peyote & Multi-Stitch) — 9×6 mm Pony Beads',
     seoDescription:

@@ -343,6 +343,51 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '29×29プレート境界線・色別必要数CSV・透かしなし印刷PNG対応のアイロンビーズ図案作成ツール。',
     featureList: ['29×29 / 58×58 / 87×87プレート対応', '32色色番マッチング＆粒数集計', '透過背景の自動空ピン保持'],
   },
+  '/pony-bead-pattern-generator': {
+    seoTitle: 'ポニービーズ図案ジェネレーター — 9×6mm 無料パターン作成＆色数計算',
+    absoluteTitle: true,
+    seoDescription:
+      '9×6mmポニービーズのキーホルダー・Kandiブレスレット・タペストリー図案をブラウザで無料作成。写真変換・文字入れ・500粒袋目安＆透かしなしPNG/CSV出力に対応。',
+    breadcrumbName: 'ポニービーズ図案',
+    heroTitle: 'ポニービーズ図案ジェネレーター（9×6mm）',
+    heroDescription:
+      '9×6mmポニービーズ実寸比率でスクエア配列・レンガ配列の図案を無料作成。写真からの減色変換、文字デザイン、必要袋数とコード長計算までブラウザ完結で透かしなし保存できます。',
+    facts: ['BeadTin 24色パレット', 'スクエア＆レンガ配列', '無料・透かしなし'],
+    note: PRIVACY_NOTE.ja,
+    howTo: {
+      name: 'ポニービーズ図案の作り方',
+      steps: [
+        { name: '見本・文字・写真からモードを選択', text: 'レインボーハートなど4種の見本、文字入力、または手持ちのJPG/PNG/WebP写真から図案を生成します。' },
+        { name: 'スクエア配列またはレンガ配列を設定', text: 'キーホルダーやパネル向けのスクエア配列、ブレスレット向けのレンガ配列を切り替え、9×6mm実寸比率でサイズを調整します。' },
+        { name: '配色調整と段別ガイド確認', text: 'BeadTin 24色から選んでマス目をクリック編集し、段別テグス通しガイドで順番を確認します。' },
+        { name: '印刷用PNG・CSV・テキスト手順を保存', text: '1インチ基準バー付きPNG図案、500粒袋目安付きCSVリスト、段別テキストレシピを無料で保存できます。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '9×6mm樽型ビーズの縦横比をそのまま再現',
+        paragraphs: [
+          '一般的なポニービーズは直径9mm×通し穴方向の幅6mmという縦長比率です。正方形のドット絵方眼で下描きすると、実際に組んだときにハートや文字が縦に引き伸ばされてしまいます。',
+          'Pixvaelは6×9mm（2:3）比率でキャンバスを描画し、スクエア配列と半粒ずらしのレンガ配列の両方に対応。必要なコード長や500粒袋数の目安も自動計算します。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '24色パレット', title: 'Opaque / Neon / Pastel対応', body: '写真変換でも最大色数を絞って手持ちのポニービーズ色に自動マッチングします。' },
+      { label: '通し順ガイド', title: '段別ハイライト＆レシピコピー', body: '現在通している段をハイライト表示し、左から右への粒数レシピをワンクリックでコピーできます。' },
+      { label: '無料書き出し', title: '1インチ基準バー付きPNG＆CSV', body: '透かしなしの印刷用図案PNGと色別ビーズ集計CSVを登録不要でダウンロードできます。' },
+    ],
+    faqs: [
+      { question: 'スクエア配列とレンガ配列はどう使い分けますか？', answer: 'キーホルダーや壁掛けパネルのように縦横がまっすぐ揃う作品にはスクエア配列、段が半粒ずつ噛み合うブレスレットや帯状パーツにはレンガ配列が向いています。' },
+      { question: '登録や透かしなしでPNG保存できますか？', answer: 'はい。すべてブラウザ内で処理され、画像アップロードもログインも不要で透かしなしPNG・CSVを保存できます。' },
+      { question: '写真やイラストをポニービーズ図案に変換できますか？', answer: 'はい。「写真から変換」モードでJPG/PNG/WebP画像を選ぶと、9×6mm比率でBeadTin 24色へ減色変換されます。' },
+      { question: '必要なビーズ袋数やコード長はどう計算されますか？', answer: '配置した粒数から色別の500粒袋目安を算出し、段数と幅・結び代を含めた0.8〜1.0mmゴム紐の必要メートル数を自動表示します。' },
+    ],
+    faqTitle: 'ポニービーズ図案ジェネレーターのよくある質問',
+    webAppName: 'Pixvael ポニービーズ図案ジェネレーター',
+    webAppDescription: '9×6mmポニービーズ向けの無料オンライン図案メーカー。写真変換・文字作成・PNG/CSV出力対応。',
+    featureList: ['9×6mm実寸比率レンダリング', 'スクエア配列・レンガ配列対応', '写真変換＆500粒袋数・コード長計算'],
+  },
   '/kandi-pattern-maker': {
     seoTitle: 'Kandi ブレスレット・ペヨーテステッチ ビーズ図案メーカー',
     absoluteTitle: true,
@@ -1081,6 +1126,51 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '29×29 페그보드 규격과 32색 비즈 수량 계산을 지원하는 무료 펄러비즈 도안 생성기.',
     featureList: ['29×29 / 58×58 / 87×87 판 프리셋', '32색 색상별 개수 CSV', '투명 배경 빈 칸 유지'],
   },
+  '/pony-bead-pattern-generator': {
+    seoTitle: '포니비즈 도안 생성기 — 9×6mm 무료 비즈 패턴 & 수량 계산기',
+    absoluteTitle: true,
+    seoDescription:
+      '9×6mm 포니비즈 키링, 팔찌, 비즈 태피스트리 도안을 브라우저에서 무료로 만드세요. 사진 변환, 글자 도안, 500개입 봉투 계산 및 워터마크 없는 PNG/CSV 저장 지원.',
+    breadcrumbName: '포니비즈 도안 생성기',
+    heroTitle: '포니비즈 도안 생성기 (9×6mm)',
+    heroDescription:
+      '9×6mm 포니비즈 실제 비율로 직사각 격자와 벽돌 엇갈림 도안을 설계하세요. 사진 변환, 이름/문구 생성, 우레탄줄 길이 및 색상별 수량 계산 후 워터마크 없이 PNG/CSV로 저장할 수 있습니다.',
+    facts: ['BeadTin 24색 팔레트', '직사각 & 벽돌 배열', '무료 · 워터마크 없음'],
+    note: PRIVACY_NOTE.ko,
+    howTo: {
+      name: '포니비즈 도안 만드는 방법',
+      steps: [
+        { name: '기본 패턴, 글자 또는 사진 선택', text: '레인보우 하트 등 4종 기본 도안, 영문/숫자 입력, 또는 JPG/PNG/WebP 사진 업로드 중 하나를 선택하세요.' },
+        { name: '직사각 격자 또는 벽돌 엇갈림 선택', text: '키링·태피스트리는 직사각 격자, 팔찌·배너는 벽돌 엇갈림을 선택해 9×6mm 비율로 크기를 맞춥니다.' },
+        { name: '색상 편집 및 줄별 추적기 사용', text: '24가지 BeadTin 색상을 골라 격자를 클릭해 수정하고 실시간 줄별 꿰기 추적기로 순서를 확인하세요.' },
+        { name: '인쇄용 PNG, CSV 및 순서표 저장', text: '1인치 기준 막대가 포함된 PNG 도안과 500개입 봉투 수량 CSV를 무료로 다운로드합니다.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '정사각형 픽셀이 아닌 실제 9×6mm 포니비즈 비율',
+        paragraphs: [
+          '표준 포니비즈는 지름 9mm, 구멍 방향 너비 6mm의 직사각 배럴 형태입니다. 일반 1:1 정사각 모눈에 그리면 실제 제작 시 하트나 글자가 세로로 길게 늘어집니다.',
+          'Pixvael은 실제 6×9mm(2:3) 비율과 직사각/벽돌 배열을 모두 지원하며, 예상 우레탄줄 길이와 색상별 수량을 즉시 계산해 줍니다.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '24색 팔레트', title: 'Opaque · Neon · Pastel 지원', body: '사진을 올리면 보유한 비즈 개수에 맞춰 최대 색상 수를 조절해 자동 매칭합니다.' },
+      { label: '줄별 가이드', title: '실시간 하이라이트 & 순서 복사', body: '현재 작업 중인 줄을 강조 표시하고 왼쪽→오른쪽 비즈 꿰기 순서를 한 번에 복사할 수 있습니다.' },
+      { label: '무료 내보내기', title: '워터마크 없는 PNG & CSV', body: '회원가입이나 서버 업로드 없이 인쇄용 도안 PNG와 색상별 수량 CSV를 바로 저장하세요.' },
+    ],
+    faqs: [
+      { question: '직사각 격자와 벽돌 엇갈림은 언제 쓰나요?', answer: '키링이나 벽걸이 패널처럼 줄이 반듯하게 정렬되는 작품에는 직사각 격자를, 비즈가 서로 맞물리는 팔찌나 배너에는 벽돌 엇갈림을 사용하세요.' },
+      { question: '완전 무료이고 워터마크가 없나요?', answer: '네, 모든 처리는 브라우저에서 로컬로 실행되며 로그인이나 워터마크 없이 PNG 및 CSV를 다운로드할 수 있습니다.' },
+      { question: '사진이나 캐릭터 이미지를 포니비즈 도안으로 바꿀 수 있나요?', answer: '네. 사진 변환 모드에서 JPG/PNG/WebP 이미지를 올리면 9×6mm 비율에 맞춰 BeadTin 24색으로 자동 변환됩니다.' },
+      { question: '500개입 봉투 수와 우레탄줄 길이는 어떻게 계산되나요?', answer: '색상별 사용 개수를 바탕으로 500개입 봉투 수량을 산출하며, 매듭 여유분(35cm)을 포함한 0.8~1.0mm 우레탄줄 길이를 자동 계산합니다.' },
+    ],
+    faqTitle: '포니비즈 도안 생성기 자주 묻는 질문',
+    webAppName: 'Pixvael 포니비즈 도안 생성기',
+    webAppDescription: '9×6mm 포니비즈 키링과 팔찌를 위한 무료 브라우저 도안 생성기.',
+    featureList: ['9×6mm 실제 비율 렌더링', '직사각 격자 및 벽돌 엇갈림 모드', '사진 변환 및 500개입 봉투·우레탄줄 계산'],
+  },
   '/kandi-pattern-maker': {
     seoTitle: '캔디 비즈 팔찌 도안 — 페요테·멀티스티치 포니비즈 메이커',
     absoluteTitle: true,
@@ -1817,6 +1907,51 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Generador gratuito de patrones Hama y Perler Beads en placas de 29×29.',
     featureList: ['Placas 29×29 hasta 87×87', '32 colores con CSV de cuentas', 'Sin marcas de agua'],
   },
+  '/pony-bead-pattern-generator': {
+    seoTitle: 'Generador de Patrones Pony Beads Gratis — Cuentas 9×6mm y BeadTin',
+    absoluteTitle: true,
+    seoDescription:
+      'Crea patrones gratis de pony beads (9×6 mm) para llaveros, pulseras Kandi y tapices. Convierte fotos, diseña nombres, calcula bolsas BeadTin y exporta PNG/CSV sin marca de agua.',
+    breadcrumbName: 'Patrones Pony Beads',
+    heroTitle: 'Generador de patrones de pony beads (9×6mm)',
+    heroDescription:
+      'Diseña llaveros, pulseras y paneles de pony beads 9×6 mm directamente en tu navegador. Convierte fotos a colores BeadTin, crea textos, calcula cordón elástico y descarga gráficos PNG imprimibles sin marcas de agua.',
+    facts: ['24 colores BeadTin 9×6mm', 'Cuadrícula recta y Brick', 'gratis · sin marca de agua'],
+    note: PRIVACY_NOTE.es,
+    howTo: {
+      name: 'Cómo crear un patrón de pony beads 9×6mm',
+      steps: [
+        { name: 'Elige Diseños base, Nombre o Foto', text: 'Empieza con 4 plantillas listas, escribe un texto personalizado o sube cualquier imagen JPG/PNG/WebP.' },
+        { name: 'Selecciona Cuadrícula recta o Escalonado Brick', text: 'Usa cuadrícula recta para llaveros y tapices, o escalonado Brick para pulseras planas con proporción real 9×6 mm.' },
+        { name: 'Pinta con 24 colores BeadTin y sigue las filas', text: 'Haz clic para editar cuentas individuales, activa la simetría espejo y avanza fila por fila con el rastreador activo.' },
+        { name: 'Exporta PNG imprimible, CSV o guía de texto', text: 'Descarga el gráfico con escala de 1 pulgada, lista de bolsas de 500 cuentas y guía de ensartado.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Diseñado para proporciones reales de pony beads 9×6mm',
+        paragraphs: [
+          'Las cuentas pony estándar miden 9 mm de diámetro por 6 mm de ancho en el eje del hilo. Si diseñas sobre una cuadrícula cuadrada 1:1, los corazones y letras se verán estirados al armarlos.',
+          'Pixvael modela la proporción exacta 6×9 mm (2:3), permite alternar entre cuadrícula recta y escalonado Brick, y calcula automáticamente el cordón elástico y las bolsas de 500 cuentas.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'paleta beadtin', title: '24 tonos Opaque, Neon y Pastel', body: 'Cuantiza fotos o pinta directamente y consulta el conteo exacto por código BeadTin.' },
+      { label: 'guía de ensartado', title: 'Rastreador de fila activa', body: 'Resalta la fila actual en el lienzo y lee la fórmula de izquierda a derecha sin perderte.' },
+      { label: 'listo para imprimir', title: 'PNG con escala 1″ y CSV gratis', body: 'Exporta gráficos nítidos sin marca de agua ni registro obligatorio.' },
+    ],
+    faqs: [
+      { question: '¿Cuándo usar cuadrícula recta vs. escalonado Brick?', answer: 'Usa cuadrícula recta para llaveros y paneles verticales alineados, y escalonado Brick para pulseras donde las filas encajan a media cuenta.' },
+      { question: '¿Es gratis y sin marcas de agua?', answer: 'Sí, todo se procesa localmente en tu navegador sin subir imágenes ni añadir marcas de agua.' },
+      { question: '¿Puedo convertir una foto o logotipo en patrón de pony beads?', answer: 'Sí. En el modo Foto puedes subir JPG/PNG/WebP y limitar entre 2 y 16 colores BeadTin en proporción real 9×6 mm.' },
+      { question: '¿Cómo se calculan las bolsas de 500 cuentas y el cordón?', answer: 'Pixvael suma cada código BeadTin para estimar bolsas de 500 unidades y calcula los metros de cordón elástico de 0.8–1.0 mm incluyendo margen para nudos.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre pony beads',
+    webAppName: 'Generador de Patrones Pony Beads Pixvael',
+    webAppDescription: 'Herramienta gratuita en navegador para diseñar patrones 9×6mm de pony beads con paleta BeadTin y exportación PNG/CSV.',
+    featureList: ['Proporción real 9×6mm', 'Modos Cuadrícula recta y Brick', 'Conversor de fotos, textos y cálculo de bolsas BeadTin'],
+  },
   '/kandi-pattern-maker': {
     seoTitle: 'Creador de Patrones Kandi Gratis — Pulseras Peyote y Multi-Stitch',
     absoluteTitle: true,
@@ -2548,6 +2683,51 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppName: 'Pixvael Gerador Perler Beads',
     webAppDescription: 'Gerador gratuito de padrões Perler e Hama Beads em placas 29×29.',
     featureList: ['Presets 29×29 a 87×87', '32 cores e lista CSV', 'Exportação sem marca d’água'],
+  },
+  '/pony-bead-pattern-generator': {
+    seoTitle: 'Gerador de Moldes Pony Beads Grátis — Miçangas 9×6mm e BeadTin',
+    absoluteTitle: true,
+    seoDescription:
+      'Crie gráficos grátis de pony beads (9×6 mm) para chaveiros, pulseiras Kandi e painéis. Converta fotos, gere nomes, calcule pacotes BeadTin e exporte PNG/CSV sem marca d’água.',
+    breadcrumbName: 'Moldes Pony Beads',
+    heroTitle: 'Gerador de moldes de pony beads (9×6mm)',
+    heroDescription:
+      'Crie chaveiros, pulseiras e painéis de pony beads 9×6 mm direto no navegador. Converta fotos para cores BeadTin, escreva nomes, calcule fio elástico e baixe gráficos PNG para imprimir sem marca d’água.',
+    facts: ['24 cores BeadTin 9×6mm', 'Grade reta e Brick', 'grátis · sem marca d’água'],
+    note: PRIVACY_NOTE['pt-BR'],
+    howTo: {
+      name: 'Como fazer um molde de pony beads 9×6mm',
+      steps: [
+        { name: 'Escolha Modelos base, Nome ou Foto', text: 'Comece com 4 moldes prontos, digite uma palavra personalizada ou envie uma imagem JPG/PNG/WebP.' },
+        { name: 'Defina Grade reta ou Escalonado Brick', text: 'Use grade reta para chaveiros e painéis, ou Brick para pulseiras planas na proporção real 9×6 mm.' },
+        { name: 'Pinte com 24 cores BeadTin e acompanhe as fileiras', text: 'Clique nas miçangas para editar, ative o espelho E/D e siga o rastreador de fileira ativa.' },
+        { name: 'Exporte PNG imprimível, CSV ou guia em texto', text: 'Baixe o gráfico com barra de escala de 1 polegada, estimativa de pacotes de 500 unidades e guia por fileira.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Feito para a proporção real das miçangas pony 9×6mm',
+        paragraphs: [
+          'Miçangas pony padrão medem 9 mm de diâmetro por 6 mm de largura no eixo do fio. Desenhar em grade quadrada 1:1 distorce corações e letras na hora de montar.',
+          'O Pixvael renderiza a proporção exata 6×9 mm (2:3), oferece modos Grade reta e Brick, e calcula o comprimento de fio elástico e pacotes de 500 miçangas.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'paleta beadtin', title: '24 tons Opaque, Neon e Pastel', body: 'Converta fotos ou pinte à mão com contagem exata por código BeadTin.' },
+      { label: 'guia de montagem', title: 'Rastreador de fileira ativa', body: 'Destaque a fileira atual no gráfico e leia a sequência da esquerda para a direita.' },
+      { label: 'pronto para imprimir', title: 'PNG com escala 1″ e CSV grátis', body: 'Exporte gráficos limpos sem marca d’água e sem precisar criar conta.' },
+    ],
+    faqs: [
+      { question: 'Quando usar Grade reta ou Escalonado Brick?', answer: 'Use Grade reta para chaveiros e painéis alinhados e Brick para pulseiras em que as fileiras se encaixam em meio ponto.' },
+      { question: 'O gerador é gratuito e sem marca d’água?', answer: 'Sim, tudo roda localmente no navegador sem upload de fotos e sem marca d’água.' },
+      { question: 'Posso converter uma foto em molde de pony beads?', answer: 'Sim. No modo Foto, envie qualquer JPG/PNG/WebP e ajuste o limite de cores BeadTin na proporção real 9×6 mm.' },
+      { question: 'Como é feito o cálculo de pacotes de 500 unidades e fio?', answer: 'O Pixvael conta cada código BeadTin para estimar pacotes de 500 miçangas e calcula os metros de fio elástico 0,8–1,0 mm com sobra para nós.' },
+    ],
+    faqTitle: 'Perguntas frequentes sobre pony beads',
+    webAppName: 'Gerador de Moldes Pony Beads Pixvael',
+    webAppDescription: 'Ferramenta gratuita no navegador para criar moldes 9×6mm de pony beads com paleta BeadTin e exportação PNG/CSV.',
+    featureList: ['Proporção real 9×6mm', 'Modos Grade reta e Brick', 'Conversor de fotos, texto e cálculo de pacotes BeadTin'],
   },
   '/kandi-pattern-maker': {
     seoTitle: 'Criador de Gráficos Kandi Grátis — Pulseiras Peyote e Multi-Stitch',

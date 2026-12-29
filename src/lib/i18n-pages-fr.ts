@@ -555,6 +555,50 @@ export const FR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Générateur gratuit de grilles de crochet mosaïque overlay 2 couleurs avec symboles X, recette US/UK et métrage.',
     featureList: ['Logique overlay mosaïque dès le Rang 3', 'Convertisseur photo 2 couleurs sans conflit', 'Recette US/UK & export PNG/TXT/CSV'],
   },
+  '/pony-bead-pattern-generator': {
+    seoTitle: 'Générateur de Modèles Pony Beads Gratuit — Perles 9×6 mm BeadTin',
+    seoDescription:
+      'Créez gratuitement des grilles de pony beads (9×6 mm) pour porte-clés, bracelets Kandi et tapisseries. Convertissez vos photos, calculez les sachets BeadTin et exportez en PNG/CSV sans filigrane.',
+    breadcrumbName: 'Grilles Pony Beads',
+    heroTitle: 'Générateur de modèles pony beads (9×6 mm)',
+    heroDescription:
+      'Concevez des porte-clés, bracelets et panneaux en pony beads 9×6 mm directement dans votre navigateur. Convertissez vos photos aux couleurs BeadTin, générez des prénoms et exportez vos grilles PNG sans filigrane.',
+    facts: ['24 couleurs BeadTin 9×6mm', 'Grille droite & Brick', 'gratuit · sans filigrane'],
+    note: FR_PRIVACY_NOTE,
+    howTo: {
+      name: 'Comment créer un modèle de pony beads 9×6 mm',
+      steps: [
+        { name: 'Choisissez Motifs, Prénom ou Photo', text: 'Partez de 4 motifs prêts à l’emploi, saisissez un mot personnalisé ou importez une photo JPG/PNG/WebP.' },
+        { name: 'Réglez Grille droite ou Décalé Brick', text: 'Utilisez la grille droite pour porte-clés et panneaux, ou Brick pour bracelets plats aux proportions réelles 9×6 mm.' },
+        { name: 'Peignez avec 24 couleurs BeadTin', text: 'Cliquez sur chaque perle pour modifier, activez le miroir G/D et suivez le guide rang par rang.' },
+        { name: 'Exportez PNG imprimable & liste CSV', text: 'Téléchargez votre grille avec règle d’échelle 1 pouce, estimation en sachets de 500 perles et guide d’enfilage.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Des proportions réelles 9×6 mm plutôt que des pixels carrés',
+        paragraphs: [
+          'Les perles pony standard mesurent 9 mm de diamètre pour 6 mm de largeur dans l’axe du fil. Dessiner sur une grille carrée 1:1 étire les cœurs et les lettres une fois enfilés.',
+          'Pixvael restitue le ratio exact 6×9 mm (2:3), gère les grilles droites et décalées Brick, et calcule la longueur de fil élastique ainsi que le nombre de sachets de 500 perles.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'palette beadtin', title: '24 nuances Opaque, Neon & Pastel', body: 'Convertissez vos photos en limitant le nombre de couleurs pour correspondre à votre boîte de perles.' },
+      { label: 'guide d’enfilage', title: 'Suivi du rang actif', body: 'Surligne le rang en cours sur la grille et affiche la séquence exacte de gauche à droite.' },
+      { label: 'prêt à imprimer', title: 'PNG avec échelle 1″ & CSV', body: 'Traitement 100 % local sans inscription et sans aucun filigrane.' },
+    ],
+    faqs: [
+      { question: 'Quand utiliser la grille droite ou le décalé Brick ?', answer: 'La grille droite convient aux porte-clés et panneaux alignés ; le mode Brick est idéal pour les bracelets plats à rangs décalés.' },
+      { question: 'Est-ce gratuit et sans filigrane ?', answer: 'Oui, tout s’exécute localement dans votre navigateur sans envoi de fichier ni filigrane sur les exports PNG et CSV.' },
+      { question: 'Puis-je convertir une photo en grille de pony beads ?', answer: 'Oui. En mode Photo, importez un JPG/PNG/WebP et limitez le nombre de couleurs BeadTin au format réel 9×6 mm.' },
+      { question: 'Comment sont calculés les sachets de 500 perles et le fil ?', answer: 'Pixvael compte chaque nuance BeadTin pour estimer les sachets de 500 perles et calcule la longueur de fil élastique 0,8–1,0 mm avec marge pour les nœuds.' },
+    ],
+    faqTitle: 'Questions fréquentes sur les pony beads',
+    webAppName: 'Générateur de Modèles Pony Beads Pixvael',
+    webAppDescription: 'Outil gratuit dans le navigateur pour créer des grilles de pony beads 9×6 mm avec palette BeadTin et export PNG/CSV.',
+    featureList: ['Proportions réelles 9×6 mm', 'Modes Grille droite & Brick', 'Convertisseur photo, prénoms et calcul sachets BeadTin'],
+  },
   '/kandi-pattern-maker': {
     seoTitle: 'Générateur de Grilles Kandi (Peyote & Multi-Stitch) — Perles 9×6 mm',
     seoDescription:

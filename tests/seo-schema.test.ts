@@ -10,16 +10,23 @@ import {
   buildWebSiteSchema,
 } from '../src/lib/structured-data';
 
-test('sitemap includes all 132 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
+test('sitemap includes all 139 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
-  assert.equal(urls.length, 132);
+  assert.equal(urls.length, 139);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://pixvael.com'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-editor'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-templates'));
   assert.ok(urls.includes('https://pixvael.com/perler-bead-patterns'));
   assert.ok(urls.includes('https://pixvael.com/bead-loom-pattern-maker'));
+  assert.ok(urls.includes('https://pixvael.com/pony-bead-pattern-generator'));
+  assert.ok(urls.includes('https://pixvael.com/ja/pony-bead-pattern-generator'));
+  assert.ok(urls.includes('https://pixvael.com/ko/pony-bead-pattern-generator'));
+  assert.ok(urls.includes('https://pixvael.com/es/pony-bead-pattern-generator'));
+  assert.ok(urls.includes('https://pixvael.com/pt-BR/pony-bead-pattern-generator'));
+  assert.ok(urls.includes('https://pixvael.com/de/pony-bead-pattern-generator'));
+  assert.ok(urls.includes('https://pixvael.com/fr/pony-bead-pattern-generator'));
   assert.ok(urls.includes('https://pixvael.com/cross-stitch-font-generator'));
   assert.ok(urls.includes('https://pixvael.com/diamond-painting-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/knitting-graph-paper'));
