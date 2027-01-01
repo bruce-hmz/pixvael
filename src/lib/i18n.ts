@@ -27,6 +27,7 @@ export const LOCALIZED_ROUTES = [
   '/pixel-art-templates',
   '/pixel-art-converter',
   '/minecraft-pixel-art-generator',
+  '/minecraft-circle-generator',
   '/minecraft-banner-letters',
   '/perler-bead-pattern-maker',
   '/perler-bead-patterns',
@@ -187,6 +188,7 @@ export type ShellCopy = {
       converter: string;
       spreadsheet: string;
       mcGenerator: string;
+      mcCircle: string;
       mcBanners: string;
       perler: string;
       perlerPatterns: string;
@@ -248,6 +250,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         converter: 'Pixel Art Converter',
         spreadsheet: 'Spreadsheet Pixel Art (.xlsx)',
         mcGenerator: 'Minecraft Pixel Art Generator',
+        mcCircle: 'Minecraft Circle Generator',
         mcBanners: 'Minecraft Banner Letters',
         perler: 'Perler Bead Pattern Maker',
         perlerPatterns: 'Free Perler Bead Patterns',
@@ -321,6 +324,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/minecraft-pixel-art-generator',
           title: 'Minecraft Pixel Art Generator',
           desc: 'Map any photo to 52 real Minecraft blocks and export .litematic, .mcstructure, or .schematic.',
+        },
+        {
+          href: '/minecraft-circle-generator',
+          title: 'Minecraft Circle Generator',
+          desc: 'Pixel circles, ovals, thick rings, domes & 3D spheres with 64-stacks and PNG/CSV.',
         },
         {
           href: '/minecraft-banner-letters',
@@ -430,6 +438,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         converter: 'ドット絵コンバーター',
         spreadsheet: 'Excel ドット絵 (.xlsx)',
         mcGenerator: 'マイクラ ドット絵メーカー',
+        mcCircle: 'マイクラ 円・球体ジェネレーター',
         mcBanners: 'マイクラ 旗アルファベット',
         perler: 'アイロンビーズ 図案メーカー',
         perlerPatterns: '無料アイロンビーズ図案集',
@@ -476,6 +485,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/minecraft-pixel-art-generator',
           title: 'マイクラ ドット絵メーカー',
           desc: '52種類の実ブロックに変換し、.litematic・.mcstructure・.schematic を書き出し。',
+        },
+        {
+          href: '/minecraft-circle-generator',
+          title: 'マイクラ 円・球体ジェネレーター',
+          desc: '直径3〜64の円・楕円・ドーム・3D球体の設計図、64スタック計算、PNG/CSV出力。',
         },
         {
           href: '/minecraft-banner-letters',
@@ -580,6 +594,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         converter: '픽셀 아트 변환기',
         spreadsheet: '엑셀 픽셀 아트 (.xlsx)',
         mcGenerator: '마크 도트 변환기',
+        mcCircle: '마크 원·구체 생성기',
         mcBanners: '마크 현수막 알파벳',
         perler: '펄러비즈 도안 만들기',
         perlerPatterns: '무료 펄러비즈 도안 모음',
@@ -626,6 +641,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/minecraft-pixel-art-generator',
           title: '마크 도트 변환기',
           desc: '52종 마인크래프트 블록 매핑 및 .litematic·.mcstructure·.schematic 내보내기.',
+        },
+        {
+          href: '/minecraft-circle-generator',
+          title: '마크 원·구체 도안 생성기',
+          desc: '지름 3–64 원·타원·돔·3D 구체 층별 설계도, 64스택 계산, PNG/CSV 저장.',
         },
         {
           href: '/minecraft-banner-letters',
@@ -730,6 +750,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         converter: 'Conversor de Pixel Art',
         spreadsheet: 'Pixel Art en Excel (.xlsx)',
         mcGenerator: 'Generador Pixel Art Minecraft',
+        mcCircle: 'Generador de Círculos Minecraft',
         mcBanners: 'Letras en Estandartes Minecraft',
         perler: 'Patrones Hama / Perler Beads',
         perlerPatterns: 'Patrones Hama Beads Gratis',
@@ -778,6 +799,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/minecraft-pixel-art-generator',
           title: 'Generador Pixel Art Minecraft',
           desc: 'Mapea fotos a 52 bloques reales y exporta .litematic, .mcstructure y .schematic.',
+        },
+        {
+          href: '/minecraft-circle-generator',
+          title: 'Generador de Círculos Minecraft',
+          desc: 'Círculos, óvalos, cúpulas y esferas 3D por capas con stacks de 64 y PNG/CSV.',
         },
         {
           href: '/minecraft-banner-letters',
@@ -882,6 +908,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         converter: 'Conversor de Pixel Art',
         spreadsheet: 'Pixel Art no Excel (.xlsx)',
         mcGenerator: 'Gerador Pixel Art Minecraft',
+        mcCircle: 'Gerador de Círculos Minecraft',
         mcBanners: 'Letras em Estandartes Minecraft',
         perler: 'Gráficos Perler / Hama Beads',
         perlerPatterns: 'Gráficos Perler Beads Grátis',
@@ -930,6 +957,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/minecraft-pixel-art-generator',
           title: 'Gerador de Pixel Art Minecraft',
           desc: 'Mapeie imagens em 52 blocos reais e exporte .litematic, .mcstructure e .schematic.',
+        },
+        {
+          href: '/minecraft-circle-generator',
+          title: 'Gerador de Círculos Minecraft',
+          desc: 'Círculos, ovais, cúpulas e esferas 3D por camadas com packs de 64 e PNG/CSV.',
         },
         {
           href: '/minecraft-banner-letters',
@@ -1034,6 +1066,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         converter: 'Pixel-Art-Konverter',
         spreadsheet: 'Tabellen-Pixel-Art (.xlsx)',
         mcGenerator: 'Minecraft-Pixel-Art-Generator',
+        mcCircle: 'Minecraft-Kreis-Generator',
         mcBanners: 'Minecraft-Banner-Buchstaben',
         perler: 'Hama- & Perler-Vorlagen',
         perlerPatterns: 'Kostenlose Bügelperlen-Muster',
@@ -1082,6 +1115,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/minecraft-pixel-art-generator',
           title: 'Minecraft-Pixel-Art-Generator',
           desc: 'Fotos auf 52 echte Blöcke mappen und als .litematic, .mcstructure oder .schematic exportieren.',
+        },
+        {
+          href: '/minecraft-circle-generator',
+          title: 'Minecraft-Kreis- & Kugel-Generator',
+          desc: 'Pixelkreise, Ovale, Kuppeln & 3D-Kugeln bis 64 Blöcke mit 64er-Stacks und PNG/CSV.',
         },
         {
           href: '/minecraft-banner-letters',
@@ -1186,6 +1224,7 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
         converter: 'Convertisseur Pixel Art',
         spreadsheet: 'Pixel Art sur Excel (.xlsx)',
         mcGenerator: 'Générateur Pixel Art Minecraft',
+        mcCircle: 'Générateur de Cercles Minecraft',
         mcBanners: 'Lettres sur Bannières Minecraft',
         perler: 'Grilles Perles Hama / Perler',
         perlerPatterns: 'Modèles Perles Gratuits',
@@ -1234,6 +1273,11 @@ export const SHELL_COPY: Record<Locale, ShellCopy> = {
           href: '/minecraft-pixel-art-generator',
           title: 'Générateur Pixel Art Minecraft',
           desc: 'Convertissez vos photos en 52 vrais blocs avec export .litematic, .mcstructure et .schematic.',
+        },
+        {
+          href: '/minecraft-circle-generator',
+          title: 'Générateur de Cercles Minecraft',
+          desc: 'Cercles, ovales, dômes et sphères 3D par couches avec stacks de 64 et PNG/CSV.',
         },
         {
           href: '/minecraft-banner-letters',

@@ -10,10 +10,10 @@ import {
   buildWebSiteSchema,
 } from '../src/lib/structured-data';
 
-test('sitemap includes all 139 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
+test('sitemap includes all 146 canonical routes without trailing slashes, duplicates, or redirected URLs', () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
-  assert.equal(urls.length, 139);
+  assert.equal(urls.length, 146);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes('https://pixvael.com'));
   assert.ok(urls.includes('https://pixvael.com/pixel-art-editor'));
@@ -67,6 +67,13 @@ test('sitemap includes all 139 canonical routes without trailing slashes, duplic
   assert.ok(urls.includes('https://pixvael.com/fr/filet-crochet-pattern-maker'));
   assert.ok(urls.includes('https://pixvael.com/fr/spreadsheet-pixel-art'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art-generator'));
+  assert.ok(urls.includes('https://pixvael.com/minecraft-circle-generator'));
+  assert.ok(urls.includes('https://pixvael.com/ja/minecraft-circle-generator'));
+  assert.ok(urls.includes('https://pixvael.com/ko/minecraft-circle-generator'));
+  assert.ok(urls.includes('https://pixvael.com/es/minecraft-circle-generator'));
+  assert.ok(urls.includes('https://pixvael.com/pt-BR/minecraft-circle-generator'));
+  assert.ok(urls.includes('https://pixvael.com/de/minecraft-circle-generator'));
+  assert.ok(urls.includes('https://pixvael.com/fr/minecraft-circle-generator'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-banner-letters'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-pixel-art'));
   assert.ok(urls.includes('https://pixvael.com/minecraft-map-art-generator'));

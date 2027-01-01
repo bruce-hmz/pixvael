@@ -219,6 +219,50 @@ export const FR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Générateur image vers blocs Minecraft avec 52 blocs, éditeur intégré et export .litematic / .mcstructure / .schematic.',
     featureList: ['52 blocs Minecraft avec filtre Survie', 'Export .litematic, .mcstructure & .schematic', 'Suivi par zones & liste de stacks'],
   },
+  '/minecraft-circle-generator': {
+    seoTitle: 'Générateur de Cercles Minecraft Gratuit — Cercles, Ovales, Dômes & Sphères',
+    seoDescription:
+      'Générez des cercles, ovales, anneaux épais, dômes et sphères 3D Minecraft jusqu’à 64×64 blocs. Centre 1×1 ou 2×2, stacks de 64, segments et export PNG/CSV sans filigrane.',
+    breadcrumbName: 'Cercles Minecraft',
+    heroTitle: 'Générateur de cercles & sphères Minecraft',
+    heroDescription:
+      'Créez des cercles pixelisés, ovales, tours épaisses, dômes et sphères 3D jusqu’à 64×64 blocs dans votre navigateur — avec calcul des stacks de 64, segments par quart et export PNG/CSV.',
+    facts: ['Cercles 2D & Sphères 3D', 'Compteur de stacks de 64', 'gratuit · sans filigrane'],
+    note: FR_MC_NOTE,
+    howTo: {
+      name: 'Comment construire un cercle ou une sphère dans Minecraft',
+      steps: [
+        { name: 'Choisir Cercle, Ellipse, Sphère ou Dôme', text: 'Sélectionnez un plan 2D pour vos tours et portails, ou une sphère/dôme 3D couche par couche.' },
+        { name: 'Régler le diamètre (3–64) et le contour', text: 'Alternez entre Contour fin, Bord épais (sans espace diagonal), Plein ou Anneau épais.' },
+        { name: 'Lire les segments et stacks de 64', text: 'Surlignez un quart du cercle pour compter une seule suite (ex. 5 · 3 · 2 · 1) et la répéter 4×.' },
+        { name: 'Exporter le plan PNG ou CSV', text: 'Téléchargez la grille nette avec axes centraux ou le tableau CSV couche par couche.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Pensé pour le mode Survie : parité centrale, segments & calque fantôme 3D',
+        paragraphs: [
+          'Compter les blocs d’un grand dôme Minecraft est source d’erreurs. Pixvael met en évidence le quart supérieur droit et affiche la séquence exacte des séries de blocs.',
+          'En mode 3D, activez l’aperçu fantôme de la couche précédente pour poser chaque nouvel anneau au bon endroit.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'plans 2d & 3d', title: 'Cercles, Ovales, Dômes & Sphères', body: 'Passez instantanément des plans 2D aux coupes 3D couche par couche jusqu’à 64 blocs.' },
+      { label: 'calcul survie', title: 'Stacks de 64 & Segments', body: 'Total de blocs, nombre de stacks de 64, centre 1×1 vs 2×2 et segments copiables.' },
+      { label: 'prêt à exporter', title: 'PNG & CSV sans filigrane', body: 'Plans haute netteté avec grille de 5 blocs et axes rouges centraux.' },
+    ],
+    faqs: [
+      { question: 'Quelle différence entre diamètre impair et pair ?', answer: 'Un diamètre impair (ex. 15 ou 21) possède un bloc central unique 1×1, tandis qu’un diamètre pair (ex. 16 ou 32) a un centre 2×2 idéal pour les doubles portes.' },
+      { question: 'Contour fin ou Bord épais pour une tour ?', answer: 'Le contour fin utilise le minimum de blocs en diagonale ; le bord épais supprime les espaces diagonaux pour des murs pleins.' },
+      { question: 'Comment construire une sphère 3D couche par couche ?', answer: 'Sélectionnez Sphère (Couches 3D) et utilisez le curseur d’étage avec l’aperçu fantôme de la couche inférieure.' },
+      { question: 'Ce générateur de cercles Minecraft est-il gratuit ?', answer: 'Oui, 100 % local dans votre navigateur, sans inscription ni filigrane.' },
+    ],
+    faqTitle: 'Questions fréquentes sur les cercles Minecraft',
+    webAppName: 'Pixvael Générateur de Cercles Minecraft',
+    webAppDescription: 'Générateur gratuit en ligne de cercles, ovales, dômes et sphères 3D Minecraft avec stacks de 64 et export PNG/CSV.',
+    featureList: ['Cercles 2D, ellipses, dômes & sphères 3D', 'Contour fin, épais, plein & anneau', 'Calculateur de stacks de 64 & export PNG/CSV'],
+  },
   '/minecraft-banner-letters': {
     seoTitle: 'Lettres sur Bannières Minecraft — Recettes A–Z & Commandes /give',
     seoDescription:

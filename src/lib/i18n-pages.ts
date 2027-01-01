@@ -243,6 +243,50 @@ const JA_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '画像をマイクラブロックに変換し、.litematic・.mcstructure・材料表を無料出力。',
     featureList: ['52種マイクラブロック対応', '1ブロック手直しエディター', 'サバイバル必要スタックCSV', '.litematic/.mcstructure/.schematic出力'],
   },
+  '/minecraft-circle-generator': {
+    seoTitle: 'マイクラ 円・球体ジェネレーター 無料 — 円・楕円・ドーム設計図',
+    seoDescription:
+      'マイクラ（Minecraft）の円・楕円・厚壁リング・ドーム・3D球体（直径3〜64）を無料生成。1×1/2×2中心判定、64スタック計算、象限ブロック列、透かしなしPNG/CSV保存。',
+    breadcrumbName: 'マイクラ 円ジェネレーター',
+    heroTitle: 'マイクラ 円・球体ジェネレーター',
+    heroDescription:
+      '直径3〜64ブロックのマイクラ用「円・楕円・厚壁リング・ドーム・3D球体」設計図をブラウザ上で即時生成。1×1/2×2中心表示、64スタック数、象限ブロック列、透かしなしPNG/CSVに対応。',
+    facts: ['円・楕円・3D球体対応', '64スタック＆象限カウント', '完全無料・透かしなし'],
+    note: MC_NOTE.ja,
+    howTo: {
+      name: 'マイクラで円や球体を作る手順',
+      steps: [
+        { name: '円・楕円・球体・ドームを選択', text: '塔やネザーゲートには2D円/楕円、屋根やモニュメントには層別3D球体/ドームを選びます。' },
+        { name: '直径（3〜64）と輪郭スタイルを設定', text: '標準1ブロック輪郭・太線（斜め隙間なし）・塗りつぶし・指定厚みリングから選べます。' },
+        { name: '象限ブロック列と64スタックを確認', text: '右上1/4象限のハイライトで連続ブロック数（例：5 · 3 · 2 · 1）を確認し、4方向に反転配置します。' },
+        { name: '設計図PNGまたは資材CSVを保存', text: '中心クロスヘア付きの透かしなしPNGや、3D段別の資材CSVをワンクリック保存できます。' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'サバイバル建築向け：奇数/偶数中心・象限カウント・1段下ゴースト',
+        paragraphs: [
+          '大きなマイクラのドームや塔を組むとき、画面のマス目を1つずつ数えるとミスが起きやすくなります。Pixvaelは1/4象限を強調し、連続ブロック列を表示するため、1つの弧を数えて4回対称に置くだけで正確に組めます。',
+          '3D球体・ドームモードでは1段下のリングを薄く重ねて表示できるため、上の段をどこに積むか迷いません。',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '2d & 3d 設計図', title: '円・楕円・ドーム・球体', body: '直径3〜64ブロックまで2D平面と3D層別スライスを瞬時に切り替えられます。' },
+      { label: 'サバイバル計算', title: '64スタック＆中心判定', body: '総ブロック数、64スタック換算、奇数1×1/偶数2×2中心を自動表示します。' },
+      { label: '即時書き出し', title: '透かしなしPNG＆CSV', body: '5マスグリッド・中心線入りPNG設計図と段別CSV資材表を無料ダウンロード。' },
+    ],
+    faqs: [
+      { question: '奇数直径と偶数直径の違いは何ですか？', answer: '奇数（15や21など）は中心が1×1の1ブロックになり、1マス幅のドアやビーコンに最適です。偶数（16や32など）は中心が2×2になり両開きドアに合います。' },
+      { question: '標準アウトラインと太線の使い分けは？', answer: '標準は斜め接続で最小ブロック数、太線は斜め隙間をなくして外壁を完全に塞ぎます。' },
+      { question: '3D球体を下から順番に積むには？', answer: '図形で「球体 (3D 層別)」を選び、スライダーと「1段下のゴーストを表示」をオンにしてください。' },
+      { question: '登録や透かしはありますか？', answer: 'ありません。すべてブラウザ内で完結し、PNG/CSVとも完全無料・透かしなしです。' },
+    ],
+    faqTitle: 'マイクラ 円ジェネレーター よくある質問',
+    webAppName: 'Pixvael マイクラ 円・球体ジェネレーター',
+    webAppDescription: 'マイクラの円・楕円・ドーム・3D球体を無料生成できるブラウザ設計図ツール。',
+    featureList: ['円・楕円・ドーム・3D球体 (3〜64)', '標準/太線/塗りつぶし/リング厚み指定', '64スタック計算＆透かしなしPNG/CSV保存'],
+  },
   '/minecraft-banner-letters': {
     seoTitle: 'マイクラ 旗 アルファベット・文字レシピ一覧（A〜Z・0〜9）',
     absoluteTitle: true,
@@ -1038,6 +1082,50 @@ const KO_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: '이미지를 마인크래프트 블록 도트로 변환하고 .litematic / .mcstructure 파일을 생성하는 무료 웹 도구.',
     featureList: ['52종 마크 블록 색상 매핑', '블록 단위 수정 에디터', '야생 스택 재료표 CSV', '.litematic/.mcstructure/.schematic 저장'],
   },
+  '/minecraft-circle-generator': {
+    seoTitle: '마인크래프트 원·구체 생성기 무료 — 픽셀 원, 타원, 돔, 3D 구 도안',
+    seoDescription:
+      '마인크래프트 원, 타원, 두꺼운 링, 돔, 3D 구체(지름 3~64) 도안을 무료로 생성하세요. 1×1/2×2 중심 정렬, 64스택 계산, 사분면 구간, 워터마크 없는 PNG/CSV 저장.',
+    breadcrumbName: '마크 원 생성기',
+    heroTitle: '마인크래프트 원·구체 생성기',
+    heroDescription:
+      '지름 3~64블록의 마인크래프트 원, 타원, 성벽 링, 돔, 3D 구체를 브라우저에서 바로 설계하세요. 64스택 수량, 1/4 사분면 연속 블록 수, PNG/CSV 저장을 무료로 지원합니다.',
+    facts: ['2D 원 & 3D 구체 층별', '64스택 & 구간 카운터', '무료 · 워터마크 없음'],
+    note: MC_NOTE.ko,
+    howTo: {
+      name: '마인크래프트 원 및 구체 건축 방법',
+      steps: [
+        { name: '원, 타원, 구체 또는 돔 선택', text: '타워·광장에는 2D 원/타원을, 지붕·조형물에는 층별 3D 구체/돔을 선택하세요.' },
+        { name: '지름(3–64)과 테두리 방식 설정', text: '얇은 테두리(1블록), 두꺼운 테두리(대각선 빈틈 없음), 채우기, 링 두께 중 선택합니다.' },
+        { name: '사분면 구간과 64스택 확인', text: '1/4 사분면 강조를 켜고 한쪽 호의 연속 블록 수(예: 5 · 3 · 2 · 1)만 세어 4방향 대칭으로 쌓으세요.' },
+        { name: '설계도 PNG 또는 CSV 저장', text: '중심 십자선이 포함된 워터마크 없는 PNG 도안과 층별 CSV 재료표를 저장하세요.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: '야생 건축 최적화: 홀짝 중심, 사분면 구간 & 이전 층 고스트',
+        paragraphs: [
+          '큰 마인크래프트 돔이나 타워를 지을 때 작은 격자를 일일이 세면 실수하기 쉽습니다. Pixvael은 우측 상단 1/4 사분면을 강조하고 연속 블록 길이를 표시해 4방향 대칭 건축을 쉽게 만듭니다.',
+          '3D 구체/돔 모드에서는 아래층 고스트를 겹쳐 보여 주어 다음 층을 정확히 어디에 올려야 하는지 바로 확인할 수 있습니다.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '2d & 3d 설계도', title: '원·타원·돔·3D 구체', body: '지름 3~64블록까지 2D 평면과 3D 층별 단면을 즉시 전환해 확인할 수 있습니다.' },
+      { label: '야생 재료 계산', title: '64스택 & 중심 정렬', body: '총 블록 수, 필요한 64스택, 홀수 1×1 / 짝수 2×2 중심 여부를 자동 계산합니다.' },
+      { label: '바로 내보내기', title: '워터마크 없는 PNG & CSV', body: '5칸 눈금과 중심선이 그려진 PNG 설계도 및 층별 CSV를 무료로 다운로드하세요.' },
+    ],
+    faqs: [
+      { question: '홀수 지름과 짝수 지름의 차이는 무엇인가요?', answer: '홀수 지름(15, 21 등)은 1×1 단일 중심 블록을 가지며 1칸 문에 맞습니다. 짝수 지름(16, 32 등)은 2×2 중심이라 양문형 입구에 적합합니다.' },
+      { question: '얇은 테두리와 두꺼운 테두리 중 무엇을 쓰나요?', answer: '얇은 테두리는 블록을 아끼는 대각선 연결이며, 두꺼운 테두리는 대각선 빈틈 없이 벽을 꽉 채웁니다.' },
+      { question: '3D 구체를 층별로 쌓는 방법은?', answer: '도형에서 구체(3D 층별)를 고르고 슬라이더와 이전 층 고스트 표시를 활용하세요.' },
+      { question: '완전 무료이고 워터마크가 없나요?', answer: '네, 로그인이나 서버 업로드 없이 브라우저에서 무료로 PNG와 CSV를 저장할 수 있습니다.' },
+    ],
+    faqTitle: '마인크래프트 원 생성기 자주 묻는 질문',
+    webAppName: 'Pixvael 마인크래프트 원·구체 생성기',
+    webAppDescription: '마인크래프트 원, 타원, 돔, 3D 구체를 무료로 생성하는 브라우저 설계도 도구.',
+    featureList: ['2D 원, 타원, 돔 & 3D 구체 (3–64)', '얇은/두꺼운 테두리, 채우기, 링 모드', '64스택 계산 & 워터마크 없는 PNG/CSV'],
+  },
   '/minecraft-banner-letters': {
     seoTitle: '마크 현수막 알파벳·글자 조합법 (A–Z, 0–9 베틀 & /give)',
     absoluteTitle: true,
@@ -1819,6 +1907,50 @@ const ES_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Convierte imágenes a bloques de Minecraft con editor y exportación .litematic/.mcstructure.',
     featureList: ['52 bloques Minecraft', 'Editor celda a celda', 'Exportación .litematic/.mcstructure/.schematic'],
   },
+  '/minecraft-circle-generator': {
+    seoTitle: 'Generador de Círculos Minecraft Gratis — Óvalos, Cúpulas y Esferas 3D',
+    seoDescription:
+      'Genera círculos, óvalos, anillos gruesos, cúpulas y esferas 3D de Minecraft hasta 64×64 bloques. Centro 1×1 o 2×2, stacks de 64, tramos por cuadrante y PNG/CSV sin marca de agua.',
+    breadcrumbName: 'Círculos Minecraft',
+    heroTitle: 'Generador de círculos y esferas Minecraft',
+    heroDescription:
+      'Diseña planos exactos de círculos, óvalos, torres, cúpulas y esferas 3D de 3 a 64 bloques en tu navegador. Calcula stacks de 64, tramos de cuadrante y exporta PNG/CSV gratis.',
+    facts: ['Círculos 2D y Esferas 3D', 'Contador de stacks de 64', 'gratis · sin marca de agua'],
+    note: MC_NOTE.es,
+    howTo: {
+      name: 'Cómo construir un círculo o esfera en Minecraft',
+      steps: [
+        { name: 'Elige Círculo, Elipse, Esfera o Cúpula', text: 'Usa planos 2D para torres y portales, o Esfera/Cúpula 3D para construir capa por capa.' },
+        { name: 'Ajusta el diámetro (3–64) y el grosor', text: 'Alterna entre Contorno fino, Borde grueso (sin huecos diagonales), Sólido o Anillo con grosor personalizado.' },
+        { name: 'Lee los tramos del cuadrante y stacks de 64', text: 'Resalta 1/4 del círculo para contar una sola secuencia (ej. 5 · 3 · 2 · 1) y reflejarla 4 veces.' },
+        { name: 'Descarga el plano PNG o lista CSV', text: 'Exporta la cuadrícula con ejes centrales en PNG sin marca de agua o la tabla CSV por capas.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Pensado para Survival: centro par/impar, tramos y capa fantasma 3D',
+        paragraphs: [
+          'Contar bloques alrededor de una cúpula grande es propenso a errores. Pixvael resalta el cuadrante superior derecho y muestra los tramos exactos para que solo cuentes un cuarto y lo espejes.',
+          'En modo Esfera o Cúpula 3D, activa la capa anterior tenue para ver exactamente dónde apoyar el siguiente anillo.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'planos 2d y 3d', title: 'Círculos, Óvalos y Esferas', body: 'Cambia al instante entre planos 2D y cortes horizontales 3D hasta 64 bloques.' },
+      { label: 'cálculo survival', title: 'Stacks de 64 y Centro', body: 'Comprueba bloques totales, stacks de 64 y si el centro es 1×1 (impar) o 2×2 (par).' },
+      { label: 'listo para exportar', title: 'PNG y CSV sin marca de agua', body: 'Descarga planos nítidos con cuadrícula de 5 bloques y ejes rojos centrales.' },
+    ],
+    faqs: [
+      { question: '¿Qué diferencia hay entre diámetro impar y par?', answer: 'Un diámetro impar (15, 21) tiene un único bloque central 1×1; un diámetro par (16, 32) tiene un centro 2×2 ideal para puertas dobles.' },
+      { question: '¿Contorno fino o Borde grueso para torres?', answer: 'Contorno fino ahorra bloques usando esquinas diagonales; Borde grueso cierra los huecos diagonales para muros sólidos.' },
+      { question: '¿Cómo construyo una esfera 3D capa por capa?', answer: 'Selecciona Esfera (Capas 3D) y usa el deslizador de capas junto con la guía fantasma de la capa inferior.' },
+      { question: '¿Es gratis y sin marcas de agua?', answer: 'Sí, funciona 100% en tu navegador sin registro ni marcas de agua en PNG o CSV.' },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre círculos de Minecraft',
+    webAppName: 'Pixvael Generador de Círculos Minecraft',
+    webAppDescription: 'Generador gratuito de círculos, óvalos, cúpulas y esferas 3D de Minecraft con stacks de 64 y exportación PNG/CSV.',
+    featureList: ['Círculos 2D, elipses, cúpulas y esferas 3D', 'Contorno fino, grueso, sólido y anillo', 'Calculadora de stacks de 64 y PNG/CSV'],
+  },
   '/minecraft-banner-letters': {
     seoTitle: 'Letras en Estandartes de Minecraft — Alfabeto A–Z y /give 1.21+',
     absoluteTitle: true,
@@ -2596,6 +2728,50 @@ const PT_BR_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppName: 'Pixvael Gerador Pixel Art Minecraft',
     webAppDescription: 'Gerador de pixel art em blocos de Minecraft com exportação .litematic e .mcstructure.',
     featureList: ['52 blocos de Minecraft', 'Editor por bloco', 'Exportação .litematic/.mcstructure'],
+  },
+  '/minecraft-circle-generator': {
+    seoTitle: 'Gerador de Círculos Minecraft Grátis — Ovais, Domos e Esferas 3D',
+    seoDescription:
+      'Gere círculos, ovais, anéis grossos, domos e esferas 3D de Minecraft até 64×64 blocos. Centro 1×1 ou 2×2, packs de 64, segmentos por quadrante e PNG/CSV sem marca d’água.',
+    breadcrumbName: 'Círculos Minecraft',
+    heroTitle: 'Gerador de círculos e esferas Minecraft',
+    heroDescription:
+      'Crie plantas exatas de círculos, ovais, torres, domos e esferas 3D de 3 a 64 blocos no navegador. Veja packs de 64, segmentos do quadrante e exporte PNG/CSV grátis.',
+    facts: ['Círculos 2D e Esferas 3D', 'Contador de packs de 64', 'grátis · sem marca d’água'],
+    note: MC_NOTE['pt-BR'],
+    howTo: {
+      name: 'Como construir um círculo ou esfera no Minecraft',
+      steps: [
+        { name: 'Escolha Círculo, Elipse, Esfera ou Domo', text: 'Use plantas 2D para torres e portais, ou Esfera/Domo 3D para construir camada por camada.' },
+        { name: 'Defina o diâmetro (3–64) e a borda', text: 'Alterne entre Contorno fino, Borda grossa (sem vãos diagonais), Preenchido ou Anel com espessura.' },
+        { name: 'Leia os segmentos e packs de 64', text: 'Destaque 1/4 do círculo para contar apenas um arco (ex. 5 · 3 · 2 · 1) e espelhar 4×.' },
+        { name: 'Baixe a planta PNG ou lista CSV', text: 'Exporte a grade com eixos centrais em PNG sem marca d’água ou a tabela CSV por camadas.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Feito para Survival: centro par/ímpar, segmentos e camada fantasma 3D',
+        paragraphs: [
+          'Contar blocos em um domo grande dá margem a erros. O Pixvael destaca o quadrante superior direito e mostra a sequência exata para você contar só um quarto e espelhar.',
+          'No modo Esfera ou Domo 3D, ative a camada anterior translúcida para posicionar o próximo anel sem errar.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: 'plantas 2d e 3d', title: 'Círculos, Ovais e Esferas', body: 'Alterne entre plantas 2D e fatias 3D camada por camada até 64 blocos.' },
+      { label: 'cálculo survival', title: 'Packs de 64 e Centro', body: 'Confira o total de blocos, packs de 64 e alinhamento central 1×1 vs. 2×2.' },
+      { label: 'pronto para exportar', title: 'PNG e CSV sem marca d’água', body: 'Baixe plantas nítidas com grade de 5 blocos e eixos vermelhos centrais.' },
+    ],
+    faqs: [
+      { question: 'Qual a diferença entre diâmetro ímpar e par?', answer: 'Diâmetros ímpares (15, 21) têm um único bloco central 1×1; pares (16, 32) têm centro 2×2 ideal para portas duplas.' },
+      { question: 'Contorno fino ou Borda grossa para torres?', answer: 'Contorno fino economiza blocos com cantos diagonais; Borda grossa fecha todos os vãos diagonais para paredes sólidas.' },
+      { question: 'Como construir uma esfera 3D camada por camada?', answer: 'Escolha Esfera (Camadas 3D) e use o controle de camadas com a guia da camada anterior.' },
+      { question: 'É grátis e sem marca d’água?', answer: 'Sim, roda 100% no navegador sem cadastro nem marca d’água nos arquivos PNG e CSV.' },
+    ],
+    faqTitle: 'Perguntas frequentes sobre círculos no Minecraft',
+    webAppName: 'Pixvael Gerador de Círculos Minecraft',
+    webAppDescription: 'Gerador gratuito de círculos, ovais, domos e esferas 3D de Minecraft com packs de 64 e exportação PNG/CSV.',
+    featureList: ['Círculos 2D, elipses, domos e esferas 3D', 'Contorno fino, grosso, preenchido e anel', 'Calculadora de packs de 64 e PNG/CSV'],
   },
   '/minecraft-banner-letters': {
     seoTitle: 'Letras em Estandartes Minecraft — Alfabeto A–Z, Tear e /give 1.21+',

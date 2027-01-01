@@ -135,6 +135,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
       heading: f.groupMinecraft,
       links: [
         { href: getLocalizedPath('/minecraft-pixel-art-generator', locale), label: f.links.mcGenerator },
+        { href: getLocalizedPath('/minecraft-circle-generator', locale), label: f.links.mcCircle },
         { href: getLocalizedPath('/minecraft-banner-letters', locale), label: f.links.mcBanners },
         ...(locale === 'en'
           ? [

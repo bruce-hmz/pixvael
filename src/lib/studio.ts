@@ -26,6 +26,7 @@ export const STUDIO_PATHS = new Set([
   '/kandi-pattern-maker',
   '/spreadsheet-pixel-art',
   '/minecraft-pixel-art-generator',
+  '/minecraft-circle-generator',
   '/minecraft-pixel-art',
   '/minecraft-map-art-generator',
   '/minecraft-banner-letters',

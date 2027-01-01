@@ -219,6 +219,50 @@ export const DE_PAGES: Record<LocalizedRoute, LocalizedPageSpec> = {
     webAppDescription: 'Bild-zu-Minecraft-Block-Generator mit 52 Blöcken, Block-Editor und .litematic / .mcstructure / .schematic Export.',
     featureList: ['52 Minecraft-Blöcke mit Survival-Filter', 'Export als .litematic, .mcstructure & .schematic', 'Zonen-Bauplaner & Stack-Materialliste'],
   },
+  '/minecraft-circle-generator': {
+    seoTitle: 'Minecraft-Kreis- & Kugel-Generator Kostenlos — Kreise, Ovale & Kuppeln',
+    seoDescription:
+      'Erstelle exakte Minecraft-Kreise, Ovale, Türme, Kuppeln und 3D-Kugeln bis 64×64 Blöcke. Mit 1×1 vs. 2×2 Zentrum, 64er-Stacks, Quadranten-Folge & PNG/CSV ohne Wasserzeichen.',
+    breadcrumbName: 'Minecraft-Kreis-Generator',
+    heroTitle: 'Minecraft-Kreis- & Kugel-Generator',
+    heroDescription:
+      'Generiere exakte Pixelkreise, Ovale, dicke Turmringe, Kuppeln und 3D-Kugeln bis 64×64 Blöcke direkt im Browser — inklusive 64er-Stacks, Quadranten-Blockfolge und kostenlosem PNG/CSV-Export.',
+    facts: ['2D-Kreise & 3D-Kugeln', '64er-Stack- & Blockzähler', 'kostenlos · ohne Wasserzeichen'],
+    note: DE_MC_NOTE,
+    howTo: {
+      name: 'So baust du einen Pixelkreis oder eine Kugel in Minecraft',
+      steps: [
+        { name: 'Kreis, Ellipse, Kugel oder Kuppel wählen', text: 'Wähle 2D-Kreise oder Ovale für Türme und Portale oder 3D-Kugeln/Kuppeln für schichtweise Baupläne.' },
+        { name: 'Durchmesser (3–64) und Wandstil festlegen', text: 'Wechsle zwischen Dünner Rand, Dicker Rand (ohne diagonale Lücken), Voll oder Ring mit eigener Wandstärke.' },
+        { name: 'Quadranten-Folge & 64er-Stacks ablesen', text: 'Markiere ein Viertel des Kreises, um nur eine Bogenfolge (z. B. 5 · 3 · 2 · 1) zu zählen und 4× zu spiegeln.' },
+        { name: 'Bauplan als PNG oder CSV exportieren', text: 'Lade das hochauflösende Raster mit Mittelachsen oder eine schichtweise CSV-Materialliste herunter.' },
+      ],
+    },
+    proseSections: [
+      {
+        title: 'Perfekt für Survival-Baumeister: Zentrum, Quadranten & 3D-Geisterebene',
+        paragraphs: [
+          'Bei großen Kuppeln oder Turmringen verzählt man sich schnell. Pixvael markiert optional den oberen rechten Quadranten und zeigt die exakte Blockfolge pro Schritt an.',
+          'Im 3D-Modus zeigt eine blasse Geisterebene exakt, wo der nächste Ring auf der darunterliegenden Schicht aufsitzt.',
+        ],
+      },
+    ],
+    infoCards: [
+      { label: '2d & 3d baupläne', title: 'Kreise, Ovale, Kuppeln & Kugeln', body: 'Nahtloser Wechsel zwischen 2D-Grundrissen und schichtweisen 3D-Kugelplänen bis 64 Blöcke.' },
+      { label: 'survival-mathematik', title: '64er-Stacks & Quadranten', body: 'Sofortige Berechnung von Blocksumme, 64er-Stacks und 1×1- bzw. 2×2-Zentrierung.' },
+      { label: 'exportfertig', title: 'PNG & CSV ohne Wasserzeichen', body: 'Druckbare Baupläne mit 5er-Raster und Mittelachsen plus komplette 3D-Ebenen-CSV.' },
+    ],
+    faqs: [
+      { question: 'Was ist der Unterschied zwischen ungeradem und geradem Durchmesser?', answer: 'Ungerade Durchmesser (z. B. 15 oder 21) besitzen einen einzelnen 1×1-Mittelblock, gerade Durchmesser (z. B. 16 oder 32) ein 2×2-Zentrum für Doppeltüren.' },
+      { question: 'Wann sollte ich Dicker Rand statt Dünner Rand nutzen?', answer: 'Dünner Rand spart Blöcke mit diagonalen Ecken, Dicker Rand schließt alle diagonalen Lücken für dichte Turmwände.' },
+      { question: 'Wie baue ich eine 3D-Kugel Schicht für Schicht?', answer: 'Wähle Kugel (3D-Ebenen) und nutze den Ebenen-Schieberegler samt vorheriger Geisterebene.' },
+      { question: 'Ist der Minecraft-Kreis-Generator komplett kostenlos?', answer: 'Ja, ohne Anmeldung, ohne Uploads und ohne Wasserzeichen.' },
+    ],
+    faqTitle: 'Häufige Fragen zum Minecraft-Kreis-Generator',
+    webAppName: 'Pixvael Minecraft-Kreis-Generator',
+    webAppDescription: 'Kostenloser Browser-Generator für Minecraft-Kreise, Ovale, Kuppeln und 3D-Kugeln mit 64er-Stacks und PNG/CSV-Export.',
+    featureList: ['2D-Kreise, Ellipsen, Kuppeln & 3D-Kugeln', 'Dünner/Dicker Rand & Ring-Modus', '64er-Stack-Rechner & PNG/CSV-Export'],
+  },
   '/minecraft-banner-letters': {
     seoTitle: 'Minecraft-Banner-Buchstaben — A–Z Webstuhl-Rezepte & /give-Befehle',
     seoDescription:

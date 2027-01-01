@@ -17,6 +17,7 @@ const ENGLISH_ROUTES = [
   '/image-to-pixel-art',
   '/minecraft-pixel-art',
   '/minecraft-pixel-art-generator',
+  '/minecraft-circle-generator',
   '/minecraft-banner-letters',
   '/minecraft-map-art-generator',
   '/jpg-to-pixel-art',
@@ -44,12 +45,13 @@ const ENGLISH_ROUTES = [
   '/privacy',
 ];
 
-const LAST_UPDATED = '2026-12-30';
+const LAST_UPDATED = '2027-01-02';
 
 const HIGH_PRIORITY_ROUTES = new Set([
   '/pixel-art-editor',
   '/pixel-art-templates',
   '/minecraft-pixel-art-generator',
+  '/minecraft-circle-generator',
   '/minecraft-banner-letters',
   '/pixel-art-converter',
   '/image-to-pixel-art',
